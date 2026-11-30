@@ -73,6 +73,7 @@ covered a fresh Campaign and custody, returning Campaign identity, Challenges,
 Barry Air under canonical-feed failure, direct links, cached Shed HTML
 isolation, and a simulated Keep installation. Stats print styling and PDF
 export passed after reloading the Stats popup. A first opening of the Stats
-popup in the local headless browser can remain at Preparing PDF. Verify that
-path on the accepted devices before publishing. Physical installation, native
+popup can remain at Preparing PDF in the local headless browser. That behaviour
+also reproduced against the unchanged Stage 1 baseline. Verify first-open Stats
+on the accepted devices before publishing. Physical installation, native
 Save/Print/Share and signed-in hosted Boot Room acceptance remain open.
