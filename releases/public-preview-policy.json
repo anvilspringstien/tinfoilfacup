@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "state": "isolated-preview-only",
+  "accepted_stage_1_revision": "cd6824f1f0fc7034a12c77ef11f360fab41a03ed",
+  "approved_stage_2": {
+    "release_id": "public-stage-2-cd6824f",
+    "manifest_sha256": "5758f67a369fc9fd8ae8962778ce86927fc7e0b4aaeea6adf1f6a1a94da3d55f",
+    "inventory_sha256": "ccc5a28fed05dffeddc27fda3be86f57cd256378617760bdd4e3dc8d81d3ab31",
+    "reviewed_head": "f2269040c0b7f57c507c7afa127aa00f4c314b58",
+    "merged_revision": "fa43bd6e6d2beb44229140b28555f39db0fa851c"
+  },
+  "reconciled_main": {
+    "revision": "5d23e168e60d26a72be8a631155091acf1d24f02",
+    "intervening_changes": [
+      {
+        "revision": "fa43bd6e6d2beb44229140b28555f39db0fa851c",
+        "disposition": "Accepted Stage 2 CLI, manifest, inventory and review checks. No baseline fact or runtime routing change."
+      },
+      {
+        "revision": "5d23e168e60d26a72be8a631155091acf1d24f02",
+        "disposition": "Independent fixture shadow canary minute change. Excluded from release artifacts."
+      }
+    ]
+  }
+}
