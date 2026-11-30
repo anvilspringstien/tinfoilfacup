@@ -1,0 +1,33 @@
+name: Isolated release delivery
+on:
+  pull_request:
+    paths:
+      - 'releases/public-preview-policy.json'
+      - 'updater/preview_release_delivery.py'
+      - 'tests/test_preview_release_delivery.py'
+      - 'tests/preview-release-browser.mjs'
+      - 'tests/fixtures/release-preview-campaign.json'
+      - '.github/workflows/preview-release-delivery.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check pinned release and exercise isolated listeners and rollback
+        run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -m updater.build_public_release --check --review-main cd6824f
+          python3 -m unittest discover -s tests -p test_preview_release_delivery.py
+      - name: Exercise real preview routes in Chromium
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium --only-shell
+          PYTHONDONTWRITEBYTECODE=1 node tests/preview-release-browser.mjs
