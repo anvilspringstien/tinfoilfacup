@@ -2,7 +2,7 @@ name: Fixture publishability shadow
 on:
   workflow_dispatch:
   schedule:
-    - cron: "12 * * * *"
+    - cron: "13 * * * *"
   push:
     branches:
       - fixture-publishability-shadow
