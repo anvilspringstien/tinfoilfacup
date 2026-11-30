@@ -1,0 +1,746 @@
+{
+  "files": {
+    "apple-touch-icon.png": {
+      "bytes": 36220,
+      "sha256": "5186784bcdf16cde3aed3d9f2a7ccedfb6665fc7fcc8f50cc50cb1c42fa9fc01"
+    },
+    "assets/app-icons/tffac-enamel-v1/icon-180.png": {
+      "bytes": 13744,
+      "sha256": "8a8eca258b2bd8109d6dc03738c77d382e7071f70ed4f6a43db9cb1f82153663"
+    },
+    "assets/app-icons/tffac-enamel-v1/icon-192.png": {
+      "bytes": 14842,
+      "sha256": "52d5bc2202500082978b48c2d46ea244c3c339643ee959a2118ed7f3409f5333"
+    },
+    "assets/app-icons/tffac-enamel-v1/icon-512.png": {
+      "bytes": 63771,
+      "sha256": "3906813c68e28a7be5f0f42206f017dd28869d210450564f291b07fb527b38e1"
+    },
+    "assets/app-icons/tffac-enamel-v1/icon-maskable-512.png": {
+      "bytes": 41939,
+      "sha256": "2530e6082da0b9cebe1092e49bfa8150c803ddfe223e4ffda767c9b162caf8eb"
+    },
+    "assets/stats/clubs-encountered.svg": {
+      "bytes": 8315,
+      "sha256": "143c0f8057437c7a2eba64cde865b257be806e377eb26329b94f184a8f03c64a"
+    },
+    "assets/stats/goals-seen.svg": {
+      "bytes": 10486,
+      "sha256": "b917aed8cd918ee853e8f705c33fc4647eac860ac19f1b8392fe41510ad8c14a"
+    },
+    "assets/stats/grounds-visited.svg": {
+      "bytes": 8947,
+      "sha256": "25835ecdd2d62412248947f0e19ce77f8dffa284d7a74b59ee0548dfcd229fee"
+    },
+    "assets/stats/matches-played.svg": {
+      "bytes": 10514,
+      "sha256": "ee893d1210c71b6fd12bc95519dc6787cb94a8361e04df91b3fd0fbac7f1a4a7"
+    },
+    "assets/stats/pigeon-miles-flown.svg": {
+      "bytes": 8342,
+      "sha256": "333e406967acb22d7a959f1c875edf276c73186a5ac0a15623ef5ec9cecfad52"
+    },
+    "assets/stats/rounds-completed.svg": {
+      "bytes": 8315,
+      "sha256": "fec138eefaac1d3c24d1384cd0f17fc53685ff3a344bfc402c6db73b161d5546"
+    },
+    "beta/assets/barry-air/badge.webp": {
+      "bytes": 95944,
+      "sha256": "c2fcaefd3e515fc8fc3ff4130327c0360fe560b958a5a07f28bf2c41c443d985"
+    },
+    "beta/assets/challenge-mats/mat-00-back.webp": {
+      "bytes": 87932,
+      "sha256": "cceb9fbec5f4bb63ec474f532b7b1d8f244d681cdf5ba4c08024874a96e51293"
+    },
+    "beta/assets/challenge-mats/mat-00-front.webp": {
+      "bytes": 130566,
+      "sha256": "6730ca17a1e5717d679961e5f2e3f36b990a21936aada1f81f502c39615f2db9"
+    },
+    "beta/assets/challenge-mats/mat-01-back.webp": {
+      "bytes": 90326,
+      "sha256": "10dbcfda60c5fd32d3e9a295ded1f5b808e76b2e1b7e01ea5c90f5de7179c943"
+    },
+    "beta/assets/challenge-mats/mat-01-front.webp": {
+      "bytes": 114416,
+      "sha256": "c33ac5ff98cc3cb0185a48e7336b35edb3585e562b58a23caff1c72bb8f461ea"
+    },
+    "beta/assets/challenge-mats/mat-02-back.webp": {
+      "bytes": 91108,
+      "sha256": "24b6aacc634609977d66a07b0059bebfdc00c09e7a355f93432f746e79ac9504"
+    },
+    "beta/assets/challenge-mats/mat-02-front.webp": {
+      "bytes": 127026,
+      "sha256": "2c8dc2fd33f3cae9de04e207e36a2f76967bb78946fcec8046b35c64a708d94f"
+    },
+    "beta/assets/challenge-mats/mat-03-back.webp": {
+      "bytes": 111806,
+      "sha256": "e32335889ef165b451c6263f2d4aafeab157599061edff9d1d919626c128ef7d"
+    },
+    "beta/assets/challenge-mats/mat-03-front.webp": {
+      "bytes": 150904,
+      "sha256": "573c37809f7a391cee4ace62e63d7d8c4ccff3cafe23504f55cc55076cb9b00f"
+    },
+    "beta/assets/challenge-mats/mat-04-back.webp": {
+      "bytes": 114256,
+      "sha256": "cefa6614835540f9e60bcad339b108fedee03c3615d25b69f12cf41a343a5372"
+    },
+    "beta/assets/challenge-mats/mat-04-front.webp": {
+      "bytes": 132498,
+      "sha256": "88943eaa33f7cdbc4552624e8bf83bc2137281282401ceaa6b285ce0b1ac6b8c"
+    },
+    "beta/assets/challenge-mats/mat-05-back.webp": {
+      "bytes": 92550,
+      "sha256": "ee50661707ec38b407a2c54be4daf6ae60fef203fe43a14bab81f818cb343a27"
+    },
+    "beta/assets/challenge-mats/mat-05-front.webp": {
+      "bytes": 134832,
+      "sha256": "1abc6979bd3ff66e9dd19d70c1825f9265264dbbfc1cc85b866e8045464f7863"
+    },
+    "beta/assets/challenge-mats/mat-06-back.webp": {
+      "bytes": 111672,
+      "sha256": "1ca17021d20255f4b838b5b896e198f1b61774dccfbe77a1cc1771420e984378"
+    },
+    "beta/assets/challenge-mats/mat-06-front.webp": {
+      "bytes": 162502,
+      "sha256": "3cbb9ba3ef7302f01b2e3075567f9657a3602a6587d928750b12c80543d28052"
+    },
+    "beta/assets/challenge-mats/mat-07-back.webp": {
+      "bytes": 136220,
+      "sha256": "2a21159a4b4fa0dfc72786e44919e0a0e6ceb2d67c8a010984b70ce986b16157"
+    },
+    "beta/assets/challenge-mats/mat-07-front.webp": {
+      "bytes": 154344,
+      "sha256": "e6bc6168cc2095b208bbe58e33027a53eb4cc4c3835d4fd0132dcc6605760393"
+    },
+    "beta/assets/challenge-mats/mat-08-back.webp": {
+      "bytes": 137808,
+      "sha256": "b308fcd2de2f82d902b662b7e977773ca66f0a6fe2305a014126d460508c0f88"
+    },
+    "beta/assets/challenge-mats/mat-08-front.webp": {
+      "bytes": 152724,
+      "sha256": "1e69e85b0eaebe05ec9b4d354ed2118d8bdfed3ee9900755d7d2806b41681bdd"
+    },
+    "beta/assets/challenge-mats/mat-09-back.webp": {
+      "bytes": 98966,
+      "sha256": "cf4d38f6cfd426556825023df669450ce0ab9dfae492e75db95722b79252ce95"
+    },
+    "beta/assets/challenge-mats/mat-09-front.webp": {
+      "bytes": 115726,
+      "sha256": "c9bd284bd9cb68cb3e781535f9d989ea099071bd49d72a659241bf03c4e830c5"
+    },
+    "beta/assets/challenge-mats/mat-10-back.webp": {
+      "bytes": 120044,
+      "sha256": "57967daffbf35f119d5be7b7dc8b03bc3592a8dc039929c4bb8943b801b8319b"
+    },
+    "beta/assets/challenge-mats/mat-10-front.webp": {
+      "bytes": 148060,
+      "sha256": "81635f9e903c01a4186c706da17f7785a23de77567af65a4ac6c2a1de5c46b16"
+    },
+    "beta/assets/challenge-mats/mat-11-back.webp": {
+      "bytes": 99802,
+      "sha256": "e33890eebe597817604abbff312916ffd494d99f22e52cdc9e1da4bd6201078e"
+    },
+    "beta/assets/challenge-mats/mat-11-front.webp": {
+      "bytes": 129418,
+      "sha256": "7c809d98562b6b971c5458c964681c00713b9522928cc081f1dc6b5b93210da7"
+    },
+    "beta/assets/challenge-mats/mat-12-back.webp": {
+      "bytes": 83838,
+      "sha256": "e702032f71835705f5eb3cc62db4d655792eb07548cebb7bb926e605a89df89f"
+    },
+    "beta/assets/challenge-mats/mat-12-front.webp": {
+      "bytes": 135568,
+      "sha256": "c6db011cc36161fd4d8c3a50fe168b88ec8d59d093c02a23041144db73ac029e"
+    },
+    "beta/assets/challenge-mats/mat-13-back.webp": {
+      "bytes": 68682,
+      "sha256": "ffe6a2cd06e31f3aa473dbc5b68780aabdb937585723f1e584c1129b5d134083"
+    },
+    "beta/assets/challenge-mats/mat-13-front.webp": {
+      "bytes": 143164,
+      "sha256": "5aa6cd99840912d744de41763d2ed5e3aa9ea51362895263d2e291e29b752f16"
+    },
+    "beta/assets/challenge-mats/mat-14-back.webp": {
+      "bytes": 93914,
+      "sha256": "1ffd43b4fec153fc68f4fd6ff0cfc36b63f313dda098fbb6b4597a6cb61e712a"
+    },
+    "beta/assets/challenge-mats/mat-14-front.webp": {
+      "bytes": 128322,
+      "sha256": "7f720ca5fd2047c8de4c359e29a125fec666a878e9902c42645bc093ea90d2bd"
+    },
+    "beta/assets/challenge-mats/mat-15-back.webp": {
+      "bytes": 117170,
+      "sha256": "f939f959b2fe96188fef34bb1f077659aa2c35d54c9ba4ad5a5b08ebfac304de"
+    },
+    "beta/assets/challenge-mats/mat-15-front.webp": {
+      "bytes": 142780,
+      "sha256": "407925d7548f7e28a097830fd67e58fd95cb82a0cfed3b9d1c15627541e95555"
+    },
+    "beta/assets/challenge-mats/mat-16-back.webp": {
+      "bytes": 85082,
+      "sha256": "94290d60e146ce9946ca120b1bd783761a265db4f8758c5bda3f67f41d2f9c63"
+    },
+    "beta/assets/challenge-mats/mat-16-front.webp": {
+      "bytes": 118478,
+      "sha256": "33943fbcf02dda4df4aa225f328d13ef0d1e543dfb3631b23e7d3a0de244df15"
+    },
+    "beta/assets/challenge-mats/mat-17-back.webp": {
+      "bytes": 120734,
+      "sha256": "dfacca23e954a99b993debcf2430577b24baec4b3fd2aca2b7212f8b9694da68"
+    },
+    "beta/assets/challenge-mats/mat-17-front.webp": {
+      "bytes": 103230,
+      "sha256": "29ea9c6d53d94367d96f0f0cb89fb11e0322cd991f509c647353fdeba4dd9823"
+    },
+    "beta/assets/challenge-mats/mat-18-back.webp": {
+      "bytes": 83668,
+      "sha256": "5d9fa2ab7e6dcd3f28cb81786f7b27feb38c36305719dceccc8bcae4c22c4e6c"
+    },
+    "beta/assets/challenge-mats/mat-18-front.webp": {
+      "bytes": 113976,
+      "sha256": "55ae7223e774f0a4c07cb9115509cff00857a1099470bf0e59a0e109354e4a57"
+    },
+    "beta/assets/challenge-mats/mat-19-back.webp": {
+      "bytes": 107550,
+      "sha256": "c257fa6f76585aaa5d1612c23c9fd6e93103609451fe5e7b0bdab21282e47773"
+    },
+    "beta/assets/challenge-mats/mat-19-front.webp": {
+      "bytes": 121822,
+      "sha256": "13112577c64bff5b5c6d9691bb285128aadb8c7963fe78324de6d56a069fc0c6"
+    },
+    "beta/assets/challenge-mats/mat-20-back.webp": {
+      "bytes": 119732,
+      "sha256": "d98e7f893c98db0b7147722c76a8adb16d1a0eb606d9becccc5d9fe684b70bbf"
+    },
+    "beta/assets/challenge-mats/mat-20-front.webp": {
+      "bytes": 96974,
+      "sha256": "19fb4faf98ed7b9cdb0f491668df6f93f8111affab954b22802fe73a10f21fa8"
+    },
+    "beta/assets/challenge-mats/mat-21-back.webp": {
+      "bytes": 108960,
+      "sha256": "79d5f9588c8ea402d96540ea9c3cd9dd409947a68aa03a0f171277bb9268c7ac"
+    },
+    "beta/assets/challenge-mats/mat-21-front.webp": {
+      "bytes": 108066,
+      "sha256": "5ba2533e5e46ec9d01a37ed77a84e41140425a5fde37afa0c14c8f59d85cf7b8"
+    },
+    "beta/assets/challenge-mats/mat-22-back.webp": {
+      "bytes": 106122,
+      "sha256": "788a2157085c39d2807f6bd16b992e62ff1d631b9a915ad3daad60fef26d2da3"
+    },
+    "beta/assets/challenge-mats/mat-22-front.webp": {
+      "bytes": 101466,
+      "sha256": "13b7c64111adb385919eb62543a92be66bda51b5f6fe5bf56e933a5e6baa9c9a"
+    },
+    "beta/assets/challenge-mats/mat-23-back.webp": {
+      "bytes": 93672,
+      "sha256": "c8b6540fb08f6f8ab00d704dafba1abfa2a985b9e405ba090478c2e987bd2d0d"
+    },
+    "beta/assets/challenge-mats/mat-23-front.webp": {
+      "bytes": 118690,
+      "sha256": "cda07f1faa015c3fa9e735a5467ec1410db34e427cda967ef7fb99da7cb67f9e"
+    },
+    "beta/assets/challenge-mats/mat-24-back.webp": {
+      "bytes": 89404,
+      "sha256": "343cefafc44ac9544d27076bf816fdb06ff30ca238ccbe8975caa33f8ae55897"
+    },
+    "beta/assets/challenge-mats/mat-24-front.webp": {
+      "bytes": 98268,
+      "sha256": "5110b03abfe092bbbae64abd432f255a454751cb70e6e673ed35be9465c2c01d"
+    },
+    "beta/assets/challenge-mats/mat-25-back.webp": {
+      "bytes": 99168,
+      "sha256": "60e51e0140ee527adac03207d2e1d135d553f8ae4ddb99b3a7432375b9dab616"
+    },
+    "beta/assets/challenge-mats/mat-25-front.webp": {
+      "bytes": 125942,
+      "sha256": "9e0a1a94b1cac81f19c50143ee05a88139d249879946b879b0e995acac07dcdc"
+    },
+    "beta/assets/challenge-mats/mat-26-back.webp": {
+      "bytes": 125588,
+      "sha256": "4dc8e07da6ebb961e9594294e4f9075439c3ad226b90a8a30484ed7077792cc5"
+    },
+    "beta/assets/challenge-mats/mat-26-front.webp": {
+      "bytes": 108930,
+      "sha256": "1bf2e82af40b36543acc56577a191b19a625daec1a20060f05aeafd954e65a3e"
+    },
+    "beta/assets/challenge-mats/mat-27-back.webp": {
+      "bytes": 129550,
+      "sha256": "8427e650b2c5bda16126fa0818d5061b58a8fb367e6c8acbb2381ff7a3240df5"
+    },
+    "beta/assets/challenge-mats/mat-27-front.webp": {
+      "bytes": 107302,
+      "sha256": "2a3f4af0c477ef396d370ea271da637f4d455857c80f090992d51edf9614fd55"
+    },
+    "beta/assets/challenge-thumbs/mat-01-front.webp": {
+      "bytes": 14924,
+      "sha256": "1f66989bff0dbc2bd38ad7aeff681f4fbfa88f83818039ddd1db3d348a989894"
+    },
+    "beta/assets/challenge-thumbs/mat-02-front.webp": {
+      "bytes": 16108,
+      "sha256": "f7c23df1a5c2d0f2e45ea2acbbfc0e7ea38facee4bea1f3c3470dac1e7a75b59"
+    },
+    "beta/assets/challenge-thumbs/mat-03-front.webp": {
+      "bytes": 16186,
+      "sha256": "c20c4a76ce740de6fa53730ac32d433a4c72639b5802380b40afcb2257a20ffd"
+    },
+    "beta/assets/challenge-thumbs/mat-04-front.webp": {
+      "bytes": 15592,
+      "sha256": "682f1a9ea7598e7c77ce441e21d477d1530021c1c5c9fca60378e4587061d6c9"
+    },
+    "beta/assets/challenge-thumbs/mat-05-front.webp": {
+      "bytes": 16850,
+      "sha256": "4a3927efd3f7f20e2e93a3e51d1c358466c76545de31ffd91e189d83ed78d99f"
+    },
+    "beta/assets/challenge-thumbs/mat-06-front.webp": {
+      "bytes": 17674,
+      "sha256": "de683bc6e134685f8192deac09957091f8766f6cb888c6d22dcb5adc4485ce48"
+    },
+    "beta/assets/challenge-thumbs/mat-07-front.webp": {
+      "bytes": 18552,
+      "sha256": "4753929814211767401823ad49c692997f1e0350f763f8a6dee76e7643676af2"
+    },
+    "beta/assets/challenge-thumbs/mat-08-front.webp": {
+      "bytes": 16924,
+      "sha256": "49fec34b7a158f37d93f76c625e24015671a36f29c5be126aba84ceba53a8301"
+    },
+    "beta/assets/challenge-thumbs/mat-09-front.webp": {
+      "bytes": 15738,
+      "sha256": "9349ff0b2df6a358e8f1572f9bb5860e0c295b585c54f5bd41491268aa0c5399"
+    },
+    "beta/assets/challenge-thumbs/mat-10-front.webp": {
+      "bytes": 17338,
+      "sha256": "857e5d122c6d9eb773ab27255d4a20994c408f7e2d63505a7e119a85dfda4efb"
+    },
+    "beta/assets/challenge-thumbs/mat-11-front.webp": {
+      "bytes": 15346,
+      "sha256": "7977e4191f1cb4cfa39fce03d2721c95663872192b9e45b5bfa4cdfa9e3a2d5b"
+    },
+    "beta/assets/challenge-thumbs/mat-12-front.webp": {
+      "bytes": 17580,
+      "sha256": "a222233f9fbe179e0f839a7631c26b8fb5d071a8c8d76ab0cff443bb77950057"
+    },
+    "beta/assets/challenge-thumbs/mat-13-front.webp": {
+      "bytes": 17350,
+      "sha256": "e4fd3d40f9ce57366c42c00fb2e87de2d02bab5946e9a091447fa02841084eb9"
+    },
+    "beta/assets/challenge-thumbs/mat-14-front.webp": {
+      "bytes": 17548,
+      "sha256": "c0d6c0710014cfad9c0e49085029153a3bdd3ddfd386d9badbbc5cc91121a8de"
+    },
+    "beta/assets/challenge-thumbs/mat-15-front.webp": {
+      "bytes": 18732,
+      "sha256": "d46124afae2859511534f10c58a8cfa81d33770de90ea30d9104c8742f124e3f"
+    },
+    "beta/assets/challenge-thumbs/mat-16-front.webp": {
+      "bytes": 15224,
+      "sha256": "f7776b31c60887ebd9d27aedf52bb6279a1fd0661cd154dcb70faf49cb7c790a"
+    },
+    "beta/assets/challenge-thumbs/mat-17-front.webp": {
+      "bytes": 16022,
+      "sha256": "1ef247c919a4d7773a00d48fc34718f52723124be6bdf4cba3934f651128c156"
+    },
+    "beta/assets/challenge-thumbs/mat-18-front.webp": {
+      "bytes": 14864,
+      "sha256": "c0f02c0ed8cc565ab71c7aaa527b529330be77dd5cc873deb360ec71f11ade48"
+    },
+    "beta/assets/challenge-thumbs/mat-19-front.webp": {
+      "bytes": 16328,
+      "sha256": "d5a0c761602c1a884a64922942fff375b336159c4b253ec737dfac327f8c5fb7"
+    },
+    "beta/assets/challenge-thumbs/mat-20-front.webp": {
+      "bytes": 15666,
+      "sha256": "9bae6cf8e99d2d17e75613804a729687b0b1427e4480b1c04940484db7a38cd4"
+    },
+    "beta/assets/challenge-thumbs/mat-21-front.webp": {
+      "bytes": 16496,
+      "sha256": "c6686679895d20f90e78b7c12ff2f06a3e28f9a85771e7cf7fdd9d9a0ca54251"
+    },
+    "beta/assets/challenge-thumbs/mat-22-front.webp": {
+      "bytes": 16148,
+      "sha256": "dbf586ff02c2e251012cfd54e3af47c43a035332ae03f9cb7cb6f24c78031c4b"
+    },
+    "beta/assets/challenge-thumbs/mat-23-front.webp": {
+      "bytes": 16420,
+      "sha256": "d9b57bd9b624b9129fac61b4a972c9f630cde70032c8b0f49b36b3cd1c503021"
+    },
+    "beta/assets/challenge-thumbs/mat-24-front.webp": {
+      "bytes": 15592,
+      "sha256": "dcd050ad75e6fddf953dceaa8db789af90d0c0b687a591e4d574a98c9a572cd4"
+    },
+    "beta/assets/challenge-thumbs/mat-25-front.webp": {
+      "bytes": 16444,
+      "sha256": "9ec8779778b0befa825cc0941c039541c7c275c46f0f8b70d9112c4429c53be0"
+    },
+    "beta/assets/challenge-thumbs/mat-26-front.webp": {
+      "bytes": 16618,
+      "sha256": "2944b681014da9042edacd997e72d064141e21dcfc33aceadf6dcebb295ae927"
+    },
+    "beta/assets/challenge-thumbs/mat-27-front.webp": {
+      "bytes": 17094,
+      "sha256": "ba9a49fd39cd2610b03e2dd9a93f68f8a17c367ca1120186084ad8b39fffec9d"
+    },
+    "beta/assets/keep-magic/apple-touch-icon.png": {
+      "bytes": 39390,
+      "sha256": "8066737ac1cb6f8db7f2c0ff65a2b8a7ecc01afed2b8bd51d3e453a3fb912a1b"
+    },
+    "beta/assets/keep-magic/icon-192.png": {
+      "bytes": 43740,
+      "sha256": "ea7f4fa4eb79789b4ae227a7935ecb2a3432523a5bcd7917fe1e1fb2123e2506"
+    },
+    "beta/assets/keep-magic/icon-512.png": {
+      "bytes": 205340,
+      "sha256": "b1667ff2d122c6d5e819dc4ef205787c704170d204fdd60a9a86af0fa85d68c3"
+    },
+    "beta/assets/keep-magic/icon-maskable-512.png": {
+      "bytes": 135445,
+      "sha256": "9e65a3290fb2028baf13a77d4380eb9d080c72ed8a2a828aea450d1283d368aa"
+    },
+    "beta/assets/stats-report/clubs-encountered-ef3c16d79856.png": {
+      "bytes": 119200,
+      "sha256": "ef3c16d7985653d1d5447085d6dd2d1cc6209a675e78e62aec0a7235b5ee82d9"
+    },
+    "beta/assets/stats-report/clubs-encountered-q80.webp": {
+      "bytes": 15382,
+      "sha256": "6f6895ce5d4a0b1880657e47022f33b307102ffc6ae8d31f505b9ff213d41567"
+    },
+    "beta/assets/stats-report/goals-seen-7de1249b67bf.png": {
+      "bytes": 149649,
+      "sha256": "7de1249b67bf52ddd88c428f0923be0ed1dd67101ea70923b5cebce15ea493e8"
+    },
+    "beta/assets/stats-report/goals-seen-q80.webp": {
+      "bytes": 19614,
+      "sha256": "20113bc26502b9d82a2253f2b31b09db6a52e8576cc0c09021d986227d26ae86"
+    },
+    "beta/assets/stats-report/grounds-visited-6848e3eb51f9.png": {
+      "bytes": 121279,
+      "sha256": "6848e3eb51f9fd844095496506aeede3a29c957b8f34d1e8d8d3a6ad52cb3dbb"
+    },
+    "beta/assets/stats-report/grounds-visited-q80.webp": {
+      "bytes": 17606,
+      "sha256": "6b351f57b9f1c987324b2c40e2947761477b23598712a42ee3d4344843cd1534"
+    },
+    "beta/assets/stats-report/header-logo-f533fc07b55f.png": {
+      "bytes": 215124,
+      "sha256": "f533fc07b55f64856e744c27f3068bfc72751d642f6e4fe3eb2421aadffcd546"
+    },
+    "beta/assets/stats-report/header-logo-q80.webp": {
+      "bytes": 49400,
+      "sha256": "b40863527461180b8e0da52cc11c26ca718f2b698d33187d8f6153d19c19ba8f"
+    },
+    "beta/assets/stats-report/matches-played-298ff9e75570.png": {
+      "bytes": 144215,
+      "sha256": "298ff9e75570950b69f4e0791f86d20ebd633d9724feb7c1abee640d4c4f9f16"
+    },
+    "beta/assets/stats-report/matches-played-q80.webp": {
+      "bytes": 16856,
+      "sha256": "e71249893dd02cdbb862f537305ebe08a1ddc11e4123596a0c5e270183cd1fd9"
+    },
+    "beta/assets/stats-report/pigeon-miles-flown-143c833d4cdf.png": {
+      "bytes": 118305,
+      "sha256": "143c833d4cdf61581282395a2b9a9d679f2fcdba3e0770198bab8f2562265bbc"
+    },
+    "beta/assets/stats-report/pigeon-miles-flown-q80.webp": {
+      "bytes": 15450,
+      "sha256": "b21abae1d0edaf528cc6b393d1551f68fa6c1889b9ae49454acd28749049b921"
+    },
+    "beta/assets/stats-report/rounds-completed-b2fef60a225c.png": {
+      "bytes": 115014,
+      "sha256": "b2fef60a225cfd3bb6196866ffc5aff1c3d2d78702b7a62cded39ae644664a5f"
+    },
+    "beta/assets/stats-report/rounds-completed-q80.webp": {
+      "bytes": 15124,
+      "sha256": "d887d798de4bdbc7b5ae26873e131316bf25829ff8fe4fff6d310bf1a21941b8"
+    },
+    "beta/barry-air/app.mjs": {
+      "bytes": 19955,
+      "sha256": "dbb99d25d818a3f9e87d616093b6b096c42525d753e57d7f10228fd9a74ce854"
+    },
+    "beta/barry-air/assets/barry-crest-left.webp": {
+      "bytes": 51088,
+      "sha256": "6eff45e459b88099b45d7a85b06d4099e3fdf698f5c1d3df94b60714a515f088"
+    },
+    "beta/barry-air/assets/barry-crest.webp": {
+      "bytes": 63614,
+      "sha256": "04d80a7b50db4c12e06aeebb5225cf4ee4f607bc7e42fe3cd08f5d2ef1927135"
+    },
+    "beta/barry-air/assets/barry-wings-clear.webp": {
+      "bytes": 95944,
+      "sha256": "c2fcaefd3e515fc8fc3ff4130327c0360fe560b958a5a07f28bf2c41c443d985"
+    },
+    "beta/barry-air/assets/route-map.svg": {
+      "bytes": 142690,
+      "sha256": "40985a4d1ba7923abab8ae86376c8351d7ee6843c32245797aabf8fb39b534db"
+    },
+    "beta/barry-air/boarding-pass-share.mjs": {
+      "bytes": 5426,
+      "sha256": "b6982c9a5584f3001ac8a65272a9189354d448ab21c13983d3cf03a25f079b31"
+    },
+    "beta/barry-air/campaign-adapter.mjs": {
+      "bytes": 473684,
+      "sha256": "53e8090530f86d23d840da1a2cffb2160a36ceeaa1347cea1565d1d4ae5ca342"
+    },
+    "beta/barry-air/campaign-model.mjs": {
+      "bytes": 5627,
+      "sha256": "a65d9303b8686f735370671b2cd52efa3cbe7cddcb34bb381e88e109f4927368"
+    },
+    "beta/barry-air/flight-path-share.mjs": {
+      "bytes": 8121,
+      "sha256": "cbdee128f389758423fd28bf7a43ac51ffaf6c3c0241b06841e04f6e43c56142"
+    },
+    "beta/barry-air/footer-content.mjs": {
+      "bytes": 2380,
+      "sha256": "0e3491989f57c7199ad5fb1b83b8dab580294a4a7370846365b0bd4b8b5a289d"
+    },
+    "beta/barry-air/footer.mjs": {
+      "bytes": 4886,
+      "sha256": "960a4170fb5040783807980a27e99b6c2128c247ae48dc1fbc36e951aec8cef9"
+    },
+    "beta/barry-air/index.html": {
+      "bytes": 8355,
+      "sha256": "385c15eda3fcd60359b00b8bcf911e47ef49d9afeaf7bcdda52509088f12ff51"
+    },
+    "beta/barry-air/styles.css": {
+      "bytes": 39610,
+      "sha256": "a5639020baeb29087eb1de04d0024907a5c512692774dd324c59b7c2e8faa68c"
+    },
+    "beta/barry-pigeon-mail-small.webp": {
+      "bytes": 24112,
+      "sha256": "9507ccd10a9c1a098d37071546f7268873c00f727ef172d23e04584146e18edb"
+    },
+    "beta/barrys-bits-master-reverse.webp": {
+      "bytes": 51584,
+      "sha256": "d0a7c6bd53b8c540a2e2e6713c4416ca7076b755045881c71e5db24c96b7ea3a"
+    },
+    "beta/boot-room-launcher.js": {
+      "bytes": 6239,
+      "sha256": "28b5887cb629f2b48cb3f6d591559663e5ca551d0d96bb7440ab9bbb4c738f6c"
+    },
+    "beta/campaign-introductions.js": {
+      "bytes": 10360,
+      "sha256": "458f13797d5c7ad7783293a3b62e6db649e61bb647ab7a082128ffcbf34f9695"
+    },
+    "beta/challenges-beta.html": {
+      "bytes": 116198,
+      "sha256": "282e427c91a6e8313d2fbbaee37b243644086137fc981d8639072cc7c7683e14"
+    },
+    "beta/club-details-campaigns.mjs": {
+      "bytes": 3699,
+      "sha256": "7b821e2c498bab77f28f3f2c396bb8bf19bc56dce81188e068a30ca4087cbc2f"
+    },
+    "beta/club-details-engine.mjs": {
+      "bytes": 163487,
+      "sha256": "d192ac39df34148009b9ac73c31906fd2fadda2aca7bb998305d34b1514d19fc"
+    },
+    "beta/club-details-model.mjs": {
+      "bytes": 1231,
+      "sha256": "e904764b1955f0341fa1aab4f4918fe50786aab6546e96279471f630aba6d25e"
+    },
+    "beta/club-details-worker.mjs": {
+      "bytes": 228,
+      "sha256": "0a973119eeb13d0458c35ae208e98148071aae51114340e86736a6d971596258"
+    },
+    "beta/club-details.css": {
+      "bytes": 2987,
+      "sha256": "54b050b4592bf3dfb3bf02cc417989627552bb1e660b4804b1aeee706429594d"
+    },
+    "beta/club-details.html": {
+      "bytes": 3195,
+      "sha256": "d7c3c46c6074e0ba81a635c27cc429a52769394bfacce041d999cfc8f88653be"
+    },
+    "beta/club-details.js": {
+      "bytes": 8122,
+      "sha256": "db19b76b3cb9513244c05bfd79b5df38e4ebbade538636b22ab0b098f562621b"
+    },
+    "beta/clubfinder-beta.html": {
+      "bytes": 645025,
+      "sha256": "8608dfaa8cba4ba20abd1b55b6e2a33e2a25592b72f466205264e461d76fe596"
+    },
+    "beta/clubfinder-journey.css": {
+      "bytes": 4465,
+      "sha256": "4ea1f61fe41af3ff2ba44ec0d62f75781c01b22c55c9e77d4cf30cd37ab600b7"
+    },
+    "beta/clubfinder-journey.html": {
+      "bytes": 7575,
+      "sha256": "540822972c0838269290d3378e5557727fd5b61e96b62c524b4e1666592a5b97"
+    },
+    "beta/competition-fallback.json": {
+      "bytes": 2793029,
+      "sha256": "3838c2c07464f03c632eaadcc3b0d7321cbc83574693033a166c90b7e6b50e82"
+    },
+    "beta/index.html": {
+      "bytes": 301,
+      "sha256": "1210a4906fd120288165582ca205a67ef0b35e95306d660a84bb262ff7d27ed4"
+    },
+    "beta/keep-magic-install.js": {
+      "bytes": 3444,
+      "sha256": "b482cff7ee37a205a85e02084ee04fdff4ba63c4e7850baee774a16225435c5d"
+    },
+    "beta/keep-magic-return.js": {
+      "bytes": 3288,
+      "sha256": "1f45ee6db3fb2f91ed047862366bc30f1e4e58e1fc8f8506deaf8af97380fe6c"
+    },
+    "beta/keep-the-magic-data.js": {
+      "bytes": 2887,
+      "sha256": "3b309b59a599d62b2d0f8202bad822f5fe4f6cab2c3efd45f14bd9c58a71e6e1"
+    },
+    "beta/keep-the-magic-shed.html": {
+      "bytes": 7415,
+      "sha256": "e46c299ec6619c4a1da56df14b8deba3a8b76294677452416b2f20a3751e7c36"
+    },
+    "beta/keep-the-magic-shed.js": {
+      "bytes": 11531,
+      "sha256": "d6c6e75acf499a0eba65ee39cd1b6e53165ef5819b360d16688880f9124924a1"
+    },
+    "beta/keep-the-magic-shed.webmanifest": {
+      "bytes": 839,
+      "sha256": "5fc42bf6dc74b023cd97ca9162dfb9e2c2c1526a4e6a11dd765286c2aaf82247"
+    },
+    "beta/keep-the-magic.html": {
+      "bytes": 5450,
+      "sha256": "f7de903fddfba983f3281057fbaffc68d127d4ff18aa99bf21767f165605ff93"
+    },
+    "beta/legacy-clubfinder-route.js": {
+      "bytes": 483,
+      "sha256": "9b5aa60841a9c3665d2ca79714391c3d8e1b20737185c92697311109e508f76f"
+    },
+    "beta/like-config.json": {
+      "bytes": 84,
+      "sha256": "b923d84f3d6eeb4e120aef4b226dc0b42281926fd6c9f8c4ed24d5af3052cd6e"
+    },
+    "beta/like-tffac.css": {
+      "bytes": 1123,
+      "sha256": "23e315c638e117d90a4cf6a58e4d8f69acad41ede03e5c7d30b9b0d435fb4fc1"
+    },
+    "beta/like-tffac.js": {
+      "bytes": 6110,
+      "sha256": "b682757223bfdb8595e9de91fe647d7a41c7e940c365fbf10a2171e260592493"
+    },
+    "beta/phone-frame-launch.js": {
+      "bytes": 967,
+      "sha256": "7a8a0f2a9971e2218ad3e4a122d06a9e438f1723cfe80aa22d9d943719fd7b23"
+    },
+    "beta/phone-frame-navigation.js": {
+      "bytes": 8184,
+      "sha256": "0b8aa812afd8291676434ab947cbff9347163d8cc592733abf897e83feeff68e"
+    },
+    "beta/phone-frame-shed.css": {
+      "bytes": 783,
+      "sha256": "38e698c5635c6e7f314ec3791b736f421e7ace729600a4e93302ed04ddef798a"
+    },
+    "beta/phone-frame-shed.js": {
+      "bytes": 10232,
+      "sha256": "e5dd48e5fafe81f79d20c72f84d66fc70eebac9c6f7065c6075f29a8aa346884"
+    },
+    "beta/phone-frame.html": {
+      "bytes": 933,
+      "sha256": "9e11c2854511ef53e5e21a042767c70d196085302de628e8ce50ee36bb866b12"
+    },
+    "beta/post-office-launcher.js": {
+      "bytes": 1744,
+      "sha256": "64de1deddfbbf5f9104c56ca120e23442a1ae51ce96363dab9616b44ba98242d"
+    },
+    "beta/post-office.css": {
+      "bytes": 4027,
+      "sha256": "20314b90fb97d2da1c8b4c97d9a2a245749a8f7559d850cc68641d29299345ad"
+    },
+    "beta/post-office.js": {
+      "bytes": 9441,
+      "sha256": "ac2609e3ca62d871c1aca6e49762822feea9c75c51119dce4bfce55bb70940f3"
+    },
+    "beta/public-club-details.json": {
+      "bytes": 78018,
+      "sha256": "05dc5374042d1a818578709428fd5e88ddadfe7b1fe66a9a68e211331fa2760f"
+    },
+    "beta/public-splash.html": {
+      "bytes": 1238,
+      "sha256": "6727eb52e88e765e1f115933dc497fd4c0495532b9b46cb9f288114bdec6c83e"
+    },
+    "beta/refresh-tffac.js": {
+      "bytes": 5666,
+      "sha256": "393bce8ff9aea490c4f7613bf690990a408eb1907597d450a4a11597ba7424e0"
+    },
+    "beta/share-destination.css": {
+      "bytes": 7350,
+      "sha256": "8195694318b764f86b30902e23c49620d0c531ba403ec10a33cd7edb0731f333"
+    },
+    "beta/share-popup-embed.html": {
+      "bytes": 631,
+      "sha256": "a8c121cf9b01d0f44930bab3f84a3014a3ef59a6657073a22f32d609d8ff7f0a"
+    },
+    "beta/splash-campaign-label.js": {
+      "bytes": 1735,
+      "sha256": "051c15497860b0ed3742494cf7a44ee68e35e236da0a9da3f22e775cbe231196"
+    },
+    "beta/stats-beta.html": {
+      "bytes": 3751,
+      "sha256": "1c3996a8ce94862200a48bff765399b5cdb7405374d8d8515b46c51be2206295"
+    },
+    "beta/stats-share-pdf.mjs": {
+      "bytes": 9429,
+      "sha256": "818c183d13a9f9781cacf2503b38a47bb01cf5ae97c7649bc8bf949864421766"
+    },
+    "beta/tffc-clubfinder-logo-q80.webp": {
+      "bytes": 61346,
+      "sha256": "9e2a54bd0c479c6346797ffd01b192380a0e8b6712efaa6257d481521e5c4b40"
+    },
+    "beta/tffc-four-laws-logo-q80.webp": {
+      "bytes": 63256,
+      "sha256": "235c74bcfa5f2c4892d00e7790626b0a203ec1141b6e6fa8c6ec98efc37f211d"
+    },
+    "beta/tffc-share-preview.png.png": {
+      "bytes": 209308,
+      "sha256": "cc309897c5f25c9a759fe4b85bb800a446beb35c711bf71012c73a0ef329461a"
+    },
+    "beta/tffc-splash-logo-q80.webp": {
+      "bytes": 60100,
+      "sha256": "6bb8ae591609e95f220b22ecf684beba56e05e369d1b5c803b09429fa1ae04ef"
+    },
+    "beta/two-rooms-clubfinder.html": {
+      "bytes": 1413,
+      "sha256": "712f8e645eb352f6c0bd4ad30c89cb1d863ab0506c09aa43079d9649224ab8b7"
+    },
+    "beta/two-rooms-shed-scrollbar.css": {
+      "bytes": 290,
+      "sha256": "f8c2d3459e14858f5c7d58d11c82cba4c91ed61d598e65e4ba50abf29ec48ad3"
+    },
+    "beta/two-rooms-splash-locked.css": {
+      "bytes": 5876,
+      "sha256": "92c42777aa307c4f4fad4db7c0db75b622f0ab1ab7698b6441e690bb9d6c2d65"
+    },
+    "beta/two-rooms.css": {
+      "bytes": 5865,
+      "sha256": "ac56a3177de2a8bf84ce681d55a43d92fde2106590be581667bf829ceb698bbc"
+    },
+    "clubfinder.html": {
+      "bytes": 4634303,
+      "sha256": "db4a2a68ccf5e50485362caa8cbce91226b53fad8bc8b07f75d7255dc30e398a"
+    },
+    "counter-config.json": {
+      "bytes": 97,
+      "sha256": "94df3a4c706327d160a9b00e88a483a5e7f8448517f15988578e26e1fbb9051f"
+    },
+    "index.html": {
+      "bytes": 2550,
+      "sha256": "1b6f9fe92d2e072b4d4b005a4737e07fc43ed674ce9f05ad8da72ced010b8041"
+    },
+    "stats.html": {
+      "bytes": 8529,
+      "sha256": "8d707da328d9b0bebc70dfffff39a8126a62dcffa28c88459e50a2a5c65574c9"
+    },
+    "tffac-icon-192.png": {
+      "bytes": 39865,
+      "sha256": "71923a6e8393bd3009307af1ec5ed445301abc7ae24d5a0493ee37ae088e327a"
+    },
+    "tffac-icon-512.png": {
+      "bytes": 187571,
+      "sha256": "e14b3479ad64861ac1b25a578b649057a50c3fae89c1572e0024e3f10b5558c6"
+    },
+    "tffac.webmanifest": {
+      "bytes": 544,
+      "sha256": "a35b9e26328d9a37391554bdedf007f347b30a645adaebbb680ffe4e2f29c371"
+    }
+  },
+  "release_id": "public-stage-2-cd6824f",
+  "schema_version": 1
+}

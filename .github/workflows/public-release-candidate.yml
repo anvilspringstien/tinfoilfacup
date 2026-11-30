@@ -1,0 +1,40 @@
+name: Public release candidate
+on:
+  pull_request:
+    paths:
+      - 'releases/public-stage-2*.json'
+      - 'updater/build_public_release.py'
+      - 'tests/test_public_release_candidate.py'
+      - 'tests/public-release-browser.mjs'
+      - 'tests/keep-magic-install-browser.mjs'
+      - '.github/workflows/public-release-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source, determinism and exact factual scope
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -m updater.build_public_release --check --review-main "$PR_BASE"
+          python3 -m updater.build_public_release --output "$RUNNER_TEMP/public-release"
+          TFFC_PUBLIC_CANDIDATE="$RUNNER_TEMP/public-release" python3 -m unittest discover -s tests -p 'test_public_release_candidate.py'
+      - name: Check website publication and Boot Room, identity and Keep contracts
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_public_club_facts*.py'
+          node --test tests/boot-room.test.mjs tests/boot-room-client.test.mjs tests/boot-room-launcher.test.mjs tests/club-details-model.mjs tests/keep-magic-install-regression.js tests/keep-the-magic-regression.js tests/test_club_website_publication.js
+      - name: Test the generated candidate in an isolated browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium --only-shell
+          node tests/public-release-browser.mjs "$RUNNER_TEMP/public-release"
