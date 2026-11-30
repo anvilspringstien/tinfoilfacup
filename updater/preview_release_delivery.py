@@ -25,6 +25,7 @@ from updater.build_public_release import INVENTORY, MANIFEST, ROOT, json_bytes, 
 POLICY = ROOT / 'releases/public-preview-policy.json'
 CANONICAL = '/competition.json'
 STATUS = '/beta/competition-check-status.json'
+DEVICE_FIXTURE = '/__preview__/test-campaign'
 ROOM = '/beta/boot-room/'
 SHED_FALLBACKS = {'/beta/competition.json', '/beta/competition-fallback.json'}
 TYPES = {'.mjs': 'text/javascript', '.js': 'text/javascript',
@@ -217,13 +218,16 @@ class Shed:
 
 
 class PreviewServer(ThreadingHTTPServer):
-    def __init__(self, address, lane, releases, shed, feed, status, tls=None, credential=None):
+    def __init__(self, address, lane, releases, shed, feed, status, tls=None, credential=None,
+                 allow_postcodes=False, device_fixture=False):
         self.lane = lane
         self.releases = releases
         self.shed = shed
         self.feed = feed
         self.status = status
         self.credential = credential
+        self.device_fixture = device_fixture
+        self.connect_sources = "'self'" + (" https://api.postcodes.io" if allow_postcodes else "")
         super().__init__(address, PreviewHandler)
         self.hostnames = {self.server_address[0]}
         if self.server_address[0] == '127.0.0.1':
@@ -233,6 +237,10 @@ class PreviewServer(ThreadingHTTPServer):
             self.socket = tls.wrap_socket(self.socket, server_side=True)
 
     def route(self, pathname):
+        if pathname == DEVICE_FIXTURE:
+            if self.lane != 'public' or not self.device_fixture:
+                raise FileNotFoundError(pathname)
+            return test_campaign_setup(), 'text/html; charset=utf-8', 'fixture'
         if pathname == CANONICAL or (self.lane == 'shed' and pathname in SHED_FALLBACKS):
             data = self.feed.read_bytes()
             snapshot = json.loads(data)
@@ -253,6 +261,35 @@ class PreviewServer(ThreadingHTTPServer):
         data, revision = (self.releases.public(filename) if self.lane == 'public' else self.shed.read(filename))
         extension = Path(filename).suffix
         return data, TYPES.get(extension) or mimetypes.guess_type(filename)[0] or 'application/octet-stream', revision
+
+
+def test_campaign_setup():
+    backup = json.loads((ROOT / 'tests/fixtures/release-preview-campaign.json').read_bytes())
+    storage = json.dumps(backup).replace('<', '\\u003c')
+    return ('''<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Private preview setup</title>
+<h1>Prepare a disposable Campaign</h1>
+<p>This creates a synthetic Campaign in your empty preview browser only.</p>
+<button type="button" id="prepare">Prepare test Campaign</button>
+<p id="setup-result" role="status"></p><a href="/">Open Public preview</a>
+<script src="/beta/keep-the-magic-data.js"></script>
+<script>
+const fixture = DATA;
+document.getElementById('prepare').onclick = () => {
+  const result = document.getElementById('setup-result');
+  try {
+    if(TffcMagicBackup.KEYS.some(key => localStorage.getItem(key) !== null)){
+      result.textContent = 'Existing preview Campaign retained.';
+      return;
+    }
+    TffcMagicBackup.restore(localStorage, fixture);
+    result.textContent = 'Test Campaign ready.';
+  } catch {
+    result.textContent = 'Test Campaign could not be prepared.';
+  }
+};
+</script></html>
+''').replace('DATA', storage, 1).encode()
 
 
 class PreviewHandler(BaseHTTPRequestHandler):
@@ -276,7 +313,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('X-Robots-Tag', 'noindex, nofollow')
         self.send_header('Content-Security-Policy',
-                         "connect-src 'self'; form-action 'self'; frame-src 'self'; "
+                         f"connect-src {self.server.connect_sources}; form-action 'self'; frame-src 'self'; "
                          "script-src 'self' 'unsafe-inline'; frame-ancestors 'self'")
         if revision is not None:
             self.send_header('X-TFFC-Preview-Release', revision)
@@ -351,7 +388,8 @@ def serve(args, releases):
     shed = Shed(args.shed_repo.resolve(), args.shed_ref)
     feed = args.competition.resolve()
     status = args.check_status.resolve()
-    common = (releases, shed, feed, status, tls, password)
+    common = (releases, shed, feed, status, tls, password,
+              args.allow_postcodes, args.device_fixture)
     with PreviewServer((args.bind, args.public_port), 'public', *common) as public:
         with PreviewServer((args.bind, args.shed_port), 'shed', *common) as testing:
             protocol = 'https' if tls else 'http'
@@ -391,6 +429,10 @@ def main():
     run.add_argument('--cert', type=Path)
     run.add_argument('--key', type=Path)
     run.add_argument('--password-file', type=Path)
+    run.add_argument('--device-fixture', action='store_true',
+                     help='Enable an explicit disposable Campaign setup page for owner testing')
+    run.add_argument('--allow-postcodes', action='store_true',
+                     help='Allow the established postcode lookup host in this private preview only')
     args = parser.parse_args()
     try:
         releases = Releases(args.state)

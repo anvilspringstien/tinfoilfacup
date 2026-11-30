@@ -12,7 +12,7 @@ import threading
 import unittest
 
 from updater.build_public_release import INVENTORY, ROOT, json_bytes, sha256
-from updater.preview_release_delivery import CANONICAL, STATUS, PreviewServer, Releases, Shed
+from updater.preview_release_delivery import CANONICAL, DEVICE_FIXTURE, STATUS, PreviewServer, Releases, Shed
 
 
 @contextmanager
@@ -105,6 +105,7 @@ class PreviewRoutingTests(unittest.TestCase):
             self.assertEqual(request(shed, '/.local-internal.json')[0], 400)
             self.assertEqual(request(public, '/', Host='tinfoilfacup.com')[0], 400)
             self.assertEqual(request(public, '/', 'POST')[0], 405)
+            self.assertEqual(request(public, DEVICE_FIXTURE)[0], 404)
             self.assertEqual(request(public, '/?release=shed', Cookie='preview=shed')[2], original)
             for name in ['/index.html', '/clubfinder.html?stats=1', '/beta/index.html',
                          '/beta/club-details.html?club=Trafford', '/beta/barry-air/',

@@ -53,7 +53,7 @@ store.stage('successor', fixture, lock, sha256(lock))
 `, state, join(tmp, 'successor')]);
 
   delivery = spawn('python3', ['-m', 'updater.preview_release_delivery', '--state', state,
-    'serve', '--public-port', '0', '--shed-port', '0', '--shed-repo', shedRepo],
+    'serve', '--public-port', '0', '--shed-port', '0', '--shed-repo', shedRepo, '--device-fixture'],
     {stdio:['ignore','pipe','inherit']});
   const lines=readline.createInterface({input:delivery.stdout});
   const [line]=await Promise.race([once(lines,'line'),once(delivery,'exit').then(([code])=>{
@@ -101,9 +101,11 @@ store.stage('successor', fixture, lock, sha256(lock))
   });
   const owner=await warm.newPage();
   await owner.goto(publicURL+'/');
-  const record={originName:'Newton Aycliffe FC',postcode:'DL5 4RQ',searchNumber:18765,
-    callSign:'Tango Foxtrot 2 Alpha Charlie 18765',pigeonName:'Rollback Pigeon',ended:false};
-  await owner.evaluate(({key,record})=>localStorage.setItem(key,JSON.stringify(record)),{key:startKey,record});
+  await owner.goto(publicURL+'/__preview__/test-campaign');
+  await owner.getByRole('button',{name:'Prepare test Campaign'}).click();
+  await owner.getByText('Test Campaign ready.').waitFor();
+  await owner.getByRole('button',{name:'Prepare test Campaign'}).click();
+  await owner.getByText('Existing preview Campaign retained.').waitFor();
   await owner.goto(publicURL+'/clubfinder.html?compat=1#kept');
   await owner.waitForURL(url=>url.pathname==='/beta/phone-frame.html'&&url.searchParams.get('compat')==='1');
   assert.equal(new URL(owner.url()).hash,'#kept');

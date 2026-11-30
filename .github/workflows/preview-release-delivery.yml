@@ -6,6 +6,7 @@ on:
       - 'updater/preview_release_delivery.py'
       - 'tests/test_preview_release_delivery.py'
       - 'tests/preview-release-browser.mjs'
+      - 'tests/fixtures/release-preview-campaign.json'
       - '.github/workflows/preview-release-delivery.yml'
 permissions:
   contents: read

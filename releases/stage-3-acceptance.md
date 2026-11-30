@@ -59,9 +59,19 @@ Keep the URLs on the private LAN. Stop the server after acceptance. If trusted
 private TLS is unavailable, record the physical preview as blocked.
 
 The preview retains the existing service URLs and uses local fixtures. For
-postcode or Counter-dependent scenarios use the automated fixture or transfer
-a disposable Campaign between two **preview** profiles with Keep. Use the live
-site separately for the normal authorised hosted Boot Room check.
+hands-on testing, start the server with `--device-fixture --allow-postcodes`.
+In an empty disposable preview profile visit `/__preview__/test-campaign`,
+choose **Prepare test Campaign**, and open Public preview. This opt-in setup
+page uses a synthetic Newton Aycliffe Campaign and does not overwrite existing
+preview progress. It is outside the application inventory and returns 404
+unless explicitly enabled. The optional postcode setting enables the existing
+Postcodes.io lookup only. Counter, feedback and other external app fetches
+stay blocked. Use the live site separately for authorised hosted Boot Room.
+
+The existing Keep manual backup upload rejected the valid synthetic file
+because its UI passes the validated payload back to the backup validator.
+The accepted asset is unchanged. The setup page avoids depending on that
+separate maintenance item. The cookie-only install handover has its own test.
 
 ## Headquarters device checklist
 
