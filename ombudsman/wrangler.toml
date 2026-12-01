@@ -4,6 +4,17 @@ compatibility_date = "2026-10-14"
 workers_dev = true
 keep_vars = true
 
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = false
+
 [triggers]
 crons = ["20 * * * *"]
 
