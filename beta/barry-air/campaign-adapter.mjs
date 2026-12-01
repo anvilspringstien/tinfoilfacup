@@ -517,7 +517,8 @@ async function tinFoilPigeonCoords(postcode){
     if(!r.ok){TIN_FOIL_PIGEON_COORD_CACHE.set(pc,null);return null;}
     const j=await r.json();
     const hit=j&&j.result;
-    const coord=hit&&(clubfinderCoordinates(hit.latitude,hit.longitude)||reviewedGroundPostcodePoint(hit.postcode||pc));
+    const coord=hit&&(clubfinderCoordinates(hit.latitude,hit.longitude)
+      ||(samePostcode(pc,hit.postcode)?reviewedGroundPostcodePoint(pc):null));
     TIN_FOIL_PIGEON_COORD_CACHE.set(pc,coord);
     return coord;
   }catch(e){

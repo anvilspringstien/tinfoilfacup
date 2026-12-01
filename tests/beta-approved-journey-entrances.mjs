@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium, devices} from 'playwright';
+import {campaignView} from '../beta/barry-air/campaign-adapter.mjs';
 
 const origin=process.env.TFFC_PREVIEW_BASE || 'http://127.0.0.1:8765';
 const browser = await chromium.launch();
@@ -123,7 +124,9 @@ try {
   await islands.route('https://api.postcodes.io/**',route=>{
     if(route.request().method()==='POST')return route.fulfill({json:{result:[]}});
     const postcode=decodeURIComponent(new URL(route.request().url()).pathname.split('/').at(-1)).toUpperCase();
-    return route.fulfill({json:{result:{postcode,latitude:null,longitude:null}}});
+    // Return a valid but different ground postcode for the mismatch case.
+    const echoedPostcode=postcode==='GY2 4ZZ'?'GY2 4BB':postcode;
+    return route.fulfill({json:{result:{postcode:echoedPostcode,latitude:null,longitude:null}}});
   });
   const islandPage=await islands.newPage();
   const islandApp=app(islandPage),islandLaws=islandApp.frameLocator('.tffc-exact-master-frame');
@@ -135,11 +138,22 @@ try {
     await card.getByRole('heading',{name:'Nearest: '+club,exact:true}).waitFor();
     assert.ok((await card.locator('.meta').first().innerText()).includes(postcode+' • 0.0 miles'));
   }
-  await islandLaws.locator('#postcode').fill('JE2 4ZZ');
-  await islandLaws.getByRole('button',{name:'Find My Club'}).click();
-  await islandLaws.getByText('Coordinates are unavailable for this postcode. Try another postcode.').waitFor();
-  assert.equal(islandAllocations(),2,'an unresolved coordinate must not allocate a search identity');
+  for(const postcode of ['JE2 4ZZ','GY2 4ZZ']){
+    await islandLaws.locator('#postcode').fill(postcode);
+    await islandLaws.getByRole('button',{name:'Find My Club'}).click();
+    await islandLaws.getByText('Coordinates are unavailable for this postcode. Try another postcode.').waitFor();
+    assert.equal(islandAllocations(),2,'an unresolved coordinate must not allocate a search identity');
+  }
   await islands.close();
+
+  // Barry Air uses the generated adapter instead of the framed search code.
+  const withEcho=postcode=>campaignView(null,async()=>({
+    ok:true,
+    json:async()=>({result:{postcode,latitude:null,longitude:null}}),
+  }));
+  assert.deepEqual(await withEcho('gy24bb').tinFoilPigeonCoords('GY2 4BB'),{lat:49.47402,lon:-2.538714});
+  assert.equal(await withEcho('GY2 4BB').tinFoilPigeonCoords('GY2 4ZZ'),null);
+  assert.equal(await withEcho(null).tinFoilPigeonCoords('GY2 4BB'),null);
 
   // Simulate a cached shell renderer that still asks for beta/index.html.
   const {context:cached}=await newContext({reducedMotion:'reduce'});

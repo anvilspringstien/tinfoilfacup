@@ -437,7 +437,8 @@ const aliases={'1874 Northwich FC':'1874 Northwich','AFC Telford United FC':'AFC
   if(!r.ok)throw Error('Postcode not found');
   const {result}=await r.json();
   if(!result)throw Error('Postcode not found');
-  const point=clubfinderCoordinates(result.latitude,result.longitude)||reviewedGroundPostcodePoint(result.postcode);
+  const point=clubfinderCoordinates(result.latitude,result.longitude)
+    ||(samePostcode(pc,result.postcode)?reviewedGroundPostcodePoint(pc):null);
   if(!point)throw Error('Coordinates are unavailable for this postcode. Try another postcode.');
   window.__tinFoilPostcode=result.postcode;
   return {...point,postcode:result.postcode};
@@ -1993,7 +1994,8 @@ async function tinFoilPigeonCoords(postcode){
     if(!r.ok){TIN_FOIL_PIGEON_COORD_CACHE.set(pc,null);return null;}
     const j=await r.json();
     const hit=j&&j.result;
-    const coord=hit&&(clubfinderCoordinates(hit.latitude,hit.longitude)||reviewedGroundPostcodePoint(hit.postcode||pc));
+    const coord=hit&&(clubfinderCoordinates(hit.latitude,hit.longitude)
+      ||(samePostcode(pc,hit.postcode)?reviewedGroundPostcodePoint(pc):null));
     TIN_FOIL_PIGEON_COORD_CACHE.set(pc,coord);
     return coord;
   }catch(e){
