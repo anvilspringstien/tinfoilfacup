@@ -5,6 +5,23 @@ const HOUR = 3600000;
 const SCANS = {results:"scan-results.yml",draw:"scan-draw.yml"};
 const dispatches = new Set();
 
+// Logs use fixed labels, status codes and allowlisted exception types. Never
+// log exception messages, request URLs, headers, bodies or the Worker environment.
+function exceptionKind(error) {
+  const name=error?.name;
+  return ["AbortError","TimeoutError","TypeError","SyntaxError"].includes(name)?name:"Error";
+}
+async function requestUpstream(url, options, upstream, operation) {
+  try {
+    const response=await fetch(url,options);
+    console.info({event:"ombudsman_upstream",upstream,operation,http_status:response.status});
+    return response;
+  } catch(error) {
+    console.info({event:"ombudsman_upstream",upstream,operation,exception:exceptionKind(error)});
+    throw error;
+  }
+}
+
 function targets(env) {
   return {results:env.RESULTS_WORKFLOW_ID||SCANS.results,draw:env.DRAW_WORKFLOW_ID||SCANS.draw};
 }
@@ -21,10 +38,10 @@ function classify(runs, now, maxAgeHours = 3) {
   if (run.status !== "completed") return {state:"pending",reason:"scheduled_run_"+run.status,run_id:run.id};
   return {state:"healthy",reason:"recent_scheduled_success",run_id:run.id};
 }
-async function github(path, env) {
+async function github(path, env, operation) {
   const headers = {"Accept":"application/vnd.github+json","User-Agent":"tffc-independent-ombudsman","X-GitHub-Api-Version":"2022-11-28"};
   if (env.GITHUB_TOKEN) headers.Authorization = "Bearer " + env.GITHUB_TOKEN;
-  const res = await fetch(API+path,{headers,cf:{cacheTtl:0}});
+  const res = await requestUpstream(API+path,{headers,cf:{cacheTtl:0}},"github",operation);
   if (!res.ok) throw new Error("GitHub API HTTP "+res.status);
   return res.json();
 }
@@ -32,7 +49,7 @@ async function check(env) {
   const now=Date.now(), maxAge=Math.max(1,Number(env.MAX_AGE_HOURS||3));
   const checks={};
   for(const [name,id] of Object.entries(targets(env))) {
-    const data=await github("/actions/workflows/"+encodeURIComponent(id)+"/runs?event=schedule&branch=main&per_page=30",env);
+    const data=await github("/actions/workflows/"+encodeURIComponent(id)+"/runs?event=schedule&branch=main&per_page=30",env,name+"_schedule");
     checks[name]=classify(data.workflow_runs,now,maxAge);
   }
   const states=Object.values(checks).map(x=>x.state);
@@ -54,7 +71,7 @@ async function catchUpScan(name, missed, env) {
   try {
     const previous=JSON.parse(await env.OMBUDSMAN_KV.get(key)||"null");
     if (previous?.after_run_id===missed.run_id) return previous;
-    const data=await github(path+"/runs?branch=main&per_page=100",env);
+    const data=await github(path+"/runs?branch=main&per_page=100",env,name+"_catch_up_check");
     if (!Array.isArray(data.workflow_runs)) return {state:"blocked",reason:"no_run_data"};
     const runs=data.workflow_runs;
     if (runs.some(run=>run.status!=="completed")) return {state:"skipped",reason:"scan_already_active"};
@@ -68,7 +85,7 @@ async function catchUpScan(name, missed, env) {
     await env.OMBUDSMAN_KV.put(key,JSON.stringify(attempt));
     let outcome;
     try {
-      const response=await fetch(API+path+"/dispatches",{
+      const response=await requestUpstream(API+path+"/dispatches",{
         method:"POST",
         headers:{
           "Accept":"application/vnd.github+json",
@@ -78,7 +95,7 @@ async function catchUpScan(name, missed, env) {
           "X-GitHub-Api-Version":"2022-11-28"
         },
         body:JSON.stringify({ref:"main",inputs:{publish:true}})
-      });
+      },"github",name+"_catch_up_dispatch");
       outcome=response.ok ? {state:"accepted"} : {state:"failed",reason:"dispatch_http_"+response.status};
     } catch {
       outcome={state:"unconfirmed",reason:"dispatch_response_unavailable"};
@@ -116,11 +133,11 @@ function alertText(report) {
 }
 async function deliverEmail(report,env) {
   if(!env.ALERT_RELAY_URL || !env.ALERT_RELAY_SECRET) throw new Error("email_relay_not_configured");
-  const response=await fetch(env.ALERT_RELAY_URL,{
+  const response=await requestUpstream(env.ALERT_RELAY_URL,{
     method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({secret:env.ALERT_RELAY_SECRET,subject:"TFFC Ombudsman: "+report.state.toUpperCase(),message:alertText(report)}),
     redirect:"follow"
-  });
+  },"alert_relay","send_email");
   // Apps Script ContentService can return HTTP 200 even on a caught error.
   if(!response.ok || (await response.text()).trim()!=="OK") throw new Error("email_relay_delivery_unconfirmed");
 }
@@ -181,13 +198,26 @@ async function publish(report,env,now=Date.now()) {
 }
 async function inspect(env) {
   let report;
-  try {report=await check(env);} catch(e) {report={state:"unknown",reason:"api_unavailable_or_error",detail:String(e.message||e)};}
+  try {report=await check(env);} catch(e) {
+    console.info({event:"ombudsman_check_failed",exception:exceptionKind(e)});
+    report={state:"unknown",reason:"api_unavailable_or_error",detail:String(e.message||e)};
+  }
   await catchUp(report,env);
   await publish(report,env);
   return report;
 }
+async function inspectScheduled(event,env) {
+  const scheduled_time=event.scheduledTime;
+  try {
+    const report=await inspect(env);
+    console.info({event:"ombudsman_invocation",scheduled_time,outcome:"completed",state:report.state});
+  } catch(error) {
+    console.info({event:"ombudsman_invocation",scheduled_time,outcome:"failed",exception:exceptionKind(error)});
+    throw new Error("ombudsman_scheduled_invocation_failed");
+  }
+}
 export default {
-  async scheduled(_event,env,ctx){ctx.waitUntil(inspect(env));},
+  async scheduled(event,env,ctx){ctx.waitUntil(inspectScheduled(event,env));},
   async fetch(request,env){
     const pathname=new URL(request.url).pathname;
     if(pathname!=="/health" && pathname!=="/test-email") return new Response("Not found",{status:404});
@@ -199,12 +229,17 @@ export default {
         await deliverEmail(report,env);
         return Response.json({status:"sent"});
       } catch(e) {
-        console.error("Ombudsman test email failed:",String(e.message||e));
+        console.info({event:"ombudsman_test_email_failed",exception:exceptionKind(e)});
         return Response.json({status:"failed",reason:"email_relay_delivery_unconfirmed"},{status:502});
       }
     }
-    const report=env.OMBUDSMAN_KV?JSON.parse((await env.OMBUDSMAN_KV.get("last_report"))||"null"):null;
-    return Response.json(report?.report||{state:"unknown",reason:"no_report_yet"});
+    try {
+      const report=env.OMBUDSMAN_KV?JSON.parse((await env.OMBUDSMAN_KV.get("last_report"))||"null"):null;
+      return Response.json(report?.report||{state:"unknown",reason:"no_report_yet"});
+    } catch(error) {
+      console.info({event:"ombudsman_health_failed",exception:exceptionKind(error)});
+      throw new Error("ombudsman_health_read_failed");
+    }
   }
 };
 export {classify,check,publish,inspect};
