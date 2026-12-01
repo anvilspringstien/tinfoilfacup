@@ -5,6 +5,7 @@ import unittest
 
 BETA = Path("beta/clubfinder-beta.html")
 COMPETITION = Path("competition.json")
+DRAW_EVIDENCE = Path("tests/fixtures/weston-third-qualifying-draw-2026.json")
 
 
 def canon(name):
@@ -55,9 +56,10 @@ class BetaReplayConditionalDrawRegression(unittest.TestCase):
         self.assertTrue(draw_identity_compatible("Weston SM", "Weston Super Mare FC"))
 
     def test_weston_has_one_third_qualifying_conditional_slot(self):
+        frozen_draw = json.loads(DRAW_EVIDENCE.read_text(encoding="utf-8"))
         seen = set()
         matches = []
-        for fixture in (self.data.get("fixtures") or {}).values():
+        for fixture in frozen_draw["fixtures"]:
             sig = (
                 fixture.get("round"),
                 fixture.get("home"),
@@ -78,7 +80,26 @@ class BetaReplayConditionalDrawRegression(unittest.TestCase):
         self.assertEqual(fixture.get("round"), "Third Round Qualifying")
         self.assertEqual(fixture.get("date"), "2026-10-03")
         self.assertTrue(fixture.get("conditional"))
-        self.assertIn("Wimborne", fixture.get("away", ""))
+        self.assertEqual(fixture["away"], "Weston Super Mare or Wimborne Town")
+
+    def test_wimborne_replay_winner_resolved_the_historical_slot(self):
+        replay = next(
+            result for result in self.data["result_history"]["Wimborne Town"]
+            if result["date"] == "2026-09-22" and result["away"] == "Weston-super-Mare"
+        )
+        self.assertEqual(replay["round"], "Second Round Qualifying Replay")
+        self.assertEqual((replay["home_score"], replay["away_score"]), (1, 1))
+        self.assertEqual((replay["decision"], replay["winner"]), ("penalties", "Wimborne Town"))
+
+        round_fixtures = self.data["round_fixtures"]["Third Round Qualifying"]
+        matches = [
+            fixture for fixture in round_fixtures
+            if fixture["date"] == "2026-10-03"
+            and fixture["home"] == "Crowborough Athletic"
+        ]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["away"], "Wimborne Town")
+        self.assertFalse(matches[0].get("conditional"))
 
 
 if __name__ == "__main__":
