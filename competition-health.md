@@ -1,6 +1,6 @@
 # Tin Foil FA Cup — Competition Health
 
-Last checked: **01/12/2026, 23:57:23 GMT**
+Last checked: **02/12/2026, 04:40:32 GMT**
 
 ## Chronology coverage
 
