@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "competition_updated_at": "2026-11-27T08:34:49.721753+00:00",
+  "competition_updated_at": "2026-12-02T04:39:39.002031+00:00",
   "eligible": 651,
   "current_clubs": 40,
   "current_verified": 40,
   "current_linked": 40,
-  "eligible_linked": 350,
+  "eligible_linked": 349,
   "rows": [
     {
       "club": "AFC Fylde",
@@ -774,34 +774,12 @@
       "evidence": []
     },
     {
-      "club": "Barnoldswick Town FC",
-      "identities": [
-        "Barnoldswick Town FC"
-      ],
-      "current_competition": false,
-      "website": "https://www.barnoldswicktown.com/",
-      "status": "needs_verification",
-      "priority": 1,
-      "evidence": []
-    },
-    {
       "club": "Carlisle City FC",
       "identities": [
         "Carlisle City FC"
       ],
       "current_competition": false,
       "website": "https://www.carlislecityfc.co.uk/",
-      "status": "needs_verification",
-      "priority": 1,
-      "evidence": []
-    },
-    {
-      "club": "Kendal Town FC",
-      "identities": [
-        "Kendal Town FC"
-      ],
-      "current_competition": false,
-      "website": "https://kendaltownfc.org/",
       "status": "needs_verification",
       "priority": 1,
       "evidence": []
@@ -4992,6 +4970,24 @@
           "evidence_url": "https://barking-fc.co.uk/wp-content/programmes/Grays020825.pdf",
           "verified_on": "2026-11-17",
           "ledger": "club_website_verified_batch_26.json"
+        }
+      ]
+    },
+    {
+      "club": "Barnoldswick Town FC",
+      "identities": [
+        "Barnoldswick Town FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.pitchero.com/clubs/barnoldswicktown/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.pitchero.com/clubs/barnoldswicktown/",
+          "evidence_url": "https://www.nwcfl.com/clubpage.php?id=7",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_32.json"
         }
       ]
     },
@@ -9440,6 +9436,26 @@
           "evidence_url": "https://www.ilfordfc.co.uk/stadium",
           "verified_on": "2026-11-14",
           "ledger": "club_website_verified_batch_23.json"
+        }
+      ]
+    },
+    {
+      "club": "Kendal Town FC",
+      "identities": [
+        "Kendal Town FC"
+      ],
+      "current_competition": false,
+      "website": null,
+      "status": "withdrawn",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://kendaltownfc.org/",
+          "evidence_url": "https://www.northernfootballleague.org/team/kendal-town/",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_32.json",
+          "status": "owner_confirmed_unsuitable_destination",
+          "reason": "The mapped site contained betting articles and the audit found no verified current club programme there. Headquarters approved withdrawal and directed that the website remain absent until a suitable official replacement is verified."
         }
       ]
     },

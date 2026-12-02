@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-12-02",
+  "scope": "Headquarters-approved website safety dispositions. Incidents remain open until hosted Public verification.",
+  "reviewed_count": 2,
+  "verified": [
+    {
+      "club": "Barnoldswick Town FC",
+      "url": "https://www.pitchero.com/clubs/barnoldswicktown/",
+      "replaces_url": "https://www.barnoldswicktown.com/",
+      "status": "verified_official_club_site",
+      "evidence_url": "https://www.nwcfl.com/clubpage.php?id=7",
+      "supporting_evidence_urls": [
+        "https://www.pitchero.com/clubs/barnoldswicktown/contact/",
+        "https://www.pitchero.com/clubs/barnoldswicktown/teams/73439/match-centre/1-20008628"
+      ],
+      "reason": "The prior domain redirected to unrelated gambling content during the 2 December audit. Headquarters independently corroborated and physically reviewed the league-linked, club-managed replacement."
+    }
+  ],
+  "withdrawn": [
+    {
+      "club": "Kendal Town FC",
+      "aliases": ["Kendal Town"],
+      "url": "https://kendaltownfc.org/",
+      "status": "owner_confirmed_unsuitable_destination",
+      "evidence_url": "https://www.northernfootballleague.org/team/kendal-town/",
+      "reason": "The mapped site contained betting articles and the audit found no verified current club programme there. Headquarters approved withdrawal and directed that the website remain absent until a suitable official replacement is verified."
+    }
+  ]
+}
