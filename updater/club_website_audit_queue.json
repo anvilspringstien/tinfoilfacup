@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "competition_updated_at": "2026-11-27T08:34:49.721753+00:00",
+  "competition_updated_at": "2026-12-02T04:39:39.002031+00:00",
   "eligible": 651,
   "current_clubs": 40,
   "current_verified": 40,
   "current_linked": 40,
-  "eligible_linked": 350,
+  "eligible_linked": 355,
   "rows": [
     {
       "club": "AFC Fylde",
@@ -761,17 +761,6 @@
           "ledger": "club_website_verified_batch_04.json"
         }
       ]
-    },
-    {
-      "club": "Ashington FC",
-      "identities": [
-        "Ashington FC"
-      ],
-      "current_competition": false,
-      "website": "https://www.ashingtonafc.com/",
-      "status": "needs_verification",
-      "priority": 1,
-      "evidence": []
     },
     {
       "club": "Barnoldswick Town FC",
@@ -2083,17 +2072,6 @@
       "evidence": []
     },
     {
-      "club": "Padiham FC",
-      "identities": [
-        "Padiham FC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
       "club": "Parkgate FC",
       "identities": [
         "Parkgate FC"
@@ -2108,17 +2086,6 @@
       "club": "Paulton Rovers FC",
       "identities": [
         "Paulton Rovers FC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
-      "club": "Penn & Tylers Green FC",
-      "identities": [
-        "Penn & Tylers Green FC"
       ],
       "current_competition": false,
       "website": null,
@@ -2361,17 +2328,6 @@
       "club": "Real Bedford FC",
       "identities": [
         "Real Bedford FC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
-      "club": "Redbridge FC",
-      "identities": [
-        "Redbridge FC"
       ],
       "current_competition": false,
       "website": null,
@@ -2845,17 +2801,6 @@
       "club": "Snodland Town FC",
       "identities": [
         "Snodland Town FC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
-      "club": "Soham Town Rangers FC",
-      "identities": [
-        "Soham Town Rangers FC"
       ],
       "current_competition": false,
       "website": null,
@@ -3505,17 +3450,6 @@
       "club": "Virginia Water FC",
       "identities": [
         "Virginia Water FC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
-      "club": "Wallingford & Crowmarsh FC",
-      "identities": [
-        "Wallingford & Crowmarsh FC"
       ],
       "current_competition": false,
       "website": null,
@@ -4704,6 +4638,24 @@
           "evidence_url": "https://ashfordunitedfc.com/contact/",
           "verified_on": "2026-10-23",
           "ledger": "club_website_verified_batch_05.json"
+        }
+      ]
+    },
+    {
+      "club": "Ashington FC",
+      "identities": [
+        "Ashington FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.ashingtonafc.com/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.ashingtonafc.com/",
+          "evidence_url": "https://www.ashingtonafc.com/team/ashington/",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
         }
       ]
     },
@@ -9786,6 +9738,24 @@
       ]
     },
     {
+      "club": "Padiham FC",
+      "identities": [
+        "Padiham FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.pitchero.com/clubs/padihamfc/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.pitchero.com/clubs/padihamfc/",
+          "evidence_url": "https://www.pitchero.com/clubs/padihamfc/matches/2026/11",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
+        }
+      ]
+    },
+    {
       "club": "Pagham FC",
       "identities": [
         "Pagham FC"
@@ -9836,6 +9806,24 @@
           "evidence_url": "https://www.penistonechurchfc.com/contact-us",
           "verified_on": "2026-11-20",
           "ledger": "club_website_verified_batch_27.json"
+        }
+      ]
+    },
+    {
+      "club": "Penn & Tylers Green FC",
+      "identities": [
+        "Penn & Tylers Green FC"
+      ],
+      "current_competition": false,
+      "website": "https://ptgfc.co.uk/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://ptgfc.co.uk/",
+          "evidence_url": "https://ptgfc.co.uk/mens-fixtures/",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
         }
       ]
     },
@@ -9894,6 +9882,24 @@
       ]
     },
     {
+      "club": "Redbridge FC",
+      "identities": [
+        "Redbridge FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.redbridgefc.co.uk/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.redbridgefc.co.uk/",
+          "evidence_url": "https://www.redbridgefc.co.uk/teams/18804/fixtures-results",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
+        }
+      ]
+    },
+    {
       "club": "Scunthorpe United FC",
       "identities": [
         "Scunthorpe United FC"
@@ -9944,6 +9950,24 @@
           "evidence_url": "https://www.sloughtownfc.com/terms-of-use",
           "verified_on": "2026-11-27",
           "ledger": "club_website_verified_batch_29.json"
+        }
+      ]
+    },
+    {
+      "club": "Soham Town Rangers FC",
+      "identities": [
+        "Soham Town Rangers FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.strfc.co.uk/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.strfc.co.uk/",
+          "evidence_url": "https://www.strfc.co.uk/teams/55172/fixtures-results",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
         }
       ]
     },
@@ -10108,6 +10132,24 @@
           "evidence_url": "https://www.vauxhallmotorsfc.co.uk/",
           "verified_on": "2026-10-23",
           "ledger": "club_website_verified_batch_05.json"
+        }
+      ]
+    },
+    {
+      "club": "Wallingford & Crowmarsh FC",
+      "identities": [
+        "Wallingford & Crowmarsh FC"
+      ],
+      "current_competition": false,
+      "website": "https://wandcfc.co.uk/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://wandcfc.co.uk/",
+          "evidence_url": "https://www.wandcfc.co.uk/teams/mens-1st-team/fixtures-results",
+          "verified_on": "2026-12-02",
+          "ledger": "club_website_verified_batch_33.json"
         }
       ]
     },
