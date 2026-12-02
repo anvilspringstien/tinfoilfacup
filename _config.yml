@@ -1,0 +1,19 @@
+# Preserve the github-pages default CNAME exclusion from generated artifacts.
+# Pages keeps the custom-domain setting and the root CNAME source unchanged.
+exclude:
+  - CNAME
+  - beta/challenges-beta-DIAGNOSTIC-10B.html
+  - beta/challenges-beta-DIAGNOSTIC-10C.html
+  - beta/challenges-beta-DIAGNOSTIC-10D.html
+  - beta/challenges-load-diagnostic-clubfinder.html
+  - beta/challenges-load-diagnostic.html
+  - beta/clubfinder-beta-DIAGNOSTIC-10B.html
+  - beta/clubfinder-beta-DIAGNOSTIC-10C.html
+  - beta/clubfinder-beta-DIAGNOSTIC-10D.html
+  - beta/clubfinder-beta-DIAGNOSTIC-11.html
+  - beta/clubfinder-c10-web-test.html
+  - beta/clubfinder-load-diagnostic-normal.html
+  - beta/clubfinder-load-diagnostic-shell.html
+  - beta/clubfinder-shell-prototype-engine.js
+  - beta/clubfinder-shell-prototype.html
+  - mission-control-worker/worker.mjs

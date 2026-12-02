@@ -10,9 +10,10 @@ from updater.apply_beta_current_ground_names import apply_names, literal
 
 ROOT = Path(__file__).resolve().parents[1]
 SECURITY_HOLD = 'owner_observed_security_warning'
+BLOCKING_WITHDRAWALS = {SECURITY_HOLD, 'owner_confirmed_unsuitable_destination'}
 WEBSITE_SECTIONS = {
     'verified': {'verified_official_club_site'},
-    'withdrawn': {'club_confirmed_offline', SECURITY_HOLD},
+    'withdrawn': {'club_confirmed_offline', *BLOCKING_WITHDRAWALS},
 }
 
 
@@ -40,12 +41,12 @@ def reviewed_websites(root):
                 checked = item.get('verified_on') or ledger.get('verified_on')
                 checked_date = date.fromisoformat(checked)
                 for name in (item['club'], *item.get('aliases', [])):
-                    key = (status == SECURITY_HOLD, checked_date, path.name)
+                    key = (status in BLOCKING_WITHDRAWALS, checked_date, path.name)
                     if name not in latest or key > latest[name][0]:
                         latest[name] = (key, {
                             'club': name, 'status': status, 'url': item['url'],
                             'evidence_url': item['evidence_url'], 'verified_on': checked,
-                            **({'reason': item['reason']} if status == SECURITY_HOLD else {}),
+                            **{field: item[field] for field in ('reason', 'replaces_url') if field in item},
                         }, path.name)
     return {name: (row, path) for name, (_, row, path) in latest.items()}
 
@@ -87,12 +88,20 @@ def prove(root, original, proposed, beta, ground_ledger, website_evidence):
     withdrawals = []
     for name in sorted(removed_names):
         review, _ = website_evidence.get(name, ({}, None))
-        if review.get('status') != SECURITY_HOLD or review.get('url') != before_map[name] or name in beta_map:
+        if review.get('status') not in BLOCKING_WITHDRAWALS or review.get('url') != before_map[name] or name in beta_map:
             raise ValueError('Public website replacement or removal requires separate review')
         withdrawals.append(review)
-    if any(after_map[name] != before_map[name] for name in before_map.keys() & after_map.keys()):
-        raise ValueError('Public website replacement or removal requires separate review')
-    if any(row.get('status') == SECURITY_HOLD and name in after_map
+    replacements = []
+    for name in sorted(before_map.keys() & after_map.keys()):
+        if after_map[name] == before_map[name]:
+            continue
+        review, _ = website_evidence.get(name, ({}, None))
+        if (review.get('status') != 'verified_official_club_site' or
+                review.get('replaces_url') != before_map[name] or
+                review.get('url') != after_map[name] or beta_map.get(name) != after_map[name]):
+            raise ValueError('Public website replacement or removal requires separate review')
+        replacements.append(review)
+    if any(row.get('status') in BLOCKING_WITHDRAWALS and name in after_map
            for name, (row, _) in website_evidence.items()):
         raise ValueError('Public website retains a mapping subject to an active website warning')
     new_names = set(after_map) - set(before_map)
@@ -100,8 +109,9 @@ def prove(root, original, proposed, beta, ground_ledger, website_evidence):
     by_name = {item['club']: item for item, _ in allowed}
     if any(name not in by_name or by_name[name]['url'] != after_map[name] for name in new_names):
         raise ValueError('Public website changes lack exact approved BETA evidence')
-    expected = (render_websites(root, original, [by_name[name] for name in sorted(new_names)], withdrawals)
-                if new_names or withdrawals else original)
+    expected = (render_websites(root, original, [by_name[name] for name in sorted(new_names)] + replacements,
+                                 withdrawals)
+                if new_names or replacements or withdrawals else original)
 
     selected = set()
     for table in ('GROUNDS', 'LAW2_ORIGIN_LOCATIONS'):
@@ -119,7 +129,7 @@ def prove(root, original, proposed, beta, ground_ledger, website_evidence):
         expected, _ = apply_names(expected, reviewed)
     if expected != proposed:
         raise ValueError('Public changes exceed the exact output of the approved club factual CLIs')
-    return len(selected), len(new_names) + len(removed_names)
+    return len(selected), len(new_names) + len(removed_names) + len(replacements)
 
 
 def main():
