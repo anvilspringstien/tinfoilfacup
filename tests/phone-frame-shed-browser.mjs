@@ -284,10 +284,29 @@ try{
  // A long Campaign must retain the full phone width, yet still scroll.
  assert.equal(await app.locator('html').evaluate(h=>h.clientWidth),390);
  assert.equal(await app.locator('html').evaluate(h=>getComputedStyle(h).scrollbarWidth),'none');
+ const wheelSnapshot=()=>page.evaluate(()=>{
+  const f=document.getElementById('phoneApp'),d=f.contentDocument,w=f.contentWindow,s=d.scrollingElement,r=f.getBoundingClientRect();
+  const x=d.documentElement.clientWidth/2,y=d.documentElement.clientHeight/2;
+  const describe=e=>e?{tag:e.tagName,id:e.id,cls:String(e.className),overflow:w.getComputedStyle(e).overflowY}:null;
+  const hit=d.elementFromPoint(x,y);
+  return {scroll:s.scrollTop,max:s.scrollHeight-s.clientHeight,viewport:[s.clientWidth,s.clientHeight],frame:[r.x,r.y,r.width,r.height],hit:describe(hit),ancestors:(()=>{const a=[];for(let e=hit;e;e=e.parentElement)a.push({...describe(e),top:e.scrollTop,max:e.scrollHeight-e.clientHeight});return a})(),htmlOverflow:w.getComputedStyle(d.documentElement).overflowY,bodyOverflow:w.getComputedStyle(d.body).overflowY,events:w.__wheelDiagnostic||[]};
+ });
+ await app.locator('body').evaluate(b=>{
+  const w=b.ownerDocument.defaultView;w.__wheelDiagnostic=[];
+  w.addEventListener('wheel',e=>{const row={target:e.target.tagName,id:e.target.id,delta:e.deltaY};w.__wheelDiagnostic.push(row);queueMicrotask(()=>row.prevented=e.defaultPrevented)},{capture:true,passive:true});
+ });
  const beforeWheel=await app.locator('body').evaluate(b=>b.ownerDocument.scrollingElement.scrollTop);
+ console.log('WHEEL before hover',JSON.stringify(await wheelSnapshot()));
  await page.locator('#phoneApp').hover();
+ console.log('WHEEL after hover',JSON.stringify(await wheelSnapshot()));
  await page.mouse.wheel(0,240);
- await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ try{
+  await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ }catch(error){
+  console.log('WHEEL failure',JSON.stringify(await wheelSnapshot()));
+  await page.screenshot({path:'phone-frame-evidence/wheel-failure.png'});
+  throw error;
+ }
  await app.getByRole('button',{name:'My Stats',exact:true}).click();
  console.log('Checking Stats opens from My Campaign');
  const opened=context.waitForEvent('page',{timeout:20000});
