@@ -31,7 +31,11 @@ for(const path of (process.argv.length>2?process.argv.slice(2):['clubfinder.html
  Object.assign(ctx,{resultFor:()=>result,liveLookup:()=>fixture,liveConditionalFixtureForClub:()=>null,
   resolveLiveFixtureForCarrier:f=>f,ROUND_META:{},LIVE_COMPETITION_DATA:{},FA_FIXTURES_URL:'',
   tinFoilVerifiedThameNextFixture:()=>null,tinFoilBetaVerifiedThameNextFixture:()=>null});
- vm.runInContext(html.slice(start,end)+guard,ctx);
+ const completionStart=html.indexOf('function tinFoilBetaSameCompletedFixture(');
+ const completionEnd=html.indexOf('function tinFoilBetaCompletedKickoff(',completionStart);
+ const completion=completionStart>=0&&completionEnd>completionStart?html.slice(completionStart,completionEnd):'';
+ ctx.sameClubIdentity=(a,b)=>ctx.canonicalClubKey(a)===ctx.canonicalClubKey(b);
+ vm.runInContext(completion+html.slice(start,end)+guard,ctx);
  const proper=['First Round Proper','Second Round Proper','Third Round Proper','Fourth Round Proper',
   'Fifth Round Proper','Quarter Final','Semi Final','Final'];
  for(let i=0;i<proper.length-1;i++){
