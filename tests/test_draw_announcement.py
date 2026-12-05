@@ -113,6 +113,39 @@ class AnnouncementTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_ball_slots(balls, fixtures[:-1], compatible, norm, entrants)
 
+    def test_conditional_slot_resolves_only_verified_canonical_winner(self):
+        from auto_draw import norm
+        from draw_ball_numbers import classify_ball_slots
+        fixture = dict(home='Port Vale', away='Leyton Orient',
+                       round='Second Round Proper', date='2026-12-05')
+        entry = dict(number=57, clubs=['Port Vale', 'Leyton Orient'])
+        result = dict(fixture, winner='Leyton Orient', status='FT',
+                      source_url='https://example.org/result', decision='penalties',
+                      home_score=2, away_score=2, home_pens=3, away_pens=5)
+        def classify(history, ball=entry):
+            return classify_ball_slots({0: ball}, [fixture], history, norm)
+
+        for winner in ('Leyton Orient', 'Port Vale'):
+            with self.subTest(winner=winner):
+                verified, withheld = classify([dict(result, winner=winner)])
+                self.assertEqual(verified, [dict(number=57, clubs=[winner])])
+                self.assertEqual(withheld, [])
+        self.assertEqual(classify([result, dict(result, winner='Leyton Orient FC')])[0],
+                         [dict(number=57, clubs=['Leyton Orient'])])
+        for history in ([], [dict(result, winner='')], [dict(result, status='LIVE')],
+                        [dict(result, source_url='')], [dict(result, date='2026-12-04')],
+                        [dict(result, round='First Round Proper')],
+                        [dict(result, away='Other Club')],
+                        [dict(result, winner='Other Club')],
+                        [result, dict(result, winner='Port Vale')]):
+            with self.subTest(history=history):
+                verified, withheld = classify(history)
+                self.assertEqual(verified, [])
+                self.assertEqual(len(withheld), 1)
+                self.assertEqual(withheld[0]['number'], 57)
+        self.assertEqual(classify([result], dict(number=57, clubs=['Port Vale']))[0], [])
+        self.assertEqual(entry['clubs'], ['Port Vale', 'Leyton Orient'])
+
     def test_legacy_separate_paragraph_and_ordered_list(self):
         from draw_ball_numbers import parse_ball_numbers
         for body in ('<p>The ball numbers are listed below:</p><p>1. Alpha<br />2. Beta</p>',
