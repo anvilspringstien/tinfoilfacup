@@ -295,10 +295,21 @@ try{
   const w=b.ownerDocument.defaultView;w.__wheelDiagnostic=[];
   w.addEventListener('wheel',e=>{const row={target:e.target.tagName,id:e.target.id,delta:e.deltaY};w.__wheelDiagnostic.push(row);queueMicrotask(()=>row.prevented=e.defaultPrevented)},{capture:true,passive:true});
  });
+ console.log('WHEEL before positioning',JSON.stringify(await wheelSnapshot()));
+ // Position the real mouse without locator.hover's implicit scroll-into-view.
+ const frameBox=await page.locator('#phoneApp').boundingBox();
+ assert.ok(frameBox);
+ await page.mouse.move(frameBox.x+frameBox.width/2,frameBox.y+frameBox.height/2);
+ await app.locator('body').evaluate(b=>{
+  const s=b.ownerDocument.scrollingElement;
+  s.scrollTo({top:Math.floor((s.scrollHeight-s.clientHeight)/3),behavior:'instant'});
+ });
+ await page.waitForFunction(()=>{
+  const s=document.getElementById('phoneApp').contentDocument.scrollingElement;
+  return s.scrollTop>0&&s.scrollHeight-s.clientHeight-s.scrollTop>=240;
+ });
  const beforeWheel=await app.locator('body').evaluate(b=>b.ownerDocument.scrollingElement.scrollTop);
- console.log('WHEEL before hover',JSON.stringify(await wheelSnapshot()));
- await page.locator('#phoneApp').hover();
- console.log('WHEEL after hover',JSON.stringify(await wheelSnapshot()));
+ console.log('WHEEL positioned',JSON.stringify(await wheelSnapshot()));
  await page.mouse.wheel(0,240);
  try{
   await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
@@ -307,6 +318,7 @@ try{
   await page.screenshot({path:'phone-frame-evidence/wheel-failure.png'});
   throw error;
  }
+ console.log('WHEEL success',JSON.stringify(await wheelSnapshot()));
  await app.getByRole('button',{name:'My Stats',exact:true}).click();
  console.log('Checking Stats opens from My Campaign');
  const opened=context.waitForEvent('page',{timeout:20000});
