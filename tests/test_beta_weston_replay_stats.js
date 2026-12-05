@@ -20,9 +20,11 @@ const wimborne=Object.values(competition.results||{}).find(r=>
  r.date==='2026-09-22'&&r.home==='Wimborne Town'&&
  r.away==='Weston-super-Mare'&&r.decision==='penalties'&&r.winner==='Wimborne Town');
 assert(wimborne,'Canonical verified Wimborne replay is absent');
-let result=wimborne, replay=null;
+let result=wimborne, replay=null, liveFixture=null;
 const norm=s=>String(s||'').toLowerCase().replace(/\b(fc|afc)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const ctx={
+ LIVE_COMPETITION_DATA:{round_fixtures:{}},
+ liveLookup:()=>liveFixture,
  norm,
  sameClubIdentity:(a,b)=>norm(a)===norm(b),
  esc:s=>String(s??''),
@@ -60,6 +62,15 @@ assert.equal(ctx.tinFoilBetaCompletedKickoff(other,null),'Kick-off TBC',
  'An unrelated replay without a verified time must not inherit 15:00');
 assert.equal(ctx.tinFoilBetaCompletedKickoff({...other,kickoff:'20:00',kickoff_source_url:'https://example.test/verified-match'},null),'20:00',
  'An unrelated replay with its own verified time must retain it');
+const completed={...other,round:'Second Round Proper',decision:'',date:'2026-12-04'};
+liveFixture={...completed,kickoff:'19:30'};
+assert.equal(ctx.tinFoilBetaCompletedKickoff(completed,null),'19:30');
+ctx.LIVE_COMPETITION_DATA.round_fixtures[completed.round]=[liveFixture];
+liveFixture={...completed,date:'2026-12-05',kickoff:'15:00'};
+assert.equal(ctx.tinFoilBetaCompletedKickoff(completed,null),'19:30',
+ 'An unrelated active fixture must not override the archived kickoff');
+ctx.LIVE_COMPETITION_DATA.round_fixtures={};
+assert.equal(ctx.tinFoilBetaCompletedKickoff(completed,null),'Kick-off TBC');
 assert.match(ctx.resultTeamLine(club),/Wimborne Town won 4–3 on penalties/);
 assert.match(ctx.resultLineFromResult(wimborne),/Wimborne Town won 4–3 on penalties/);
 assert.match(ctx.resultLinePlain(wimborne),/Wimborne Town won 4–3 on penalties/);
