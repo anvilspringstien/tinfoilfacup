@@ -823,6 +823,7 @@ function nextRoundInfo(club,preserveConditional){
     nf=PRELIM_FIXTURES_BY_CLUB[club.name]||PRELIM_FIXTURES_BY_CLUB[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||NEXT_FIXTURE_OVERRIDES[club.name]||NEXT_FIXTURE_OVERRIDES[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||null;
   }
   if(drawPreview&&nf?.round!==nextName)nf=null;
+  if(cr&&tinFoilBetaSameCompletedFixture(cr,nf))nf=null;
   const knownFixture=nf?(()=>{const k=resolveLiveFixtureForCarrier({home:nf.home,away:nf.away,date:nf.date,kickoff:nf.kickoff||'15:00',round:nf.round||nextName,conditional:!!nf.conditional},club,!!preserveConditional);if(nf.venue&&nf.venue.postcode&&!/TBC/i.test(String(nf.venue.postcode)))k.venue={...nf.venue};return k;})():null;
   return {name:nextName,date:meta.date,drawDate:meta.drawDate,drawAnnouncement:(LIVE_COMPETITION_DATA?.draw_announcements||{})[nextName]||null,drawClub:club.name,drawPreview,knownFixture,fixturesUrl:FA_FIXTURES_URL};
 }
@@ -1006,12 +1007,22 @@ function tinFoilBetaPenaltyResultNote(r){
   return tinFoilBetaVerifiedWimborneReplay(r)
     ? 'won 4–3 on penalties' : 'won on penalties';
 }
+function tinFoilBetaSameCompletedFixture(result,fixture){
+  return !!(result&&fixture&&result.date&&result.date===fixture.date&&
+    result.round===fixture.round&&result.home&&result.away&&
+    sameClubIdentity(result.home,fixture.home)&&sameClubIdentity(result.away,fixture.away));
+}
 function tinFoilBetaCompletedKickoff(r,rp){
   // Do not let a legacy 15:00 fallback overwrite the verified replay time.
   if(tinFoilBetaVerifiedWimborneReplay(r)||tinFoilBetaVerifiedMulbartonReplay(r))return '19:45';
   if(rp&&rp.kickoff)return rp.kickoff;
   if(r&&r.kickoff)return r.kickoff;
-  return /Replay/i.test(String((r&&r.round)||''))?'Kick-off TBC':'15:00';
+  const fixture=r&&liveLookup('fixtures',r.home);
+  if(fixture?.kickoff&&tinFoilBetaSameCompletedFixture(r,fixture))return fixture.kickoff;
+  const archived=LIVE_COMPETITION_DATA?.round_fixtures?.[r?.round];
+  const archivedKickoff=Array.isArray(archived)&&archived.find(f=>
+    f.kickoff&&tinFoilBetaSameCompletedFixture(r,f))?.kickoff;
+  return archivedKickoff||'Kick-off TBC';
 }
 /* TIN_FOIL_BETA_REPLAY_STATS_END */
 function currentDisplayFixture(club){
@@ -1610,7 +1621,8 @@ function tinFoilRepairStatsCustodyRows(){
   const leaves=[...document.querySelectorAll('*')].filter(e=>!e.children||e.children.length===0);
   const seen=new Set();
   for(const leaf of leaves){
-    if(!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
+    // A Campaign card contains both the match winner and the original club.
+    if(leaf.closest('#results')||!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
     const row=tinFoilStatsFindRenderedRow(leaf);
     if(!row||seen.has(row))continue;
     seen.add(row);

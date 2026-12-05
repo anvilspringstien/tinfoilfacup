@@ -356,6 +356,7 @@ function nextRoundInfo(club,preserveConditional){
     nf=PRELIM_FIXTURES_BY_CLUB[club.name]||PRELIM_FIXTURES_BY_CLUB[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||NEXT_FIXTURE_OVERRIDES[club.name]||NEXT_FIXTURE_OVERRIDES[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||null;
   }
   if(drawPreview&&nf?.round!==nextName)nf=null;
+  if(cr&&tinFoilBetaSameCompletedFixture(cr,nf))nf=null;
   const knownFixture=nf?(()=>{const k=resolveLiveFixtureForCarrier({home:nf.home,away:nf.away,date:nf.date,kickoff:nf.kickoff||'15:00',round:nf.round||nextName,conditional:!!nf.conditional},club,!!preserveConditional);if(nf.venue&&nf.venue.postcode&&!/TBC/i.test(String(nf.venue.postcode)))k.venue={...nf.venue};return k;})():null;
   return {name:nextName,date:meta.date,drawDate:meta.drawDate,drawAnnouncement:(LIVE_COMPETITION_DATA?.draw_announcements||{})[nextName]||null,drawClub:club.name,drawPreview,knownFixture,fixturesUrl:FA_FIXTURES_URL};
 }
@@ -490,6 +491,11 @@ function tinFoilBetaResultVoided(r){
 function tinFoilBetaReviewedHistoryKey(name){
   const key=canonicalClubKey(name);
   return LIVE_COMPETITION_DATA?.season==='2026-27'&&(key==='irlam'||key==='irlam town')?'Irlam Town':'';
+}
+function tinFoilBetaSameCompletedFixture(result,fixture){
+  return !!(result&&fixture&&result.date&&result.date===fixture.date&&
+    result.round===fixture.round&&result.home&&result.away&&
+    sameClubIdentity(result.home,fixture.home)&&sameClubIdentity(result.away,fixture.away));
 }
 function tinFoilBetaVerifiedThameNextFixture(club,nextName){
   // Fixture-local bridge for the FA's exact Third Qualifying draw abbreviation.
