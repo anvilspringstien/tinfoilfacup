@@ -248,9 +248,6 @@ def draw_schedule_at(schedule, season):
 def classify_ball_slots(matched, fixtures, history, normalize):
     verified, withheld = [], []
     for index, entry in matched.items():
-        if len(entry["clubs"]) != 1:
-            withheld.append({**entry, "reason": "unresolved_tie"})
-            continue
         fixture = fixtures[index]
         sides = {normalize(fixture["home"]), normalize(fixture["away"])}
         winners = {
@@ -265,10 +262,15 @@ def classify_ball_slots(matched, fixtures, history, normalize):
             )
             and {normalize(result.get("home")), normalize(result.get("away"))} == sides
         }
-        if winners == {normalize(entry["clubs"][0])}:
-            verified.append(entry)
+        # Preserve the official slot; resolve its alternatives only from
+        # unambiguous, sourced, completed canonical results for this exact tie.
+        choices = {normalize(club): club for club in entry["clubs"]}
+        if len(winners) == 1 and winners <= choices.keys() and winners <= sides:
+            winner = next(iter(winners))
+            verified.append({**entry, "clubs": [choices[winner]]})
         else:
-            withheld.append({**entry, "reason": "winner_unverified", "canonical_winners": sorted(winners)})
+            reason = "unresolved_tie" if len(entry["clubs"]) > 1 and not winners else "winner_unverified"
+            withheld.append({**entry, "reason": reason, "canonical_winners": sorted(winners)})
     return verified, withheld
 
 
