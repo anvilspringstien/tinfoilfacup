@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T12:05:14.864967+00:00",
+  "checked_at": "2026-12-05T16:27:14.124851+00:00",
   "grace_hours": 3,
   "coverage": {
     "preliminary_unique_fixtures": 137,
@@ -12,20 +12,197 @@
   "counts": {
     "known_fixtures": 157,
     "complete": 139,
-    "awaiting_grace": 0,
+    "awaiting_grace": 11,
     "overdue": 0,
-    "upcoming": 18,
+    "upcoming": 7,
     "critical": 0
   },
   "critical": [],
-  "fixture_local_health": true,
+  "fixture_local_health": false,
   "overdue": [],
-  "awaiting_grace": [],
+  "awaiting_grace": [
+    {
+      "round": "Second Round Proper",
+      "home": "Chesterfield",
+      "away": "Cheltenham Town",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "SMH Group Stadium",
+        "postcode": "S41 8NZ",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Wigan Athletic",
+      "away": "Barnsley",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "Brick Community Stadium",
+        "postcode": "WN5 0UH",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Exeter City",
+      "away": "Stevenage",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "St James' Park",
+        "postcode": "EX4 6PX",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "York City",
+      "away": "Carlisle United AFC",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "York LNER Community Stadium",
+        "postcode": "YO32 9AF",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Colchester United",
+      "away": "Mansfield Town",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "JobServe Community Stadium",
+        "postcode": "CO4 5UP",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Rochdale AFC",
+      "away": "Newport County AFC",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "Crown Oil Arena",
+        "postcode": "OL11 5DR",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Port Vale",
+      "away": "Leyton Orient",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "Vale Park",
+        "postcode": "ST6 1AW",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Grimsby Town",
+      "away": "Oldham Athletic AFC",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "Blundell Park",
+        "postcode": "DN35 7PY",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Shrewsbury Town",
+      "away": "Burton Albion",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "The Croud Meadow",
+        "postcode": "SY2 6ST",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Rotherham United",
+      "away": "Bristol Rovers",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "AESSEAL New York Stadium",
+        "postcode": "S60 1DF",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    },
+    {
+      "round": "Second Round Proper",
+      "home": "Reading",
+      "away": "Stockport County",
+      "date": "2026-12-05",
+      "kickoff": "15:00",
+      "venue": {
+        "ground": "Select Car Leasing Stadium",
+        "postcode": "RG2 0FL",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-05T15:00:00+00:00",
+      "deadline": "2026-12-05T18:00:00+00:00"
+    }
+  ],
   "competition_sync": {
     "source": "Football Web Pages + static kick-off listing",
     "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/first-qualifying-round",
     "kickoff_source_url": "https://kiscofootball.com/fa-cup/2026-27/round/preliminary-round/",
-    "synced_at": "2026-12-05T01:58:57.791637+00:00",
+    "synced_at": "2026-12-05T16:26:29.838970+00:00",
     "preliminary_fixture_source": "played original ties",
     "preliminary_unique_fixtures": 137,
     "preliminary_results_and_replays": 161,

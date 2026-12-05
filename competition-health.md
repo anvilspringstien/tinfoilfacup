@@ -1,6 +1,6 @@
 # Tin Foil FA Cup — Competition Health
 
-Last checked: **05/12/2026, 12:05:14 GMT**
+Last checked: **05/12/2026, 16:27:14 GMT**
 
 ## Chronology coverage
 
@@ -14,9 +14,9 @@ Last checked: **05/12/2026, 12:05:14 GMT**
 ## Fixture health
 
 - 🟢 Played fixtures with results: **139**
-- 🟡 Recently played / grace period: **0**
+- 🟡 Recently played / grace period: **11**
 - 🔴 Results requiring confirmation: **0**
-- ⚪ Upcoming / incomplete-date fixtures: **18**
+- ⚪ Upcoming / incomplete-date fixtures: **7**
 
 ## 🟢 Competition chronology healthy
 
