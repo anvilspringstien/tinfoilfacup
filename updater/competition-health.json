@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T18:49:40.854704+00:00",
+  "checked_at": "2026-12-05T20:35:22.423334+00:00",
   "grace_hours": 3,
   "coverage": {
     "preliminary_unique_fixtures": 137,
@@ -11,31 +11,31 @@
   },
   "counts": {
     "known_fixtures": 157,
-    "complete": 150,
+    "complete": 151,
     "awaiting_grace": 1,
     "overdue": 0,
-    "upcoming": 6,
+    "upcoming": 5,
     "critical": 0
   },
   "critical": [],
-  "fixture_local_health": false,
+  "fixture_local_health": true,
   "overdue": [],
   "awaiting_grace": [
     {
       "round": "Second Round Proper",
-      "home": "Dover Athletic",
-      "away": "Leicester City",
+      "home": "Barrow AFC",
+      "away": "Kidderminster Harriers",
       "date": "2026-12-05",
-      "kickoff": "17:15",
+      "kickoff": "20:00",
       "venue": {
-        "ground": "Crabble Athletic Ground",
-        "postcode": "CT17 0JB",
+        "ground": "Holker Street Ground",
+        "postcode": "LA14 5UW",
         "source": "https://fchd.info/maps/GAZ.htm",
         "verification": "fchd-gazetteer"
       },
       "section": "fixtures",
-      "scheduled": "2026-12-05T17:15:00+00:00",
-      "deadline": "2026-12-05T20:15:00+00:00"
+      "scheduled": "2026-12-05T20:00:00+00:00",
+      "deadline": "2026-12-05T23:00:00+00:00"
     }
   ],
   "competition_sync": {
