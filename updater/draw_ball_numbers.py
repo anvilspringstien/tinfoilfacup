@@ -199,11 +199,16 @@ def draw_schedule(html):
             r"\d{1,2} [A-Za-z]+)\b", paragraph, re.I,
         ))
     }
+    time_lines = [
+        " ".join(unescape(re.sub(r"<[^>]+>", "", line)).split())
+        for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", html, re.I | re.S)
+        for line in re.split(r"<br\s*/?>", paragraph, flags=re.I)
+    ]
     times = {
         match.group(1)
-        for paragraph in paragraphs
+        for paragraph in time_lines
         if (match := re.search(
-            r"\bdraw (?:will (?:take place|be made|be held).*?\bat|is scheduled for) "
+            r"\bdraw (?:will (?:take place|be made|be held)[^.]*?\bat|is scheduled for) "
             r"((?:approximately |around )?\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm)\s+(?:GMT|BST))\b",
             paragraph, re.I,
         ))
