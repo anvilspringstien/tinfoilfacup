@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 from updater.apply_beta_current_ground_names import apply_names, literal
+from updater.public_campaign_application_migration import reviewed_application_migration
 
 ROOT = Path(__file__).resolve().parents[1]
 SECURITY_HOLD = 'owner_observed_security_warning'
@@ -128,7 +129,14 @@ def prove(root, original, proposed, beta, ground_ledger, website_evidence):
             raise ValueError('Public ground changes lack matching BETA records')
         expected, _ = apply_names(expected, reviewed)
     if expected != proposed:
-        raise ValueError('Public changes exceed the exact output of the approved club factual CLIs')
+        # Application repairs must be a separate, exact, reviewed migration.
+        # Never combine this route with factual changes or waive factual checks.
+        if (expected != original or selected or new_names or removed_names or replacements
+                or not reviewed_application_migration(original, proposed)):
+            raise ValueError('Public changes exceed the exact output of the approved club factual CLIs or reviewed application migration')
+        for table in ('ELIGIBLE', 'GROUNDS', 'LAW2_ORIGIN_LOCATIONS', 'CLUB_WEBSITES'):
+            if literal(original, table)[2] != literal(proposed, table)[2]:
+                raise ValueError('Public application migration changed protected facts')
     return len(selected), len(new_names) + len(removed_names) + len(replacements)
 
 

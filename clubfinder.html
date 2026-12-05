@@ -377,11 +377,18 @@ function nextRoundInfo(club){
   if(!nf&&nextName==='Preliminary Round'){
     nf=PRELIM_FIXTURES_BY_CLUB[club.name]||PRELIM_FIXTURES_BY_CLUB[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||NEXT_FIXTURE_OVERRIDES[club.name]||NEXT_FIXTURE_OVERRIDES[String(club.name||'').replace(/\s+(FC|AFC|CFC)$/,'')]||null;
   }
+  if(cr&&tinFoilPublicSameCompletedFixture(cr,nf))nf=null;
   const knownFixture=nf?(()=>{const k=resolveLiveFixtureForCarrier({home:nf.home,away:nf.away,date:nf.date,kickoff:nf.kickoff||'15:00',round:nf.round||nextName,conditional:!!nf.conditional},club);if(nf.venue&&nf.venue.postcode&&!/TBC/i.test(String(nf.venue.postcode)))k.venue={...nf.venue};return k;})():null;
   const preview=LIVE_COMPETITION_DATA?.draw_preview;
   const drawPreview=cr&&preview?.outgoing_round===progressionRound&&preview.target_round===nextName&&
     LIVE_COMPETITION_DATA?.source_round===progressionRound?preview:null;
   return {name:nextName,date:meta.date,drawDate:meta.drawDate,drawPreview,drawAnnouncement:(LIVE_COMPETITION_DATA?.draw_announcements||{})[nextName]||null,drawClub:club.name,knownFixture,fixturesUrl:FA_FIXTURES_URL};
+}
+
+function tinFoilPublicSameCompletedFixture(result,fixture){
+  return !!(result&&fixture&&result.date&&result.date===fixture.date&&
+    result.round===fixture.round&&result.home&&result.away&&
+    sameClubIdentity(result.home,fixture.home)&&sameClubIdentity(result.away,fixture.away));
 }
 
 function canonicalClubKey(name){
@@ -458,14 +465,24 @@ function completedResultDateLabel(result){
   return Number.isNaN(d.getTime())?result.date:
     d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
+function tinFoilPublicCompletedKickoff(r,rp){
+  if(rp&&rp.kickoff)return rp.kickoff;
+  if(r&&r.kickoff)return r.kickoff;
+  const fixture=r&&liveLookup('fixtures',r.home);
+  if(fixture?.kickoff&&tinFoilPublicSameCompletedFixture(r,fixture))return fixture.kickoff;
+  const archived=LIVE_COMPETITION_DATA?.round_fixtures?.[r?.round];
+  const kickoff=Array.isArray(archived)&&archived.find(f=>
+    f.kickoff&&tinFoilPublicSameCompletedFixture(r,f))?.kickoff;
+  return kickoff||'Kick-off TBC';
+}
 function currentDisplayFixture(club){
   const r=resultFor(club);
   if(r){
     if(/Replay/i.test(r.round||'')){
       const rp=replayFixtureFor(club);
-      if(rp)return {tie:resultTeamLine(club),round:r.round||rp.round||'Replay',dateLabel:completedResultDateLabel({date:rp.date||r.date}),kickoff:rp.kickoff||r.kickoff||'Kick-off TBC',venue:replayVenue(rp),completed:true};
+      if(rp)return {tie:resultTeamLine(club),round:r.round||rp.round||'Replay',dateLabel:completedResultDateLabel({date:rp.date||r.date}),kickoff:tinFoilPublicCompletedKickoff(r,rp),venue:replayVenue(rp),completed:true};
     }
-    return {tie:resultTeamLine(club),round:r.round||club.entry_round||'FA Cup',dateLabel:completedResultDateLabel(r),kickoff:r.kickoff||(/Replay/i.test(r.round||'')?'Kick-off TBC':'15:00'),venue:completedResultVenue(r),completed:true};
+    return {tie:resultTeamLine(club),round:r.round||club.entry_round||'FA Cup',dateLabel:completedResultDateLabel(r),kickoff:tinFoilPublicCompletedKickoff(r,null),venue:completedResultVenue(r),completed:true};
   }
   const f=fixture(club);
   return {tie:f.tie||'',round:displayedRound(club),dateLabel:f.dateLabel,kickoff:f.kickoff,venue:fixtureVenue(club),completed:false};
@@ -1032,7 +1049,7 @@ function tinFoilRepairStatsCustodyRows(){
   const leaves=[...document.querySelectorAll('*')].filter(e=>!e.children||e.children.length===0);
   const seen=new Set();
   for(const leaf of leaves){
-    if(!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
+    if(leaf.closest('#results')||!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
     const row=tinFoilStatsFindRenderedRow(leaf);
     if(!row||seen.has(row))continue;
     seen.add(row);
