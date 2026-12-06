@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T12:01:14.761083+00:00",
+  "checked_at": "2026-12-06T16:27:42.481202+00:00",
   "grace_hours": 3,
   "coverage": {
     "preliminary_unique_fixtures": 137,
@@ -11,21 +11,38 @@
   },
   "counts": {
     "known_fixtures": 157,
-    "complete": 152,
-    "awaiting_grace": 0,
+    "complete": 154,
+    "awaiting_grace": 1,
     "overdue": 0,
-    "upcoming": 5,
+    "upcoming": 2,
     "critical": 0
   },
   "critical": [],
-  "fixture_local_health": true,
+  "fixture_local_health": false,
   "overdue": [],
-  "awaiting_grace": [],
+  "awaiting_grace": [
+    {
+      "round": "Second Round Proper",
+      "home": "Crewe Alexandra",
+      "away": "Plymouth Argyle",
+      "date": "2026-12-06",
+      "kickoff": "15:15",
+      "venue": {
+        "ground": "Mornflake Stadium",
+        "postcode": "CW2 6EB",
+        "source": "https://fchd.info/maps/GAZ.htm",
+        "verification": "fchd-gazetteer"
+      },
+      "section": "fixtures",
+      "scheduled": "2026-12-06T15:15:00+00:00",
+      "deadline": "2026-12-06T18:15:00+00:00"
+    }
+  ],
   "competition_sync": {
     "source": "Football Web Pages + static kick-off listing",
     "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/first-qualifying-round",
     "kickoff_source_url": "https://kiscofootball.com/fa-cup/2026-27/round/preliminary-round/",
-    "synced_at": "2026-12-06T02:41:59.883296+00:00",
+    "synced_at": "2026-12-06T16:27:08.485088+00:00",
     "preliminary_fixture_source": "played original ties",
     "preliminary_unique_fixtures": 137,
     "preliminary_results_and_replays": 161,
