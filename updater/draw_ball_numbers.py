@@ -374,6 +374,10 @@ def main():
             "source_url": url, "draw_schedule": schedule,
             "at": draw_schedule_at(schedule, season),
             "entries": verified,
+            "conditional_entries": [
+                {"number": entry["number"], "clubs": entry["clubs"]}
+                for entry in withheld if entry["reason"] == "unresolved_tie"
+            ],
         }
         break
     else:

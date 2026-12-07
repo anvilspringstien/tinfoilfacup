@@ -1388,6 +1388,33 @@ function tinFoilDisplayDate(value){
   if(Number.isNaN(d.getTime()))return raw;
   return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
+function conditionalDrawHtml(club){
+  const preview=LIVE_COMPETITION_DATA?.draw_preview;
+  const fixture=liveLookup('fixtures',club.name);
+  if(!preview?.at||!fixture?.date||!fixture.kickoff||
+    fixture.round!==preview.outgoing_round||fixture.round!==LIVE_COMPETITION_DATA.source_round)return '';
+  const pair=[fixture.home,fixture.away].map(canonicalClubKey).sort().join('|');
+  const entries=(preview.conditional_entries||[]).filter(entry=>entry.clubs?.length===2&&
+    entry.clubs.map(canonicalClubKey).sort().join('|')===pair);
+  if(entries.length!==1||!Number.isInteger(entries[0].number))return '';
+  if(liveResultHistory(club.name).some(result=>result.round===fixture.round&&result.date===fixture.date&&
+    [result.home,result.away].map(canonicalClubKey).sort().join('|')===pair&&
+    String(result.status||'').startsWith('FT')&&canonicalResultWinner(result)))return '';
+  // Compare the draw with the fixture's UK wall-clock time.
+  const draw=new Date(preview.at);
+  if(!Number.isFinite(draw.getTime()))return '';
+  const drawLocal=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',dateStyle:'short',timeStyle:'short'}).format(draw);
+  if(drawLocal>=fixture.date+' '+fixture.kickoff)return '';
+  const entry=entries[0];
+  const when=[preview.draw_schedule?.date_text,preview.draw_schedule?.time_text].filter(Boolean).join(' · ');
+  if(!when)return '';
+  const status=Date.now()<draw.getTime()
+    ? 'The draw takes place before your match.'
+    : 'The draw was scheduled before your match.';
+  return '<div class="state upcoming"><strong>'+esc(preview.target_round)+' draw</strong><br>'+esc(when)+
+    '<br>'+esc('Ball '+entry.number+' — '+fixture.home+' or '+fixture.away)+
+    '<br>'+esc(status+' Your next-round participation is subject to the result.')+'</div>';
+}
 function stateHtml(club){
   const s=competitionState(club);
   if(s.type==='upcoming')return '';
@@ -2622,9 +2649,9 @@ async function go(explicitPostcodeSearch=false,scrollAfterRender=explicitPostcod
    const currentLoc=currentVerified?'✅ Verified Location.':currentHasLoc?'Ground details recorded. Verification pending.':'❌ No location data available.',currentLc=currentVerified?'#176b2c':currentHasLoc?'#486673':'#a32626';
    const currentWebsite=(c.website||(typeof CLUB_WEBSITES!=='undefined'?CLUB_WEBSITES[c.name]:'')||'')?(' • <a href="'+esc(c.website||(typeof CLUB_WEBSITES!=='undefined'?CLUB_WEBSITES[c.name]:'')||'')+'" target="_blank" rel="noopener noreferrer">Website</a>'):'';
    const currentGround=esc(cg.ground||'Ground location unavailable')+' • '+esc(cg.postcode||'Postcode unavailable')+currentWebsite;
-   const currentCampaign=chosen?'<div class="chosen-campaign-current"><div class="carrier">The current custodian of your Tin Foil FA Cup is:<div class="custodian-name">'+esc(c.name)+'</div></div><div class="meta">'+currentGround+'</div><div class="meta" style="color:'+currentLc+';font-weight:600">'+currentLoc+'</div><div class="fixture">'+tieLine+'<div>'+esc(df.dateLabel)+' • '+esc(df.kickoff)+' • '+esc(df.venue.ground||'Venue TBC')+' • '+esc(df.venue.postcode||'Postcode TBC')+'</div></div>'+stateHtml(c)+'</div>':'';
+   const currentCampaign=chosen?'<div class="chosen-campaign-current"><div class="carrier">The current custodian of your Tin Foil FA Cup is:<div class="custodian-name">'+esc(c.name)+'</div></div><div class="meta">'+currentGround+'</div><div class="meta" style="color:'+currentLc+';font-weight:600">'+currentLoc+'</div><div class="fixture">'+tieLine+'<div>'+esc(df.dateLabel)+' • '+esc(df.kickoff)+' • '+esc(df.venue.ground||'Venue TBC')+' • '+esc(df.venue.postcode||'Postcode TBC')+'</div></div>'+stateHtml(c)+conditionalDrawHtml(c)+'</div>':'';
    const campaignOrigin=chosen?'<div class="campaign-origin"><div class="campaign-origin-title">Your Tin Foil FA Cup Campaign started with:</div><div class="campaign-origin-name">'+esc(origin.name)+'</div><div class="meta">'+ground+'</div><div class="meta" style="color:'+lc+';font-weight:600">'+loc+'</div></div>':'';
-   const standardCampaign=!chosen?'<h2>'+(oi===0&&origin.hasCoords?'Nearest: ':'')+esc(origin.name)+'</h2><div class="meta">'+ground+'</div><div class="meta" style="color:'+lc+';font-weight:600">'+loc+'</div>'+carrierHtml(j)+'<div class="fixture">'+tieLine+'<div>'+esc(df.dateLabel)+' • '+esc(df.kickoff)+' • '+esc(df.venue.ground||'Venue TBC')+' • '+esc(df.venue.postcode||'Postcode TBC')+'</div></div>'+stateHtml(c):'';
+   const standardCampaign=!chosen?'<h2>'+(oi===0&&origin.hasCoords?'Nearest: ':'')+esc(origin.name)+'</h2><div class="meta">'+ground+'</div><div class="meta" style="color:'+lc+';font-weight:600">'+loc+'</div>'+carrierHtml(j)+'<div class="fixture">'+tieLine+'<div>'+esc(df.dateLabel)+' • '+esc(df.kickoff)+' • '+esc(df.venue.ground||'Venue TBC')+' • '+esc(df.venue.postcode||'Postcode TBC')+'</div></div>'+stateHtml(c)+conditionalDrawHtml(c):'';
    return `<div class="result">${heading}${tools}${mine?tinFoilCampaignIdentityHtml(saved):''}${currentCampaign}${standardCampaign}${campaignOrigin}${previousRoundsHtml(j,chosen)}${ended}<div class="actions">${journeyMapAction(j,u.postcode)}${stateActions(c)}</div></div>`;
   }).join('')+(shown.length?'<div class="tffc-support-row"><a class="tffc-support-lozenge" href="https://buy.stripe.com/dRm28s2yZdhAgBG4L36EU01" target="_blank" rel="noopener noreferrer" aria-label="Support Tin Foil FA Cup (opens Stripe in a new tab)">Support Tin Foil FA Cup</a></div><div class="tffc-support-footer">'+tinFoilSupportLinksHtml()+'</div>':'');
   results.style.display='block';
