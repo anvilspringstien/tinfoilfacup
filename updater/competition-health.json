@@ -1,48 +1,31 @@
 {
-  "checked_at": "2026-12-07T20:52:08.843370+00:00",
+  "checked_at": "2026-12-07T21:19:50.581004+00:00",
   "grace_hours": 3,
   "coverage": {
     "preliminary_unique_fixtures": 137,
     "preliminary_results_and_replays": 162,
     "first_qualifying_unique_fixtures": 112,
-    "active_round": "Second Round Proper",
-    "active_round_unique_fixtures": 20,
-    "active_round_conditional_slots": 0
+    "active_round": "Third Round Proper",
+    "active_round_unique_fixtures": 32,
+    "active_round_conditional_slots": 1
   },
   "counts": {
-    "known_fixtures": 157,
-    "complete": 156,
-    "awaiting_grace": 1,
+    "known_fixtures": 169,
+    "complete": 137,
+    "awaiting_grace": 0,
     "overdue": 0,
-    "upcoming": 0,
+    "upcoming": 32,
     "critical": 0
   },
   "critical": [],
   "fixture_local_health": false,
   "overdue": [],
-  "awaiting_grace": [
-    {
-      "round": "Second Round Proper",
-      "home": "Guiseley AFC",
-      "away": "Notts County",
-      "date": "2026-12-07",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Nethermoor Park",
-        "postcode": "LS20 8BT",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      },
-      "section": "fixtures",
-      "scheduled": "2026-12-07T19:30:00+00:00",
-      "deadline": "2026-12-07T22:30:00+00:00"
-    }
-  ],
+  "awaiting_grace": [],
   "competition_sync": {
     "source": "Football Web Pages + static kick-off listing",
     "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/first-qualifying-round",
     "kickoff_source_url": "https://kiscofootball.com/fa-cup/2026-27/round/preliminary-round/",
-    "synced_at": "2026-12-07T20:51:34.296157+00:00",
+    "synced_at": "2026-12-07T21:19:06.096225+00:00",
     "preliminary_fixture_source": "played original ties",
     "preliminary_unique_fixtures": 137,
     "preliminary_results_and_replays": 161,
@@ -59,7 +42,7 @@
     ],
     "kickoffs_enriched": 150,
     "replay_kickoffs_verified": 24,
-    "active_round_preserved": "Second Round Proper"
+    "active_round_preserved": "Third Round Proper"
   },
   "pending_match_decisions": [],
   "data_state": "complete"
