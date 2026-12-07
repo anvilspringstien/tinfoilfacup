@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": "2026-27",
-  "updated_at": "2026-12-07T20:51:34.550831+00:00",
+  "updated_at": "2026-12-07T21:18:26.936726+00:00",
   "round_dates": {
     "First Round Qualifying": "2026-09-05",
     "Second Round Qualifying": "2026-09-19",
@@ -31298,608 +31298,503 @@
   },
   "replays": {},
   "fixtures": {
-    "Chesterfield": {
-      "round": "Second Round Proper",
-      "home": "Chesterfield",
-      "away": "Cheltenham Town",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "SMH Group Stadium",
-        "postcode": "S41 8NZ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Brentford": {
+      "round": "Third Round Proper",
+      "home": "Brentford",
+      "away": "Hull City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Cheltenham Town": {
-      "round": "Second Round Proper",
-      "home": "Chesterfield",
-      "away": "Cheltenham Town",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "SMH Group Stadium",
-        "postcode": "S41 8NZ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Hull City": {
+      "round": "Third Round Proper",
+      "home": "Brentford",
+      "away": "Hull City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Guiseley AFC": {
-      "round": "Second Round Proper",
-      "home": "Guiseley AFC",
-      "away": "Notts County",
-      "date": "2026-12-07",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Nethermoor Park",
-        "postcode": "LS20 8BT",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Sunderland AFC": {
+      "round": "Third Round Proper",
+      "home": "Sunderland AFC",
+      "away": "Middlesbrough",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Guiseley": {
-      "round": "Second Round Proper",
-      "home": "Guiseley AFC",
-      "away": "Notts County",
-      "date": "2026-12-07",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Nethermoor Park",
-        "postcode": "LS20 8BT",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Sunderland": {
+      "round": "Third Round Proper",
+      "home": "Sunderland AFC",
+      "away": "Middlesbrough",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Notts County": {
-      "round": "Second Round Proper",
-      "home": "Guiseley AFC",
-      "away": "Notts County",
-      "date": "2026-12-07",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Nethermoor Park",
-        "postcode": "LS20 8BT",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Middlesbrough": {
+      "round": "Third Round Proper",
+      "home": "Sunderland AFC",
+      "away": "Middlesbrough",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Wigan Athletic": {
-      "round": "Second Round Proper",
-      "home": "Wigan Athletic",
-      "away": "Barnsley",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Brick Community Stadium",
-        "postcode": "WN5 0UH",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Ipswich Town": {
+      "round": "Third Round Proper",
+      "home": "Ipswich Town",
+      "away": "AFC Bournemouth",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Barnsley": {
-      "round": "Second Round Proper",
-      "home": "Wigan Athletic",
-      "away": "Barnsley",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Brick Community Stadium",
-        "postcode": "WN5 0UH",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "AFC Bournemouth": {
+      "round": "Third Round Proper",
+      "home": "Ipswich Town",
+      "away": "AFC Bournemouth",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Exeter City": {
-      "round": "Second Round Proper",
-      "home": "Exeter City",
-      "away": "Stevenage",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "St James' Park",
-        "postcode": "EX4 6PX",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Nottingham Forest": {
+      "round": "Third Round Proper",
+      "home": "Nottingham Forest",
+      "away": "Liverpool",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Stevenage": {
-      "round": "Second Round Proper",
-      "home": "Exeter City",
-      "away": "Stevenage",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "St James' Park",
-        "postcode": "EX4 6PX",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Liverpool": {
+      "round": "Third Round Proper",
+      "home": "Nottingham Forest",
+      "away": "Liverpool",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Plymouth Parkway": {
-      "round": "Second Round Proper",
-      "home": "Plymouth Parkway",
-      "away": "Barnet",
-      "date": "2026-12-06",
-      "kickoff": "17:30",
-      "venue": {
-        "ground": "Bolitho Park",
-        "postcode": "PL5 3JG",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Wrexham AFC": {
+      "round": "Third Round Proper",
+      "home": "Wrexham AFC",
+      "away": "Watford",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Barnet": {
-      "round": "Second Round Proper",
-      "home": "Plymouth Parkway",
-      "away": "Barnet",
-      "date": "2026-12-06",
-      "kickoff": "17:30",
-      "venue": {
-        "ground": "Bolitho Park",
-        "postcode": "PL5 3JG",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Wrexham": {
+      "round": "Third Round Proper",
+      "home": "Wrexham AFC",
+      "away": "Watford",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "York City": {
-      "round": "Second Round Proper",
-      "home": "York City",
-      "away": "Carlisle United AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "York LNER Community Stadium",
-        "postcode": "YO32 9AF",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Watford": {
+      "round": "Third Round Proper",
+      "home": "Wrexham AFC",
+      "away": "Watford",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Carlisle United AFC": {
-      "round": "Second Round Proper",
-      "home": "York City",
-      "away": "Carlisle United AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "York LNER Community Stadium",
-        "postcode": "YO32 9AF",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Leeds United AFC": {
+      "round": "Third Round Proper",
+      "home": "Leeds United AFC",
+      "away": "Crystal Palace",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Carlisle United": {
-      "round": "Second Round Proper",
-      "home": "York City",
-      "away": "Carlisle United AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "York LNER Community Stadium",
-        "postcode": "YO32 9AF",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Leeds United": {
+      "round": "Third Round Proper",
+      "home": "Leeds United AFC",
+      "away": "Crystal Palace",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Crewe Alexandra": {
-      "round": "Second Round Proper",
-      "home": "Crewe Alexandra",
-      "away": "Plymouth Argyle",
-      "date": "2026-12-06",
-      "kickoff": "15:15",
-      "venue": {
-        "ground": "Mornflake Stadium",
-        "postcode": "CW2 6EB",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Plymouth Argyle": {
-      "round": "Second Round Proper",
-      "home": "Crewe Alexandra",
-      "away": "Plymouth Argyle",
-      "date": "2026-12-06",
-      "kickoff": "15:15",
-      "venue": {
-        "ground": "Mornflake Stadium",
-        "postcode": "CW2 6EB",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "AFC Fylde": {
-      "round": "Second Round Proper",
-      "home": "AFC Fylde",
-      "away": "Luton Town",
-      "date": "2026-12-06",
-      "kickoff": "14:30",
-      "venue": {
-        "ground": "Mill Farm Sports Village",
-        "postcode": "PR4 3JZ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Luton Town": {
-      "round": "Second Round Proper",
-      "home": "AFC Fylde",
-      "away": "Luton Town",
-      "date": "2026-12-06",
-      "kickoff": "14:30",
-      "venue": {
-        "ground": "Mill Farm Sports Village",
-        "postcode": "PR4 3JZ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Barrow AFC": {
-      "round": "Second Round Proper",
-      "home": "Barrow AFC",
-      "away": "Kidderminster Harriers",
-      "date": "2026-12-05",
-      "kickoff": "20:00",
-      "venue": {
-        "ground": "Holker Street Ground",
-        "postcode": "LA14 5UW",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Barrow": {
-      "round": "Second Round Proper",
-      "home": "Barrow AFC",
-      "away": "Kidderminster Harriers",
-      "date": "2026-12-05",
-      "kickoff": "20:00",
-      "venue": {
-        "ground": "Holker Street Ground",
-        "postcode": "LA14 5UW",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Kidderminster Harriers": {
-      "round": "Second Round Proper",
-      "home": "Barrow AFC",
-      "away": "Kidderminster Harriers",
-      "date": "2026-12-05",
-      "kickoff": "20:00",
-      "venue": {
-        "ground": "Holker Street Ground",
-        "postcode": "LA14 5UW",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Colchester United": {
-      "round": "Second Round Proper",
-      "home": "Colchester United",
-      "away": "Mansfield Town",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "JobServe Community Stadium",
-        "postcode": "CO4 5UP",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Mansfield Town": {
-      "round": "Second Round Proper",
-      "home": "Colchester United",
-      "away": "Mansfield Town",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "JobServe Community Stadium",
-        "postcode": "CO4 5UP",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Rochdale AFC": {
-      "round": "Second Round Proper",
-      "home": "Rochdale AFC",
-      "away": "Newport County AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Crown Oil Arena",
-        "postcode": "OL11 5DR",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Rochdale": {
-      "round": "Second Round Proper",
-      "home": "Rochdale AFC",
-      "away": "Newport County AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Crown Oil Arena",
-        "postcode": "OL11 5DR",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Newport County AFC": {
-      "round": "Second Round Proper",
-      "home": "Rochdale AFC",
-      "away": "Newport County AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Crown Oil Arena",
-        "postcode": "OL11 5DR",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Newport County": {
-      "round": "Second Round Proper",
-      "home": "Rochdale AFC",
-      "away": "Newport County AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Crown Oil Arena",
-        "postcode": "OL11 5DR",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Dover Athletic": {
-      "round": "Second Round Proper",
-      "home": "Dover Athletic",
-      "away": "Leicester City",
-      "date": "2026-12-05",
-      "kickoff": "17:15",
-      "venue": {
-        "ground": "Crabble Athletic Ground",
-        "postcode": "CT17 0JB",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Leicester City": {
-      "round": "Second Round Proper",
-      "home": "Dover Athletic",
-      "away": "Leicester City",
-      "date": "2026-12-05",
-      "kickoff": "17:15",
-      "venue": {
-        "ground": "Crabble Athletic Ground",
-        "postcode": "CT17 0JB",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Port Vale": {
-      "round": "Second Round Proper",
-      "home": "Port Vale",
-      "away": "Leyton Orient",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Vale Park",
-        "postcode": "ST6 1AW",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Leyton Orient": {
-      "round": "Second Round Proper",
-      "home": "Port Vale",
-      "away": "Leyton Orient",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Vale Park",
-        "postcode": "ST6 1AW",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Crystal Palace": {
+      "round": "Third Round Proper",
+      "home": "Leeds United AFC",
+      "away": "Crystal Palace",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
     "Grimsby Town": {
-      "round": "Second Round Proper",
+      "round": "Third Round Proper",
       "home": "Grimsby Town",
-      "away": "Oldham Athletic AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Blundell Park",
-        "postcode": "DN35 7PY",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Oldham Athletic AFC": {
-      "round": "Second Round Proper",
-      "home": "Grimsby Town",
-      "away": "Oldham Athletic AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Blundell Park",
-        "postcode": "DN35 7PY",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Oldham Athletic": {
-      "round": "Second Round Proper",
-      "home": "Grimsby Town",
-      "away": "Oldham Athletic AFC",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Blundell Park",
-        "postcode": "DN35 7PY",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Shrewsbury Town": {
-      "round": "Second Round Proper",
-      "home": "Shrewsbury Town",
-      "away": "Burton Albion",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "The Croud Meadow",
-        "postcode": "SY2 6ST",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Burton Albion": {
-      "round": "Second Round Proper",
-      "home": "Shrewsbury Town",
-      "away": "Burton Albion",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "The Croud Meadow",
-        "postcode": "SY2 6ST",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Salisbury": {
-      "round": "Second Round Proper",
-      "home": "Salisbury",
-      "away": "Blackpool",
-      "date": "2026-12-06",
-      "kickoff": "12:15",
-      "venue": {
-        "ground": "Raymond McEnhill Stadium",
-        "postcode": "SP4 6PU",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Blackpool": {
-      "round": "Second Round Proper",
-      "home": "Salisbury",
-      "away": "Blackpool",
-      "date": "2026-12-06",
-      "kickoff": "12:15",
-      "venue": {
-        "ground": "Raymond McEnhill Stadium",
-        "postcode": "SP4 6PU",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Wimborne Town": {
-      "round": "Second Round Proper",
-      "home": "Wimborne Town",
-      "away": "Bradford City",
-      "date": "2026-12-04",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Wyatt Homes Stadium",
-        "postcode": "BH21 2FU",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Bradford City": {
-      "round": "Second Round Proper",
-      "home": "Wimborne Town",
-      "away": "Bradford City",
-      "date": "2026-12-04",
-      "kickoff": "19:30",
-      "venue": {
-        "ground": "Wyatt Homes Stadium",
-        "postcode": "BH21 2FU",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Rotherham United": {
-      "round": "Second Round Proper",
-      "home": "Rotherham United",
-      "away": "Bristol Rovers",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "AESSEAL New York Stadium",
-        "postcode": "S60 1DF",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
-    },
-    "Bristol Rovers": {
-      "round": "Second Round Proper",
-      "home": "Rotherham United",
-      "away": "Bristol Rovers",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "AESSEAL New York Stadium",
-        "postcode": "S60 1DF",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+      "away": "Reading",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
     "Reading": {
-      "round": "Second Round Proper",
-      "home": "Reading",
-      "away": "Stockport County",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Select Car Leasing Stadium",
-        "postcode": "RG2 0FL",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+      "round": "Third Round Proper",
+      "home": "Grimsby Town",
+      "away": "Reading",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Stockport County": {
-      "round": "Second Round Proper",
-      "home": "Reading",
-      "away": "Stockport County",
-      "date": "2026-12-05",
-      "kickoff": "15:00",
-      "venue": {
-        "ground": "Select Car Leasing Stadium",
-        "postcode": "RG2 0FL",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Sheffield United": {
+      "round": "Third Round Proper",
+      "home": "Sheffield United",
+      "away": "Lincoln City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
-    "Wycombe Wanderers": {
-      "round": "Second Round Proper",
-      "home": "Wycombe Wanderers",
-      "away": "Milton Keynes Dons",
-      "date": "2026-12-04",
-      "kickoff": "19:45",
-      "venue": {
-        "ground": "Adams Park",
-        "postcode": "HP12 4HJ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+    "Lincoln City": {
+      "round": "Third Round Proper",
+      "home": "Sheffield United",
+      "away": "Lincoln City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Wolverhampton Wanderers": {
+      "round": "Third Round Proper",
+      "home": "Wolverhampton Wanderers",
+      "away": "Everton",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Everton": {
+      "round": "Third Round Proper",
+      "home": "Wolverhampton Wanderers",
+      "away": "Everton",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Preston North End": {
+      "round": "Third Round Proper",
+      "home": "Preston North End",
+      "away": "West Ham United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "West Ham United": {
+      "round": "Third Round Proper",
+      "home": "Preston North End",
+      "away": "West Ham United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Aston Villa": {
+      "round": "Third Round Proper",
+      "home": "Aston Villa",
+      "away": "Bristol City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Bristol City": {
+      "round": "Third Round Proper",
+      "home": "Aston Villa",
+      "away": "Bristol City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Luton Town": {
+      "round": "Third Round Proper",
+      "home": "Luton Town",
+      "away": "Portsmouth",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Portsmouth": {
+      "round": "Third Round Proper",
+      "home": "Luton Town",
+      "away": "Portsmouth",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Southampton": {
+      "round": "Third Round Proper",
+      "home": "Southampton",
+      "away": "Millwall",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Millwall": {
+      "round": "Third Round Proper",
+      "home": "Southampton",
+      "away": "Millwall",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Leyton Orient": {
+      "round": "Third Round Proper",
+      "home": "Leyton Orient",
+      "away": "Chesterfield",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Chesterfield": {
+      "round": "Third Round Proper",
+      "home": "Leyton Orient",
+      "away": "Chesterfield",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Shrewsbury Town": {
+      "round": "Third Round Proper",
+      "home": "Shrewsbury Town",
+      "away": "Birmingham City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Birmingham City": {
+      "round": "Third Round Proper",
+      "home": "Shrewsbury Town",
+      "away": "Birmingham City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Leicester City": {
+      "round": "Third Round Proper",
+      "home": "Leicester City",
+      "away": "Wigan Athletic",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Wigan Athletic": {
+      "round": "Third Round Proper",
+      "home": "Leicester City",
+      "away": "Wigan Athletic",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Blackburn Rovers": {
+      "round": "Third Round Proper",
+      "home": "Blackburn Rovers",
+      "away": "Newcastle United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Newcastle United": {
+      "round": "Third Round Proper",
+      "home": "Blackburn Rovers",
+      "away": "Newcastle United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Norwich City": {
+      "round": "Third Round Proper",
+      "home": "Norwich City",
+      "away": "Derby County",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Derby County": {
+      "round": "Third Round Proper",
+      "home": "Norwich City",
+      "away": "Derby County",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Barnet": {
+      "round": "Third Round Proper",
+      "home": "Barnet",
+      "away": "York City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "York City": {
+      "round": "Third Round Proper",
+      "home": "Barnet",
+      "away": "York City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Coventry City": {
+      "round": "Third Round Proper",
+      "home": "Coventry City",
+      "away": "Barrow AFC",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Barrow AFC": {
+      "round": "Third Round Proper",
+      "home": "Coventry City",
+      "away": "Barrow AFC",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Barrow": {
+      "round": "Third Round Proper",
+      "home": "Coventry City",
+      "away": "Barrow AFC",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Blackpool": {
+      "round": "Third Round Proper",
+      "home": "Blackpool",
+      "away": "Queens Park Rangers",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Queens Park Rangers": {
+      "round": "Third Round Proper",
+      "home": "Blackpool",
+      "away": "Queens Park Rangers",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Mansfield Town": {
+      "round": "Third Round Proper",
+      "home": "Mansfield Town",
+      "away": "Tottenham Hotspur",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Tottenham Hotspur": {
+      "round": "Third Round Proper",
+      "home": "Mansfield Town",
+      "away": "Tottenham Hotspur",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Exeter City": {
+      "round": "Third Round Proper",
+      "home": "Exeter City",
+      "away": "Manchester City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Manchester City": {
+      "round": "Third Round Proper",
+      "home": "Exeter City",
+      "away": "Manchester City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Newport County AFC": {
+      "round": "Third Round Proper",
+      "home": "Newport County AFC",
+      "away": "Swansea City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Newport County": {
+      "round": "Third Round Proper",
+      "home": "Newport County AFC",
+      "away": "Swansea City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Swansea City": {
+      "round": "Third Round Proper",
+      "home": "Newport County AFC",
+      "away": "Swansea City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Bradford City": {
+      "round": "Third Round Proper",
+      "home": "Bradford City",
+      "away": "Arsenal",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Arsenal": {
+      "round": "Third Round Proper",
+      "home": "Bradford City",
+      "away": "Arsenal",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Fulham": {
+      "round": "Third Round Proper",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Brighton & Hove Albion": {
+      "round": "Third Round Proper",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     },
     "Milton Keynes Dons": {
-      "round": "Second Round Proper",
-      "home": "Wycombe Wanderers",
-      "away": "Milton Keynes Dons",
-      "date": "2026-12-04",
-      "kickoff": "19:45",
-      "venue": {
-        "ground": "Adams Park",
-        "postcode": "HP12 4HJ",
-        "source": "https://fchd.info/maps/GAZ.htm",
-        "verification": "fchd-gazetteer"
-      }
+      "round": "Third Round Proper",
+      "home": "Milton Keynes Dons",
+      "away": "Cardiff City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Cardiff City": {
+      "round": "Third Round Proper",
+      "home": "Milton Keynes Dons",
+      "away": "Cardiff City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Charlton Athletic": {
+      "round": "Third Round Proper",
+      "home": "Charlton Athletic",
+      "away": "Rotherham United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Rotherham United": {
+      "round": "Third Round Proper",
+      "home": "Charlton Athletic",
+      "away": "Rotherham United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Crewe Alexandra": {
+      "round": "Third Round Proper",
+      "home": "Crewe Alexandra",
+      "away": "Guiseley or Notts C",
+      "date": "2027-01-09",
+      "kickoff": "15:00",
+      "conditional": true
+    },
+    "Guiseley": {
+      "round": "Third Round Proper",
+      "home": "Crewe Alexandra",
+      "away": "Guiseley or Notts C",
+      "date": "2027-01-09",
+      "kickoff": "15:00",
+      "conditional": true
+    },
+    "Notts C": {
+      "round": "Third Round Proper",
+      "home": "Crewe Alexandra",
+      "away": "Guiseley or Notts C",
+      "date": "2027-01-09",
+      "kickoff": "15:00",
+      "conditional": true
+    },
+    "Chelsea": {
+      "round": "Third Round Proper",
+      "home": "Chelsea",
+      "away": "Manchester United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Manchester United": {
+      "round": "Third Round Proper",
+      "home": "Chelsea",
+      "away": "Manchester United",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "West Bromwich Albion": {
+      "round": "Third Round Proper",
+      "home": "West Bromwich Albion",
+      "away": "Stoke City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Stoke City": {
+      "round": "Third Round Proper",
+      "home": "West Bromwich Albion",
+      "away": "Stoke City",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Bolton Wanderers": {
+      "round": "Third Round Proper",
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
+    },
+    "Burnley": {
+      "round": "Third Round Proper",
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "date": "2027-01-09",
+      "kickoff": "15:00"
     }
   },
   "source_url": "https://www.thefa.com/competitions/thefacup/fixtures",
-  "source_round": "Second Round Proper",
-  "source_tie_count": 20,
+  "source_round": "Third Round Proper",
+  "source_tie_count": 32,
   "last_result_source_url": "https://www.thefa.com/competitions/thefacup/results",
   "last_result_round": "Preliminary Round Replay",
   "last_result": {
@@ -118873,6 +118768,268 @@
         "venue": {
           "ground": "Raymond McEnhill Stadium",
           "postcode": "SP4 6PU",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      }
+    ],
+    "Second Round Proper": [
+      {
+        "round": "Second Round Proper",
+        "home": "Chesterfield",
+        "away": "Cheltenham Town",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "SMH Group Stadium",
+          "postcode": "S41 8NZ",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Guiseley AFC",
+        "away": "Notts County",
+        "date": "2026-12-07",
+        "kickoff": "19:30",
+        "venue": {
+          "ground": "Nethermoor Park",
+          "postcode": "LS20 8BT",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Wigan Athletic",
+        "away": "Barnsley",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "Brick Community Stadium",
+          "postcode": "WN5 0UH",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Exeter City",
+        "away": "Stevenage",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "St James' Park",
+          "postcode": "EX4 6PX",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Plymouth Parkway",
+        "away": "Barnet",
+        "date": "2026-12-06",
+        "kickoff": "17:30",
+        "venue": {
+          "ground": "Bolitho Park",
+          "postcode": "PL5 3JG",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "York City",
+        "away": "Carlisle United AFC",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "York LNER Community Stadium",
+          "postcode": "YO32 9AF",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Crewe Alexandra",
+        "away": "Plymouth Argyle",
+        "date": "2026-12-06",
+        "kickoff": "15:15",
+        "venue": {
+          "ground": "Mornflake Stadium",
+          "postcode": "CW2 6EB",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "AFC Fylde",
+        "away": "Luton Town",
+        "date": "2026-12-06",
+        "kickoff": "14:30",
+        "venue": {
+          "ground": "Mill Farm Sports Village",
+          "postcode": "PR4 3JZ",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Barrow AFC",
+        "away": "Kidderminster Harriers",
+        "date": "2026-12-05",
+        "kickoff": "20:00",
+        "venue": {
+          "ground": "Holker Street Ground",
+          "postcode": "LA14 5UW",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Colchester United",
+        "away": "Mansfield Town",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "JobServe Community Stadium",
+          "postcode": "CO4 5UP",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Rochdale AFC",
+        "away": "Newport County AFC",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "Crown Oil Arena",
+          "postcode": "OL11 5DR",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Dover Athletic",
+        "away": "Leicester City",
+        "date": "2026-12-05",
+        "kickoff": "17:15",
+        "venue": {
+          "ground": "Crabble Athletic Ground",
+          "postcode": "CT17 0JB",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Port Vale",
+        "away": "Leyton Orient",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "Vale Park",
+          "postcode": "ST6 1AW",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Grimsby Town",
+        "away": "Oldham Athletic AFC",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "Blundell Park",
+          "postcode": "DN35 7PY",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Shrewsbury Town",
+        "away": "Burton Albion",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "The Croud Meadow",
+          "postcode": "SY2 6ST",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Salisbury",
+        "away": "Blackpool",
+        "date": "2026-12-06",
+        "kickoff": "12:15",
+        "venue": {
+          "ground": "Raymond McEnhill Stadium",
+          "postcode": "SP4 6PU",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Wimborne Town",
+        "away": "Bradford City",
+        "date": "2026-12-04",
+        "kickoff": "19:30",
+        "venue": {
+          "ground": "Wyatt Homes Stadium",
+          "postcode": "BH21 2FU",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Rotherham United",
+        "away": "Bristol Rovers",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "AESSEAL New York Stadium",
+          "postcode": "S60 1DF",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Reading",
+        "away": "Stockport County",
+        "date": "2026-12-05",
+        "kickoff": "15:00",
+        "venue": {
+          "ground": "Select Car Leasing Stadium",
+          "postcode": "RG2 0FL",
+          "source": "https://fchd.info/maps/GAZ.htm",
+          "verification": "fchd-gazetteer"
+        }
+      },
+      {
+        "round": "Second Round Proper",
+        "home": "Wycombe Wanderers",
+        "away": "Milton Keynes Dons",
+        "date": "2026-12-04",
+        "kickoff": "19:45",
+        "venue": {
+          "ground": "Adams Park",
+          "postcode": "HP12 4HJ",
           "source": "https://fchd.info/maps/GAZ.htm",
           "verification": "fchd-gazetteer"
         }
