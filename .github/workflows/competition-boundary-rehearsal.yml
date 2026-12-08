@@ -1,0 +1,56 @@
+name: Competition boundary isolated rehearsal
+on:
+  push:
+    branches:
+      - diagnostic/competition-boundary-rehearsal
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing and new boundary unit suites
+        run: |
+          python -B -m unittest discover -s tests -p test_public_club_facts_guard.py
+          python -B -m unittest discover -s tests -p test_public_competition_logic_guard.py
+      - name: Rehearse against exact accepted CCA-02 candidate
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/candidate" dcbc8eefa65a22f83d5199c64f2b5db1579b272a
+          cp updater/public_competition_logic_guard.py "$RUNNER_TEMP/candidate/updater/"
+          cd "$RUNNER_TEMP/candidate"
+          python -B -m updater.public_competition_logic_guard --base 11c28520c1b67663e232bd17b4c43dfb1d5b7ca4
+          if python -B -m updater.public_club_facts_guard --base 11c28520c1b67663e232bd17b4c43dfb1d5b7ca4; then
+            echo "ERROR: factual guard unexpectedly accepted competition change"
+            exit 1
+          fi
+          echo "Existing factual route still rejects competition logic"
+      - name: Reject unrelated changes on actual candidate
+        run: |
+          cd "$RUNNER_TEMP/candidate"
+          python -B - <<'PY'
+          from pathlib import Path
+          from updater.public_competition_logic_guard import prove, SOURCE
+          import subprocess
+          base='11c28520c1b67663e232bd17b4c43dfb1d5b7ca4'
+          def prior(p): return subprocess.check_output(['git','show',base+':'+p])
+          html=Path('clubfinder.html').read_text()
+          source=Path(SOURCE).read_text()
+          data=Path('competition.json').read_bytes()
+          args=[prior('clubfinder.html').decode(), html, prior(SOURCE).decode(),source,prior('competition.json'),data]
+          prove(*args)
+          for idx, value in [(1,html+'\n<!-- unexpected -->'),(3,source+'\n# unexpected'),(5,data+b' ')]:
+              trial=args.copy()
+              trial[idx]=value
+              try: prove(*trial)
+              except ValueError: continue
+              raise AssertionError('Unexpected change accepted')
+          print('Actual candidate negative controls: PASS')
+          PY
