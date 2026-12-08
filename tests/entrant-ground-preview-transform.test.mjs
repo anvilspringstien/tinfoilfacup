@@ -25,3 +25,29 @@ test('runtime review of current BETA never promotes a location or freezes source
  tampered.safety.verified_location_badge_authorized=true;
  assert.throws(()=>buildEntrantGroundPreview(html,tampered,competition),/safety policy/);
 });
+
+test('Second Round evidence survives subsequent active draw without changing preview',()=>{
+ const archived=competition.round_fixtures?.['Second Round Proper'];
+ assert.equal(archived?.length,20,'canonical Second Round archive required');
+ const before=structuredClone(competition);
+ before.fixtures=Object.fromEntries(archived.map((f,i)=>[String(i),f]));
+ const after=structuredClone(before);
+ after.fixtures={next:{round:'Third Round Proper',home:'Arsenal',away:'Chelsea'}};
+ const expected=buildEntrantGroundPreview(html,ledger,before);
+ assert.deepEqual(buildEntrantGroundPreview(html,ledger,after),expected);
+ const legacy=structuredClone(before);
+ delete legacy.round_fixtures;
+ assert.deepEqual(buildEntrantGroundPreview(html,ledger,legacy),expected);
+ const missing=structuredClone(after);
+ delete missing.round_fixtures;
+ assert.throws(()=>buildEntrantGroundPreview(html,ledger,missing),/Second Round entrant scope changed/);
+ const incomplete=structuredClone(after);
+ incomplete.round_fixtures['Second Round Proper'].pop();
+ assert.throws(()=>buildEntrantGroundPreview(html,ledger,incomplete),/Second Round entrant scope changed/);
+ const conflict=structuredClone(before);
+ conflict.fixtures['0'].home='Unrelated Club';
+ assert.throws(()=>buildEntrantGroundPreview(html,ledger,conflict),/Second Round entrant scope changed/);
+ const wrongPair=structuredClone(before);
+ [wrongPair.fixtures['0'].away,wrongPair.fixtures['1'].away]=[wrongPair.fixtures['1'].away,wrongPair.fixtures['0'].away];
+ assert.throws(()=>buildEntrantGroundPreview(html,ledger,wrongPair),/Second Round entrant scope changed/);
+});
