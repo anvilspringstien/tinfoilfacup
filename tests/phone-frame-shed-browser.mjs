@@ -285,9 +285,31 @@ try{
  assert.equal(await app.locator('html').evaluate(h=>h.clientWidth),390);
  assert.equal(await app.locator('html').evaluate(h=>getComputedStyle(h).scrollbarWidth),'none');
  const beforeWheel=await app.locator('body').evaluate(b=>b.ownerDocument.scrollingElement.scrollTop);
+ // Diagnostic only: observe actual trusted wheel events without preventing or synthesising them.
+ await page.evaluate(()=>{
+  const frame=document.getElementById('phoneApp'),doc=frame.contentDocument;
+  window.__wheelTrace=[];
+  const record=(where,event)=>window.__wheelTrace.push({where,type:event.type,target:event.target?.tagName,id:event.target?.id,deltaY:event.deltaY,trusted:event.isTrusted,prevented:event.defaultPrevented,x:event.clientX,y:event.clientY,scroll:doc.scrollingElement.scrollTop});
+  for(const [where,target] of [['outer',document],['inner',doc]]){
+   for(const type of ['wheel','scroll'])target.addEventListener(type,e=>{record(where+' capture',e);if(type==='wheel')queueMicrotask(()=>record(where+' after dispatch',e));},{capture:true,passive:true});
+  }
+ });
  await page.locator('#phoneApp').hover();
+ const snapshot=()=>page.evaluate(()=>{
+  const f=document.getElementById('phoneApp'),d=f.contentDocument,w=f.contentWindow,r=f.getBoundingClientRect(),s=d.scrollingElement;
+  const node=e=>e?{tag:e.tagName,id:e.id,cls:String(e.className),overflowY:w.getComputedStyle(e).overflowY,position:w.getComputedStyle(e).position,pointerEvents:w.getComputedStyle(e).pointerEvents}:null;
+  const x=f.clientWidth/2,y=f.clientHeight/2;
+  const chain=[];for(let e=d.elementFromPoint(x,y);e;e=e.parentElement)chain.push(node(e));
+  return {outerHit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300),innerHitChain:chain,scroll:s.scrollTop,maxScroll:s.scrollHeight-s.clientHeight,html:node(d.documentElement),body:node(d.body),dialogs:[...d.querySelectorAll('dialog,iframe')].map(e=>({tag:e.tagName,id:e.id,title:e.title,open:e.open,display:w.getComputedStyle(e).display})),events:window.__wheelTrace};
+ });
+ console.log('787 BEFORE',JSON.stringify(await snapshot()));
  await page.mouse.wheel(0,240);
- await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ try{
+  await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ }finally{
+  console.log('787 AFTER',JSON.stringify(await snapshot()));
+  await page.screenshot({path:'phone-frame-evidence/787-wheel-after.png'});
+ }
  await app.getByRole('button',{name:'My Stats',exact:true}).click();
  console.log('Checking Stats opens from My Campaign');
  const opened=context.waitForEvent('page',{timeout:20000});
