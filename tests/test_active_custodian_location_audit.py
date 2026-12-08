@@ -48,6 +48,28 @@ class CustodianLocationAuditTests(unittest.TestCase):
         self.assertNotIn("Harborough Town", entries.values())
         self.assertTrue(all(isinstance(name, str) for name in entries.values()))
 
+    def test_named_second_round_scope_survives_rollover_and_rejects_conflicts(self):
+        round_name = "Second Round Proper"
+        ties = [{"round": round_name, "home": f"Home {i}", "away": f"Away {i}"}
+                for i in range(20)]
+        active = {str(i): row.copy() for i, row in enumerate(ties)}
+        before = {"fixtures": active, "round_fixtures": {round_name: ties}}
+        after = {"fixtures": {"next": {"round": "Third Round Proper",
+                                        "home": "New Home", "away": "New Away"}},
+                 "round_fixtures": {round_name: ties}}
+        self.assertEqual(next_round_entrants(before), next_round_entrants(after))
+        self.assertEqual(len(next_round_entrants(after)), 40)
+        self.assertEqual(next_round_entrants({"fixtures": active}), next_round_entrants(before))
+        with self.assertRaisesRegex(ValueError, "incomplete archive"):
+            next_round_entrants({**after, "round_fixtures": {round_name: ties[:-1]}})
+        wrong = {**active, "0": {**active["0"], "away": "Different Club"}}
+        with self.assertRaisesRegex(ValueError, "active/archive disagreement"):
+            next_round_entrants({**before, "fixtures": wrong})
+        wrong = {**active, "0": {**active["0"], "away": active["1"]["away"]},
+                 "1": {**active["1"], "away": active["0"]["away"]}}
+        with self.assertRaisesRegex(ValueError, "active/archive disagreement"):
+            next_round_entrants({**before, "fixtures": wrong})
+
     def test_afc_club_and_non_afc_club_are_distinct_round_entrants(self):
         comp = {"fixtures": {"one": {
             "round": "Second Round Proper", "home": "AFC Liverpool",

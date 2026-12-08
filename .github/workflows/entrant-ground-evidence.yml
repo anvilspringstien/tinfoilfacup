@@ -7,6 +7,8 @@ on:
       - 'tests/test_entrant_home_ground_evidence.py'
       - 'updater/reconcile_entrant_ground_evidence.py'
       - 'updater/audit_active_custodian_locations.py'
+      - 'tests/test_active_custodian_location_audit.py'
+      - 'tests/entrant-ground-historical-scenario.mjs'
       - 'beta/entrant-ground-evidence.mjs'
       - 'tests/entrant-ground-evidence.test.mjs'
       - 'beta/entrant-ground-diagnostic.html'
@@ -46,6 +48,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test shared Python entrant scope
+        run: python -m unittest discover -s tests -p 'test_active_custodian_location_audit.py' -v
+      - name: Prepare pinned historical Campaign scenario (test-only)
+        run: |
+          git fetch --no-tags --depth=1 origin 15b3b519938212d323d49d600c1a355ced372b05
+          git show 15b3b519938212d323d49d600c1a355ced372b05:competition.json > /tmp/tffc-entrant-ground-historical.json
+          test "$(git hash-object /tmp/tffc-entrant-ground-historical.json)" = 42f9a8893e2cc5245094250ecbbea3ca84b3f331
       - name: Test pending-location BETA adapter (no promotion)
         run: node --test tests/entrant-ground-evidence.test.mjs tests/entrant-ground-diagnostic.test.mjs tests/entrant-ground-preview-transform.test.mjs
       - name: Smoke-test standalone Shed route and its static dependencies

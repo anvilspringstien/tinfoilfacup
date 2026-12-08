@@ -70,15 +70,35 @@ def competition_participants(data):
 
 
 def next_round_entrants(data, round_name="Second Round Proper"):
-    """Distinct fixture participants, not the tie's home-venue location."""
-    clubs = {}
-    for row in (data.get("fixtures") or {}).values():
-        if not isinstance(row, dict) or row.get("round") != round_name:
-            continue
-        for side in ("home", "away"):
-            name = row.get(side)
-            if name:
+    """Distinct participants in the named canonical draw, not today's draw or tie venues."""
+    active = [row for row in (data.get("fixtures") or {}).values()
+              if isinstance(row, dict) and row.get("round") == round_name]
+    archive = data.get("round_fixtures") or {}
+    def scope(rows):
+        clubs, ties = {}, set()
+        for row in rows:
+            if not isinstance(row, dict) or row.get("round") != round_name:
+                raise ValueError("Round entrant scope changed: conflicting round")
+            home, away = (identity_key(row.get(side)) for side in ("home", "away"))
+            if not home or not away or home == away:
+                raise ValueError("Round entrant scope changed: invalid identity")
+            ties.add((home, away))
+            for side in ("home", "away"):
+                name = row[side]
                 clubs.setdefault(identity_key(name), name)
+        if len(clubs) != 2 * len(ties):
+            raise ValueError("Round entrant scope changed: repeated identity")
+        return clubs, ties
+    if round_name not in archive:
+        return scope(active)[0]
+    archived = archive[round_name]
+    if not isinstance(archived, list):
+        raise ValueError("Round entrant scope changed: invalid archive")
+    clubs, ties = scope(archived)
+    if round_name == "Second Round Proper" and (len(ties) != 20 or len(clubs) != 40):
+        raise ValueError("Second Round entrant scope changed: incomplete archive")
+    if active and scope(active)[1] != ties:
+        raise ValueError("Round entrant scope changed: active/archive disagreement")
     return clubs
 
 
