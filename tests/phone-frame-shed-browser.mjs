@@ -275,6 +275,17 @@ try{
  await checkMagicFooter();
  await app.getByRole('button',{name:'Return to My Campaign',exact:true}).first().click();
  await nav.getByRole('button',{name:'Barry Air',exact:true}).waitFor();
+ await app.locator('body').evaluate(()=>{
+  window.__restoreTrace=[];
+  for(const [target,name] of [[window,'scrollTo'],[window,'scrollBy'],[Element.prototype,'scrollIntoView'],[HTMLElement.prototype,'focus']]){
+   const original=target[name];
+   if(typeof original!=='function')continue;
+   target[name]=function(...args){
+    window.__restoreTrace.push({name,target:this===window?'window':this.id||this.tagName,args,at:performance.now(),scroll:window.scrollY,stack:new Error().stack});
+    return original.apply(this,args);
+   };
+  }
+ });
  await app.getByRole('button',{name:'Keep the Magic',exact:true}).click();
  const keep=app.frameLocator('iframe[title="Share Tin Foil FA Cup"]');
  await keep.getByRole('heading',{name:'Keep the Magic',exact:true}).waitFor();
@@ -300,7 +311,7 @@ try{
   const node=e=>e?{tag:e.tagName,id:e.id,cls:String(e.className),overflowY:w.getComputedStyle(e).overflowY,position:w.getComputedStyle(e).position,pointerEvents:w.getComputedStyle(e).pointerEvents}:null;
   const x=f.clientWidth/2,y=f.clientHeight/2;
   const chain=[];for(let e=d.elementFromPoint(x,y);e;e=e.parentElement)chain.push(node(e));
-  return {outerHit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300),innerHitChain:chain,scroll:s.scrollTop,maxScroll:s.scrollHeight-s.clientHeight,html:node(d.documentElement),body:node(d.body),dialogs:[...d.querySelectorAll('dialog,iframe')].map(e=>({tag:e.tagName,id:e.id,title:e.title,open:e.open,display:w.getComputedStyle(e).display})),events:window.__wheelTrace};
+  return {outerHit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300),innerHitChain:chain,scroll:s.scrollTop,maxScroll:s.scrollHeight-s.clientHeight,html:node(d.documentElement),body:node(d.body),dialogs:[...d.querySelectorAll('dialog,iframe')].map(e=>({tag:e.tagName,id:e.id,title:e.title,open:e.open,display:w.getComputedStyle(e).display})),events:window.__wheelTrace,restoreCalls:w.__restoreTrace};
  });
  console.log('787 BEFORE',JSON.stringify(await snapshot()));
  await page.mouse.wheel(0,240);
