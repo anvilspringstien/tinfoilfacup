@@ -15,14 +15,63 @@ const example=clubCampaigns('Example Test Club',c);
 assert.equal(example.category,'example');
 assert.equal(example.count,0);
 assert.equal(example.journeys[0].origin,'Newton Aycliffe FC');
-const projected=structuredClone(c);
-const names=['York City','Northampton Town','AFC Fylde','Harrogate Town'];
-for(const [key,f] of Object.entries(projected.fixtures))if(names.some(n=>engine.sameClubIdentity(f.home,n)||engine.sameClubIdentity(f.away,n)))delete projected.fixtures[key];
+// Fixed pre-Second Round scenario. These three historical results come from
+// competition.json at 5d23e168e60d26a72be8a631155091acf1d24f02 (30 Nov 2026).
+// Never clone today's results/history into a hypothetical earlier round.
+// This is a minimal test fixture, not a replacement for canonical competition data.
+const priorResults=[
+ {
+  "home": "AFC Fylde",
+  "away": "Atherton Collieries",
+  "home_score": 5,
+  "away_score": 0,
+  "winner": "AFC Fylde",
+  "status": "FT",
+  "decision": "",
+  "date": "2026-10-17",
+  "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/fourth-qualifying-round",
+  "round": "Fourth Round Qualifying"
+ },
+ {
+  "home": "Harrogate Town",
+  "away": "AFC Fylde",
+  "home_score": 1,
+  "away_score": 4,
+  "winner": "AFC Fylde",
+  "status": "FT",
+  "decision": "",
+  "date": "2026-11-07",
+  "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/first-round",
+  "round": "First Round Proper"
+ },
+ {
+  "home": "York City",
+  "away": "Northampton Town",
+  "home_score": 4,
+  "away_score": 0,
+  "winner": "York City",
+  "status": "FT",
+  "decision": "",
+  "date": "2026-11-07",
+  "source_url": "https://www.footballwebpages.co.uk/fa-cup/fixtures-results/first-round",
+  "round": "First Round Proper"
+ }
+];
+const projected={season:'2026-27',results:{},result_history:{},fixtures:{}};
+for(const result of priorResults){
+ for(const club of [result.home,result.away]){
+  projected.results[club]=result;
+  (projected.result_history[club]??=[]).push(result);
+ }
+}
+assert.equal(priorResults.length,3);
+assert.ok(priorResults.every(result=>result.date<'2026-12-05'));
 // Future-round test data: this is an explicit hypothetical, never published competition data.
 const f={round:'Second Round Proper',home:'York City',away:'AFC Fylde',date:'2026-12-05',kickoff:'15:00'};
 projected.fixtures['York City']=f;projected.fixtures['AFC Fylde']=f;
 const before=clubCampaigns('York City',projected);assert.equal(before.category,'next');assert.ok(before.count>0);
 const originalCarrier=before.journeys[0].carrier;
+assert.ok(before.journeys.every(j=>engine.sameClubIdentity(j.carrier,'AFC Fylde')),'the fixed scenario starts with Fylde custody');
 const r={...f,home_score:2,away_score:1,winner:'York City',status:'LIVE',source_url:'https://example.test/verified-test-result'};
 projected.results['York City']=r;projected.results['AFC Fylde']=r;
 assert.equal(clubCampaigns('York City',projected).category,'next','live scores cannot transfer custody');

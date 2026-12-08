@@ -355,3 +355,9 @@ body{background-attachment:scroll}
 #boarding-share-native:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
 #pigeon-editor{position:fixed;top:calc(var(--pigeon-editor-top,0px) + 12px);bottom:auto;margin:0 auto;max-height:calc(var(--pigeon-editor-height,100dvh) - 24px);overflow:auto;background:#fffef6}#pigeon-editor button{color:#084c61;min-height:44px;font-size:14px}
+
+/* Compact the ticket's vertical padding in short browser viewports.
+   Preserve the welcome geometry, full navigation targets and taller-phone spacing. */
+@media(max-width:699px) and (max-height:669px){
+ .boarding-pass .pass-body{padding-top:7px;padding-bottom:7px}
+}
