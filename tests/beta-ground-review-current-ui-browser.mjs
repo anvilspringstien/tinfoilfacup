@@ -1,3 +1,4 @@
+import {routeHistoricalGroundScenario} from './entrant-ground-historical-scenario.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
@@ -8,6 +9,7 @@ try {
  for(const [device,width,height] of [['big-boy',1365,860],['iphone',390,844],['ipad-portrait',820,1180]]) {
   const context=await browser.newContext({viewport:{width,height}});
   const page=await context.newPage();
+  await routeHistoricalGroundScenario(page);
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.route('https://tffac-clubfinder-counter.anvilspringstien.workers.dev/**',r=>r.abort());

@@ -24,13 +24,30 @@ export function buildEntrantGroundPreview(source, evidence, competition) {
   throw new Error('Evidence safety policy failed');
  if(!competition||competition.season!==evidence.season||!competition.fixtures)
   throw new Error('Canonical competition missing or stale');
- const secondRound=new Set();
- for(const fixture of Object.values(competition.fixtures)){
-  if(fixture?.round!=='Second Round Proper')continue;
-  if(fixture.home)secondRound.add(entrantIdentityKey(fixture.home));
-  if(fixture.away)secondRound.add(entrantIdentityKey(fixture.away));
+ // The evidence ledger is Second Round scoped, not current-draw scoped.
+ const round='Second Round Proper';
+ const active=Object.values(competition.fixtures).filter(f=>f?.round===round);
+ const archived=competition.round_fixtures?.[round];
+ const scope=fixtures=>{
+  if(!Array.isArray(fixtures))throw new Error('Second Round entrant scope changed');
+  const entrants=new Set(),ties=new Set();
+  for(const fixture of fixtures){
+   const home=entrantIdentityKey(fixture?.home),away=entrantIdentityKey(fixture?.away);
+   if(fixture?.round!==round||!home||!away||home===away)throw new Error('Second Round entrant scope changed');
+   ties.add(JSON.stringify([home,away]));
+   entrants.add(home);entrants.add(away);
+  }
+  if(ties.size!==20||entrants.size!==40)throw new Error('Second Round entrant scope changed');
+  return {entrants,ties};
+ };
+ const selected=scope(archived===undefined?active:archived);
+ // If the active round is also present, reject disagreement rather than
+ // silently substituting a different set of entrants or tie pairings.
+ if(archived!==undefined&&active.length){
+  const current=scope(active);
+  if([...current.ties].some(tie=>!selected.ties.has(tie)))throw new Error('Second Round entrant scope changed');
  }
- if(secondRound.size!==40)throw new Error('Second Round entrant scope changed');
+ const secondRound=selected.entrants;
  const original=readArray(source,'GROUNDS');
  const law2=readArray(source,'LAW2_ORIGIN_LOCATIONS');
  const existing=new Map();
