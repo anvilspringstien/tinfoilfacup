@@ -288,6 +288,38 @@ try{
  await page.locator('#phoneApp').hover();
  await page.mouse.wheel(0,240);
  await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ // #787: deterministically pause the existing restoration sequence after
+ // its first pass, deliver a real browser wheel, then release the remaining
+ // pass. A pre-fix implementation must pull the page back and fail.
+ await app.locator('body').evaluate(()=>{
+  const native=window.requestAnimationFrame;
+  const queue=[];
+  const capture=fn=>{queue.push(fn);return queue.length;};
+  const captureDuring=fn=>{
+   window.requestAnimationFrame=capture;
+   try{fn();}finally{window.requestAnimationFrame=native;}
+  };
+  window.__tffcScrollTestStep=()=>{
+   const fn=queue.shift();
+   if(!fn)throw Error('Expected pending restoration callback');
+   captureDuring(()=>fn(performance.now()));
+   return queue.length;
+  };
+  captureDuring(()=>window.tffcScrollToFinder());
+  window.__tffcScrollTestStep(); // outer scheduling frame
+  if(window.__tffcScrollTestStep()!==1)throw Error('Expected first settle pass to leave another pass pending');
+ });
+ await page.locator('#phoneApp').hover();
+ const interruptedAt=await app.locator('body').evaluate(()=>window.scrollY);
+ await page.mouse.wheel(0,240);
+ await page.waitForFunction(before=>document.getElementById('phoneApp').contentWindow.scrollY>before,interruptedAt);
+ const supporterPosition=await app.locator('body').evaluate(()=>window.scrollY);
+ const pendingAfter=await app.locator('body').evaluate(()=>window.__tffcScrollTestStep());
+ assert.equal(pendingAfter,0,'supporter wheel must cancel outstanding automatic restoration');
+ assert.equal(await app.locator('body').evaluate(()=>window.scrollY),supporterPosition,'restoration must not undo supporter scrolling');
+ await app.locator('body').evaluate(()=>{delete window.__tffcScrollTestStep;window.tffcScrollToFinder();});
+ await page.waitForFunction(()=>Math.abs(document.getElementById('phoneApp').contentDocument.getElementById('tffc-results-summary').getBoundingClientRect().top-14)<3);
+ console.log('PASS #787: wheel takes ownership; subsequent explicit navigation restores Frame 2');
  await app.getByRole('button',{name:'My Stats',exact:true}).click();
  console.log('Checking Stats opens from My Campaign');
  const opened=context.waitForEvent('page',{timeout:20000});
