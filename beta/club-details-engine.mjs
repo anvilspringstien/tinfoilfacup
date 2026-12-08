@@ -22,12 +22,15 @@ function resultNeedsReplay(r){
   return r.decision==='draw-replay'||(Number.isFinite(h)&&Number.isFinite(a)&&h===a&&!r.winner);
 }
 function canonicalClubKey(name){
-  return String(name||'').toLowerCase()
+  const key=String(name||'').toLowerCase()
     .replace(/&/g,' and ')
     .replace(/\b(association football club|football club)\b/g,' ')
     .replace(/\b(fc|afc|cfc)\b/g,' ')
     .replace(/[^a-z0-9]+/g,' ')
     .trim().replace(/\s+/g,' ');
+  // CCA-02: 2026-27 FA draw abbreviation, evidenced by the Second Round
+  // Notts County result and Third Round Crewe Alexandra v Notts C slot.
+  return LIVE_COMPETITION_DATA?.season==='2026-27'&&key==='notts c'?'notts county':key;
 }
 function sameClubIdentity(a,b){return canonicalClubKey(a)===canonicalClubKey(b);}
 function canonicalResultWinner(r){
