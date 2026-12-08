@@ -1,0 +1,19 @@
+name: Club Details unchanged-baseline rehearsal
+on:
+  push:
+    branches: [diagnostic/club-details-campaign-baseline]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a65698b93356a92cf6f1e5575abbe02534311f1d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run unchanged failing test
+        run: node tests/club-details-campaigns.mjs
