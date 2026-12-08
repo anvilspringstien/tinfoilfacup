@@ -12,6 +12,9 @@ on:
       - 'clubfinder.html'
       - 'updater/public_club_facts_guard.py'
       - 'tests/test_public_club_facts_guard.py'
+      - 'updater/public_competition_logic_guard.py'
+      - 'tests/test_public_competition_logic_guard.py'
+      - 'updater/patch_clubfinder_competition_logic.py'
       - 'tests/test_beta_legacy_penalty_progression.js'
       - 'tests/test_beta_irlam_custody.mjs'
       - 'updater/audit_beta_clubfinder_stage_c.py'
@@ -68,7 +71,15 @@ jobs:
           git fetch origin main
           git diff --exit-code origin/main...HEAD -- competition.json
           python -B -m unittest discover -s tests -p test_public_club_facts_guard.py
-          python -B -m updater.public_club_facts_guard --base origin/main
+          python -B -m unittest discover -s tests -p test_public_competition_logic_guard.py
+          # A governed source change selects the exact competition route.
+          # Never fall back to another route after a rejection.
+          base="$(git merge-base origin/main HEAD)"
+          if git diff --quiet "$base" HEAD -- updater/patch_clubfinder_competition_logic.py; then
+            python -B -m updater.public_club_facts_guard --base origin/main
+          else
+            python -B -m updater.public_competition_logic_guard --base origin/main
+          fi
           # PR #323 pairs return navigation; PR #329 updates Challenges naming
           # and its shared identity regression. Both remain subject to all tests.
           # Other PRs retain the Deck isolation guard.
