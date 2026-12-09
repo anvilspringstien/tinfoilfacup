@@ -263,3 +263,64 @@ test('only the author can delete their post, even after the room closes',()=>{
  assert.deepEqual(f.room.readClosed().messages.map(m=>m.id),[reply]);
  assert.throws(()=>f.room.flightPath(id,other,true),{status:404});
 });
+
+test('verified progression updates future posts in place and rejects delayed or mismatched refreshes',()=>{
+ const f=fixture(Date.UTC(2026,11,5));
+ const hash='existing-session';
+ const openRoom=()=>f.room.admin({type:'doors',open:true,walkIn:true,until:f.now()+3600000});
+ openRoom();
+ const claim={name:'Flappy',callSign:'TF2AC 02200',origin:'Barking FC',custodian:'Plymouth Argyle',fixture:'Fixture to be announced'};
+ const participant=f.room.walkIn(claim,hash,true);
+ const old=f.room.action(hash,{type:'message',text:'Old round'});
+ f.room.action(hash,{type:'heart',id:old.id,liked:true});
+ f.advance(3*DAY);
+ openRoom();
+ const binding=f.room.campaignBinding(hash);
+ const newer={revision:f.now(),custodian:'Crewe Alexandra',fixture:'Crewe Alexandra v Notts C'};
+ assert.equal(f.room.refreshCompetition(hash,binding,newer),true);
+ assert.equal(f.room.refreshCompetition(hash,binding,{...claim,revision:newer.revision-1}),false);
+ assert.equal(f.room.refreshCompetition(hash,binding,{...claim,revision:newer.revision}),false);
+ assert.throws(()=>f.room.refreshCompetition(hash,{...binding,origin:'Another FC'},newer),/saved Campaign/);
+ assert.throws(()=>f.room.refreshCompetition(hash,{...binding,callSign:'TF2AC 00000'},newer),/saved Campaign/);
+ const corrected={...newer,revision:newer.revision+1,fixture:'Notts C v Crewe Alexandra'};
+ const reply=f.room.action(hash,{type:'message',text:'New round',replyTo:old.id},{binding,metadata:corrected});
+ const snapshot=f.room.snapshot(hash);
+ assert.equal(snapshot.you.id,participant.id);
+ assert.equal(snapshot.you.name,claim.name);
+ assert.deepEqual(snapshot.you.campaign,{callSign:claim.callSign,origin:claim.origin,custodian:corrected.custodian,fixture:corrected.fixture});
+ assert.equal(snapshot.messages[0].campaign.custodian,claim.custodian);
+ assert.equal(snapshot.messages[0].hearts,1);
+ assert.equal(snapshot.messages.find(m=>m.id===reply.id).replyTo,old.id);
+ assert.equal(snapshot.messages[1].campaign.fixture,corrected.fixture);
+ f.room.admin({type:'doors',open:false});
+ assert.equal(f.room.refreshCompetition(hash,binding,{...corrected,revision:corrected.revision+1}),true);
+ assert.throws(()=>f.room.action(hash,{type:'message',text:'Closed'}),/closed/);
+ f.room.admin({type:'suspend',id:participant.id});
+ assert.throws(()=>f.room.refreshCompetition(hash,binding,corrected),/expired/);
+ f.advance(7*DAY);
+ assert.throws(()=>f.room.refreshCompetition(hash,binding,corrected),/expired/);
+});
+
+test('server resolver coalesces requests, ignores older feeds, and never takes browser fixture fields',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {campaignResolver}=await import('../boot-room-worker/competition.mjs');
+ const data=JSON.parse(readFileSync(new URL('../competition.json',import.meta.url),'utf8'));
+ let wall=0, fetches=0;
+ const resolve=campaignResolver(async(url,options)=>{
+  assert.equal(url,'https://tinfoilfacup.com/competition.json');
+  assert.equal(options.cache,'no-store');
+  fetches++;
+  return Response.json(data);
+ },()=>wall);
+ const [a,b]=await Promise.all([resolve('Barking FC'),resolve('Barking FC')]);
+ assert.equal(fetches,1);
+ assert.equal(a,b);
+ assert.equal(a.custodian,'Crewe Alexandra');
+ assert.equal(a.fixture,'Crewe Alexandra v Notts C');
+ assert.equal(await resolve('Unknown Origin FC'),null);
+ wall+=60000;
+ data.updated_at=new Date(a.revision-1).toISOString();
+ data.fixtures={sample:{home:'Fake Home',away:'Fake Away'}};
+ assert.equal(await resolve('Barking FC'),a);
+ assert.equal(fetches,2);
+});
