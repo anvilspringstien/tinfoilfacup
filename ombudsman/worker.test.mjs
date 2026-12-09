@@ -156,3 +156,40 @@ test("catch-up observes first, skips active scans and sends one guarded dispatch
     Date.now=previousNow;
   }
 });
+
+test("scheduled logs record status and outcome without copying upstream error text", async t=>{
+  const {default:worker}=await import("./worker.mjs");
+  const info=t.mock.method(console,"info",()=>{});
+  const fetch=t.mock.method(globalThis,"fetch",async url=>{
+    if(url.includes("scan-results.yml"))return {ok:true,status:200,json:async()=>({workflow_runs:[]})};
+    throw new TypeError("private-query-and-credential-marker");
+  });
+  let job;
+  const scheduledTime=Date.parse("2026-12-01T08:20:00Z");
+  await worker.scheduled({scheduledTime},{GITHUB_TOKEN:"private-github-token-marker"},
+    {waitUntil:value=>{job=value;}});
+  await job;
+  assert.equal(fetch.mock.callCount(),2);
+  assert.deepEqual(info.mock.calls.map(call=>call.arguments[0]),[
+    {event:"ombudsman_upstream",upstream:"github",operation:"results_schedule",http_status:200},
+    {event:"ombudsman_upstream",upstream:"github",operation:"draw_schedule",exception:"TypeError"},
+    {event:"ombudsman_check_failed",exception:"TypeError"},
+    {event:"ombudsman_invocation",scheduled_time:scheduledTime,outcome:"completed",state:"unknown"},
+  ]);
+});
+
+test("an HTTP failure records the status and a rejected invocation has a fixed safe error",async t=>{
+  const {default:worker}=await import("./worker.mjs");
+  const info=t.mock.method(console,"info",()=>{});
+  t.mock.method(globalThis,"fetch",async()=>({ok:false,status:429}));
+  let scheduledJob;
+  const scheduledTime=Date.parse("2026-12-01T08:20:00Z");
+  const env={OMBUDSMAN_KV:{get:async()=>null,put:async()=>{throw new Error("private-kv-marker");}}};
+  await worker.scheduled({scheduledTime},env,{waitUntil:value=>{scheduledJob=value;}});
+  await assert.rejects(scheduledJob,{message:"ombudsman_scheduled_invocation_failed"});
+  assert.deepEqual(info.mock.calls.map(call=>call.arguments[0]),[
+    {event:"ombudsman_upstream",upstream:"github",operation:"results_schedule",http_status:429},
+    {event:"ombudsman_check_failed",exception:"Error"},
+    {event:"ombudsman_invocation",scheduled_time:scheduledTime,outcome:"failed",exception:"Error"},
+  ]);
+});
