@@ -27,9 +27,9 @@ for name in ['ELIGIBLE', 'EPR_RESULTS_BY_TIE', 'CURRENT_RESULT_OVERRIDES']:
 text += 'export function campaignEngine(LIVE_COMPETITION_DATA){\n' + '\n'.join(functions)
 text += '''
  const originalHistory=historicalResultsForClub,cache=new Map();
- historicalResultsForClub=function(club){
-  const key=JSON.stringify([club.name,club.entry_round,club.fixture?.number]);
-  if(!cache.has(key))cache.set(key,originalHistory(club));
+ historicalResultsForClub=function(club,matches=sameClubIdentity){
+  const key=JSON.stringify([club.name,club.entry_round,club.fixture?.number,matches===sameClubIdentity]);
+  if(!cache.has(key))cache.set(key,originalHistory(club,matches));
   return cache.get(key);
  };
  return {origins:ELIGIBLE,buildJourney,sameClubIdentity,canonicalResultWinner,resultNeedsReplay,

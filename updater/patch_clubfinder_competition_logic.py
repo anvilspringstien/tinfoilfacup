@@ -31,7 +31,33 @@ identity_block=r'''function canonicalClubKey(name){
   // Notts County result and Third Round Crewe Alexandra v Notts C slot.
   return LIVE_COMPETITION_DATA?.season==='2026-27'&&key==='notts c'?'notts county':key;
 }
+function competitionClubKey(name){
+  const key=canonicalClubKey(name);
+  const data=LIVE_COMPETITION_DATA;
+  if(data?.season!=='2026-27')return key;
+  switch(key){
+    case 'bishop s cleeve':return 'bishops cleeve';
+    case 'eastwood community':case 'eastwood town':return 'eastwood';
+    case 'irlam':return 'irlam town';
+    case 'millbrook hampshire':return 'millbrook';
+    case 'pershore town 88':return 'pershore town';
+    case 'sutton united birmingham':return 'sutton united west midlands';
+    case 'holmesdale':{
+      const rows=data.result_history?.['Petts Wood & Holmesdale'];
+      if(Array.isArray(rows)&&rows.some(r=>r?.round==='Extra Preliminary Round'&&r.date==='2026-08-08'&&
+        canonicalClubKey(r.home)==='petts wood and holmesdale'&&canonicalClubKey(r.away)==='tooting and mitcham united'))
+        return 'petts wood and holmesdale';
+    }
+  }
+  return key;
+}
 function sameClubIdentity(a,b){return canonicalClubKey(a)===canonicalClubKey(b);}
+function competitionJourneyIdentity(origin){
+  // Limit the reviewed mappings to the paths that need recovery. Existing
+  // Campaigns retain their original historical row selection.
+  if(competitionClubKey(origin.name)===canonicalClubKey(origin.name))return sameClubIdentity;
+  return (a,b)=>competitionClubKey(a)===competitionClubKey(b);
+}
 function canonicalResultWinner(r){
   if(!r)return '';
   const status=String(r.status||'').toUpperCase();
@@ -45,7 +71,16 @@ function canonicalResultWinner(r){
   const hs=Number(r.home_score),as=Number(r.away_score);
   if(Number.isFinite(hs)&&Number.isFinite(as)&&hs!==as)return hs>as?r.home:r.away;
   if(r.decision==='draw-replay')return '';
-  return r.winner||'';
+  if(r.winner)return r.winner;
+  // Reviewed legacy shootouts. Leave administrative and other incomplete
+  // decisions for separate evidence and authority.
+  if(LIVE_COMPETITION_DATA?.season==='2026-27'&&status==='FT'&&
+    r.round==='Extra Preliminary Round Replay'&&r.date==='2026-08-11'&&hs===as){
+    const home=canonicalClubKey(r.home),away=canonicalClubKey(r.away);
+    if((home==='dearne and district'&&away==='runcorn town'&&hs===0&&r.decision==='pens 1-4')||
+      (home==='nantwich town'&&away==='sporting khalsa'&&hs===1&&r.decision==='pens 5-6'))return r.away;
+  }
+  return '';
 }
 function sameSemanticResult(a,b){
   if(!a||!b)return false;
@@ -67,17 +102,28 @@ function groundByClubName(name){
   if(c&&(c.ground||c.postcode))return c;
   return {};
 }'''
-lookup_pat=re.compile(r'(?:function canonicalClubKey\(name\)\{.*?\}\s*function sameClubIdentity\(a,b\)\{.*?\}\s*(?:function canonicalResultWinner\(r\)\{.*?\}\s*)?(?:function sameSemanticResult\(a,b\)\{.*?\}\s*)?)?function clubByDisplayName\(name\)\{.*?\}\s*function groundByClubName\(name\)\{.*?\}\s*(?=function completedResultVenue)',re.S)
+lookup_pat=re.compile(r'(?:function canonicalClubKey\(name\)\{.*?\}\s*(?:function competitionClubKey\(name\)\{.*?\}\s*)?function sameClubIdentity\(a,b\)\{.*?\}\s*(?:function competitionJourneyIdentity\(origin\)\{.*?\}\s*)?(?:function canonicalResultWinner\(r\)\{.*?\}\s*)?(?:function sameSemanticResult\(a,b\)\{.*?\}\s*)?)?function clubByDisplayName\(name\)\{.*?\}\s*function groundByClubName\(name\)\{.*?\}\s*(?=function completedResultVenue)',re.S)
+law2_ground_lookup = "  const s=LAW2_ORIGIN_LOCATIONS.find(g=>canonicalClubKey(g.name||g.club)===target);\n  if(s)return s;\n"
+if law2_ground_lookup in text:
+    identity_block = identity_block.replace("  if(g)return g;\n", "  if(g)return g;\n" + law2_ground_lookup, 1)
 text,n=lookup_pat.subn(lambda m:identity_block+' ',text,count=1)
 if n!=1:raise SystemExit(f'ABORT: expected one club/ground lookup block, replaced {n}')
 
-history_fn=r'''function historicalResultsForClub(club){
+old_replay = "  return r.decision==='draw-replay'||(Number.isFinite(h)&&Number.isFinite(a)&&h===a&&!r.winner);"
+new_replay = "  return r.decision==='draw-replay'||(Number.isFinite(h)&&Number.isFinite(a)&&h===a&&!r.winner&&!(String(r.decision||'').startsWith('pens ')&&canonicalResultWinner(r)));"
+if text.count(old_replay)==1:
+    text=text.replace(old_replay,new_replay,1)
+elif text.count(new_replay)!=1:
+    raise SystemExit('ABORT: expected one replay decision boundary')
+
+
+history_fn=r'''function historicalResultsForClub(club,matches=sameClubIdentity){
   const out=[];
   function add(r,round){
     if(!r||typeof r!=='object')return;
     const status=String(r.status||'').toUpperCase();
     if(status==='VOID'||status==='VOIDED'||String(r.decision||'').toLowerCase()==='voided-replay-ordered')return;
-    if(!sameClubIdentity(r.home,club.name)&&!sameClubIdentity(r.away,club.name))return;
+    if(!matches(r.home,club.name)&&!matches(r.away,club.name))return;
     if(!out.some(x=>sameSemanticResult(x.result,r)))out.push({round:round||r.round||club.entry_round||'FA Cup',result:r});
   }
   const f=club.fixture||{};
@@ -107,18 +153,19 @@ history_fn=r'''function historicalResultsForClub(club){
 # A previously published next-round guard may sit between this function and
 # buildJourney. Include it in the replacement boundary so the patcher can
 # recover cleanly; the journey-integrity patch reinstalls the guard afterwards.
-history_pat=re.compile(r'function historicalResultsForClub\(club\)\{.*?\}\s*(?:/\* TIN_FOIL_NEXT_ROUND_INTEGRITY_BEGIN \*/.*?/\* TIN_FOIL_NEXT_ROUND_INTEGRITY_END \*/\s*)?(?=function buildJourney)',re.S)
+history_pat=re.compile(r'function historicalResultsForClub\(club(?:,matches=sameClubIdentity)?\)\{.*?\}\s*(?:/\* TIN_FOIL_NEXT_ROUND_INTEGRITY_BEGIN \*/.*?/\* TIN_FOIL_NEXT_ROUND_INTEGRITY_END \*/\s*)?(?=function buildJourney)',re.S)
 text,n=history_pat.subn(lambda m:history_fn+' ',text,count=1)
 if n!=1:raise SystemExit(f'ABORT: expected one historicalResultsForClub function, replaced {n}')
 
 new_build=r'''function buildJourney(origin){
+  const matches=competitionJourneyIdentity(origin);
   let carrier=origin;
   const breadcrumbs=[];
   function clubObjectForWinner(name,prior){
     return clubByDisplayName(name)||candidateClubByName(name)||{name:name,entry_round:(prior&&prior.entry_round)||'',fixture:{}};
   }
   function appendHistory(club){
-    const history=historicalResultsForClub(club);
+    const history=historicalResultsForClub(club,matches);
     for(const item of history){
       if(!breadcrumbs.some(x=>sameSemanticResult(x.result,item.result)))breadcrumbs.push(item);
     }
@@ -128,7 +175,7 @@ new_build=r'''function buildJourney(origin){
     const ordered=[...breadcrumbs].sort((a,b)=>resultSortValue(a.result)-resultSortValue(b.result));
     for(const item of ordered){
       const r=item.result||{};
-      const participant=sameClubIdentity(r.home,c.name)||sameClubIdentity(r.away,c.name);
+      const participant=matches(r.home,c.name)||matches(r.away,c.name);
       const winner=canonicalResultWinner(r);
       if(participant&&winner&&!resultNeedsReplay(r))c=clubObjectForWinner(winner,c);
     }
