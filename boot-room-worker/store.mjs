@@ -28,7 +28,7 @@ export class RoomStore {
    p.campaign={callSign:p.callSign,custodian,fixture,...(origin?{origin}:{})};
   }else if(claim)throw new RoomError('Use an invitation issued for this Campaign',403);
   p.invite=null;p.session=session;return {id:p.id,name:p.name};});}
- walkIn(claim,session,publicEntry=false){return this.run((s,n)=>{
+ walkIn(claim,session,publicEntry=false,revision){return this.run((s,n)=>{
   if(!s.open||!s.walkIn||s.until<=n)throw new RoomError('The Boot Room is still taking shape. Check the door for the next opening.',403);
   const name=clean(claim?.name,20),custodian=clean(claim?.custodian,100),fixture=clean(claim?.fixture,200),callSign=claim?.callSign;
   if(!name||!custodian||!fixture||!validCallSign(callSign))throw new RoomError('Open the Boot Room from your saved Campaign');
@@ -39,12 +39,34 @@ export class RoomStore {
   if(!publicEntry&&!existing&&s.people.filter(p=>p.walkIn).length>=10)throw new RoomError('The first opening is full. Please check back for another opening.',409);
   const p=existing||{id:crypto.randomUUID(),walkIn:true,callSign,suspended:false,last:0,burst:0,expires:n+7*DAY};
   const origin=clean(claim?.origin,100);
-  Object.assign(p,{name,campaign:{callSign,custodian,fixture,...(origin?{origin}:{})},session,moderator:false});
+  if(existing?.campaign?.origin&&existing.campaign.origin!==origin)
+   throw new RoomError('Open the Boot Room from your saved Campaign',403);
+  if(revision!==undefined&&revision<(p.competitionRevision??-Infinity))
+   throw new RoomError('The competition feed is refreshing. Please try again.',409);
+  const campaign=revision!==undefined&&revision===p.competitionRevision
+   ?p.campaign:{callSign,custodian,fixture,...(origin?{origin}:{})};
+  Object.assign(p,{name,campaign,session,moderator:false});
+  if(revision!==undefined)p.competitionRevision=revision;
   if(!existing)s.people.push(p);
   return {id:p.id,name};
  });}
  logout(hash){return this.run((s,n)=>{const p=this.person(s,hash,n);p.session=null;return {ok:true};});}
  snapshot(hash){return this.run((s,n)=>this.view(s,this.person(s,hash,n),n));}
+ campaignBinding(hash){
+  const state=JSON.parse(this.storage.sql.exec('SELECT data FROM room WHERE id=1').toArray()[0].data);
+  const p=this.person(state,hash,this.clock());
+  return p.campaign?.origin?{id:p.id,callSign:p.campaign.callSign,origin:p.campaign.origin,revision:p.competitionRevision}:null;
+ }
+ applyCompetition(s,n,hash,binding,metadata){
+  const p=this.person(s,hash,n);
+  if(p.id!==binding.id||p.campaign?.callSign!==binding.callSign||p.campaign?.origin!==binding.origin)
+   throw new RoomError('Open the Boot Room from your saved Campaign',403);
+  if(metadata.revision<=(p.competitionRevision??-Infinity))return false;
+  p.campaign={...p.campaign,custodian:metadata.custodian,fixture:metadata.fixture};
+  p.competitionRevision=metadata.revision;
+  return true;
+ }
+ refreshCompetition(hash,binding,metadata){return this.run((s,n)=>this.applyCompetition(s,n,hash,binding,metadata));}
  syncCampaignName(hash,claim){return this.run((s,n)=>{
   const p=this.person(s,hash,n);
   if(!p.walkIn||!p.campaign||p.campaign.callSign!==claim?.callSign)throw new RoomError('Open the Boot Room from your saved Campaign',403);
@@ -66,8 +88,8 @@ export class RoomStore {
  });}
  doors(){return this.run((s,n)=>({open:s.open&&s.until>n,next:s.next,until:s.until,...(s.open&&s.walkIn?{walkIn:true}:{}),...(s.chalkboard?{chalkboard:s.chalkboard}:{})}));}
  join(hash){return this.run((s,n)=>{const p=this.person(s,hash,n);if(s.joins>=200)throw new RoomError('Test connection allowance reached for today',429);s.joins++;return {id:p.id,hash};});}
- action(hash,a){return this.run((s,n)=>{const p=this.person(s,hash,n);if(!['report','delete-own'].includes(a?.type)&&(!s.open||s.until<=n))throw new RoomError('Barry has closed the room',403);if(n-p.last>=10000){p.last=n;p.burst=0;}if(p.burst>=5||s.actions>=2000)throw new RoomError('Easy, pigeon. Please pause before trying again.',429);if(!a||typeof a!=='object')throw new RoomError('Invalid action');let result;
- if(a.type==='message'){const text=clean(a.text,500);if(!text)throw new RoomError('Messages must contain 1–500 characters');const parent=a.replyTo?s.messages.find(m=>m.id===a.replyTo&&!m.deleted):null;if(a.replyTo&&!parent)throw new RoomError('Reply target is no longer available');let flightPath;
+ action(hash,a,update){return this.run((s,n)=>{const p=this.person(s,hash,n);if(!['report','delete-own'].includes(a?.type)&&(!s.open||s.until<=n))throw new RoomError('Barry has closed the room',403);if(n-p.last>=10000){p.last=n;p.burst=0;}if(p.burst>=5||s.actions>=2000)throw new RoomError('Easy, pigeon. Please pause before trying again.',429);if(!a||typeof a!=='object')throw new RoomError('Invalid action');let result;
+ if(a.type==='message'){if(update)this.applyCompetition(s,n,hash,update.binding,update.metadata);const text=clean(a.text,500);if(!text)throw new RoomError('Messages must contain 1–500 characters');const parent=a.replyTo?s.messages.find(m=>m.id===a.replyTo&&!m.deleted):null;if(a.replyTo&&!parent)throw new RoomError('Reply target is no longer available');let flightPath;
  const author=identity(p);
  if(a.flightPath!==undefined){
   if(!p.campaign)throw new RoomError('Open the Boot Room from your Campaign to attach a Flight Path.');

@@ -1,4 +1,5 @@
 import {DurableObject} from 'cloudflare:workers';
+import {campaignResolver} from './competition.mjs';
 import {RoomStore,RoomError,digest,token,DAY} from './store.mjs';
 import {page,script,style} from './ui.mjs';
 import {trophyMatIds} from './trophy-cabinet.mjs';
@@ -7,8 +8,20 @@ const json=(data,status=200,extra={})=>Response.json(data,{status,headers:{'cach
 const roomPrefix='/beta/boot-room';
 const cookieName='__Host-bootroom';
 export class BootRoom extends DurableObject {
- constructor(ctx,env){super(ctx,env);this.room=new RoomStore(ctx.storage);ctx.blockConcurrencyWhile(async()=>{if(await ctx.storage.getAlarm()===null)await ctx.storage.setAlarm(Date.now()+DAY);});}
+ constructor(ctx,env){super(ctx,env);this.room=new RoomStore(ctx.storage);this.resolveCampaign=campaignResolver();ctx.blockConcurrencyWhile(async()=>{if(await ctx.storage.getAlarm()===null)await ctx.storage.setAlarm(Date.now()+DAY);});}
  hash(request){return request.headers.get('x-room-session')||'';}
+ async competitionUpdate(hash){
+  const binding=this.room.campaignBinding(hash);
+  if(!binding)return null;
+  const metadata=await this.resolveCampaign(binding.origin);
+  if(!metadata)throw new RoomError('The saved Campaign origin could not be verified',409);
+  return {binding,metadata};
+ }
+ async refreshCampaign(hash){
+  const update=await this.competitionUpdate(hash);
+  if(update&&update.metadata.revision>(update.binding.revision??-Infinity)&&this.room.refreshCompetition(hash,update.binding,update.metadata))this.broadcast();
+ }
+
  async fetch(request){try{const url=new URL(request.url),path=url.pathname,hash=this.hash(request);
  if(path==='/api/socket'){
   if(request.headers.get('upgrade')?.toLowerCase()!=='websocket')return json({error:'WebSocket required'},426);
@@ -17,10 +30,23 @@ export class BootRoom extends DurableObject {
  }
  const a=request.method==='POST'?await request.json():{};let result;
  if(path==='/internal/invite')result=this.room.invite(a.name,a.hash,a.callSign,a.moderator);
- else if(path==='/api/walk-in')result=this.room.walkIn(a.campaign,a.session,a.publicEntry===true);
+ else if(path==='/api/walk-in'){
+  let claim=a.campaign,metadata;
+  if(a.publicEntry===true){
+   if(typeof claim?.origin!=='string'||claim.origin.length>100)
+    throw new RoomError('Open the Boot Room from your saved Campaign',403);
+   metadata=await this.resolveCampaign(claim.origin);
+   if(!metadata)throw new RoomError('The saved Campaign origin could not be verified',409);
+   claim={...claim,custodian:metadata.custodian,fixture:metadata.fixture};
+  }
+  result=this.room.walkIn(claim,a.session,a.publicEntry===true,metadata?.revision);
+ }
  else if(path==='/api/join')result=this.room.redeem(a.invite,a.session,a.campaign);
  else if(path==='/api/logout'){result=this.room.logout(hash);this.broadcast();}
- else if(path==='/api/state')result=this.room.snapshot(hash);
+ else if(path==='/api/state'){
+  try{await this.refreshCampaign(hash);}catch(error){if(error instanceof RoomError&&error.status===401)throw error;}
+  result=this.room.snapshot(hash);
+ }
  else if(path==='/api/campaign-name')result=this.room.syncCampaignName(hash,a);
  else if(path==='/api/doors')result=this.room.doors();
  else if(path==='/api/read-closed')result=this.room.readClosed();
@@ -31,7 +57,17 @@ export class BootRoom extends DurableObject {
  }catch(e){return json({error:e instanceof RoomError?e.message:'Room temporarily unavailable'},e instanceof RoomError?e.status:503);}}
  async alarm(){this.room.admin({type:'status'});this.broadcast();await this.ctx.storage.setAlarm(Date.now()+DAY);}
  broadcast(){for(const ws of this.ctx.getWebSockets()){try{ws.send(JSON.stringify({type:'snapshot',...this.room.snapshot(ws.deserializeAttachment().hash)}));}catch{ws.close(1008,'Session ended');}}}
- webSocketMessage(ws,message){try{if(typeof message!=='string'||message.length>4096){ws.close(1009,'Message too large');return;}const a=JSON.parse(message);if(message.length>2048&&(a?.type!=='message'||a.flightPath===undefined)){ws.close(1009,'Message too large');return;}const result=this.room.action(ws.deserializeAttachment().hash,a);this.broadcast();ws.send(JSON.stringify({type:'ack',action:a.type,...result}));}catch(e){if(e instanceof RoomError&&[401,429].includes(e.status)){ws.close(1008,'Session ended');return;}ws.send(JSON.stringify({type:'error',error:e instanceof RoomError?e.message:'Room temporarily unavailable'}));}}
+ async webSocketMessage(ws,message){try{if(typeof message!=='string'||message.length>4096){ws.close(1009,'Message too large');return;}const a=JSON.parse(message);if(message.length>2048&&(a?.type!=='message'||a.flightPath===undefined)){ws.close(1009,'Message too large');return;}const attachment=ws.deserializeAttachment();
+ const {hash}=attachment;
+ if(a.type==='campaign-refresh'){
+  const now=Date.now();
+  if(now-(attachment.campaignCheckedAt??-Infinity)<50000)return;
+  ws.serializeAttachment({...attachment,campaignCheckedAt:now});
+  await this.refreshCampaign(hash);
+  return;
+ }
+ const update=a.type==='message'?await this.competitionUpdate(hash):null;
+ const result=this.room.action(hash,a,update);this.broadcast();ws.send(JSON.stringify({type:'ack',action:a.type,...result}));}catch(e){if(e instanceof RoomError&&[401,429].includes(e.status)){ws.close(1008,'Session ended');return;}ws.send(JSON.stringify({type:'error',error:e instanceof RoomError?e.message:'Room temporarily unavailable'}));}}
  webSocketClose(ws,code){ws.close([1000,1001,1008,1009,1011].includes(code)?code:1000,'');}
  webSocketError(ws){ws.close(1011,'Connection error');}
 }
