@@ -861,6 +861,8 @@ function tinFoilBetaCompetitionClubKey(name){
   if(reviewed)return canonicalClubKey(reviewed);
   if(LIVE_COMPETITION_DATA?.season==='2026-27'){
     // Reviewed aliases are confined to the 2026–27 competition chronology.
+    // Exact 2026–27 draw abbreviation, evidenced by the Notts County result.
+    if(key==='notts c')return 'notts county';
     if(key==='bishop s cleeve')return 'bishops cleeve';
     if(key==='millbrook hampshire')return 'millbrook';
     if(key==='pershore town 88')return 'pershore town';
