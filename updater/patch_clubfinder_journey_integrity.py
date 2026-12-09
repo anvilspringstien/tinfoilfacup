@@ -24,13 +24,14 @@ elif new_fetch not in text:
     raise SystemExit('ABORT: live competition fetch boundary not found')
 
 new_build = r'''function buildJourney(origin){
+  const matches=competitionJourneyIdentity(origin);
   let carrier=origin;
   const candidates=[];
   function clubObjectForWinner(name,prior){
     return clubByDisplayName(name)||candidateClubByName(name)||{name:name,entry_round:(prior&&prior.entry_round)||'',fixture:{}};
   }
   function appendHistory(club){
-    const history=historicalResultsForClub(club);
+    const history=historicalResultsForClub(club,matches);
     for(const item of history){
       if(!candidates.some(x=>sameSemanticResult(x.result,item.result)))candidates.push(item);
     }
@@ -41,7 +42,7 @@ new_build = r'''function buildJourney(origin){
     const ordered=[...candidates].sort((a,b)=>resultSortValue(a.result)-resultSortValue(b.result));
     for(const item of ordered){
       const r=item.result||{};
-      const participant=sameClubIdentity(r.home,c.name)||sameClubIdentity(r.away,c.name);
+      const participant=matches(r.home,c.name)||matches(r.away,c.name);
       if(!participant)continue;
       chain.push(item);
       const winner=canonicalResultWinner(r);
@@ -71,6 +72,7 @@ if n != 1:
 
 render_helper = r'''function tinFoilJourneyForRender(origin){
   const journey=buildJourney(origin);
+  if(competitionJourneyIdentity(origin)!==sameClubIdentity)return journey;
   let carrier=origin;
   const ordered=[...(journey.breadcrumbs||[])].sort((a,b)=>resultSortValue(a.result)-resultSortValue(b.result));
   for(const item of ordered){
@@ -85,7 +87,11 @@ render_helper = r'''function tinFoilJourneyForRender(origin){
   return {...journey,carrier};
 }
 '''
-if 'function tinFoilJourneyForRender(origin)' not in text:
+if 'function tinFoilJourneyForRender(origin)' in text:
+    start = text.index('function tinFoilJourneyForRender(origin)')
+    end = text.index('function previousRoundsHtml', start)
+    text = text[:start] + render_helper + text[end:]
+else:
     marker = 'function previousRoundsHtml'
     pos = text.find(marker)
     if pos < 0:
