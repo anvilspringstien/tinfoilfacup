@@ -51,8 +51,10 @@
   if(!callSign||!custodian)return null;
   const digits=callSign[1]||callSign[2];
   const name=tinFoilSavedPigeonName(saved)||'Pigeon '+digits;
-  const club=candidateClubByName(custodian);
-  const fixture=club&&nextRoundInfo(club)?.knownFixture;
+  const origin=candidateClubByName(saved.originName);
+  const carrier=origin&&typeof buildJourney==='function'?buildJourney(origin)?.carrier:null;
+  const fixture=carrier&&typeof sameClubIdentity==='function'&&sameClubIdentity(carrier.name,custodian)
+   ?nextRoundInfo(carrier)?.knownFixture:null;
   const detail={callSign:'TF2AC '+digits,name,custodian,fixture:fixture?.home&&fixture?.away?fixture.home+' v '+fixture.away:'Fixture to be announced'};
   if(saved.originName)detail.origin=saved.originName;
   return home+'/#campaign='+encodeURIComponent(JSON.stringify(detail));
