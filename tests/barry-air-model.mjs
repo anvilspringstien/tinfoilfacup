@@ -29,3 +29,13 @@ if(upcoming)assert.notEqual(m.flightKey,other.flightKey);
 else assert.equal(m.flightKey,null);
 const unavailable=await buildCampaign(saved,data,{fetcher:async()=>{throw Error('offline')}});assert.equal(unavailable.miles.miles,null);assert.match(unavailable.miles.display,/Awaiting/);await assert.rejects(buildCampaign(null,data),/Choose a Campaign/);await assert.rejects(buildCampaign({...saved,ended:true},data),/Choose a Campaign/);await assert.rejects(buildCampaign({...saved,originName:'Not a real club'},data),/could not be found/);
 console.log('PASS: all '+count+' origins project the unchanged public journeys; replay flights, same-as-Stats mileage, unknown locations, identities and empty/ended Campaigns.');
+
+const currentIdentity=campaignView({...data,season:'2026-27'},geocoder).sameClubIdentity;
+assert(currentIdentity('Notts C','Notts County'));
+assert(currentIdentity('Notts County','Notts C'));
+for(const other of ['Nottingham Forest','Notts County Women','Notts City','Notts C Reserves']){
+ assert(!currentIdentity('Notts C',other),other);
+}
+for(const season of ['2025-26','2027-28',undefined]){
+ assert(!campaignView({...data,season},geocoder).sameClubIdentity('Notts C','Notts County'),String(season));
+}
