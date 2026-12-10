@@ -68,6 +68,90 @@ class AnnouncementTests(unittest.TestCase):
             with self.subTest(day=day, time=time):
                 self.assertEqual(draw_schedule_at({'date_text': day, 'time_text': time}, '2026-27'), expected)
 
+    def test_third_round_article_structure_and_registry(self):
+        import json
+        from auto_draw import compatible, norm
+        from draw_ball_numbers import (parse_ball_numbers, draw_schedule,
+                                       registry_entrants, validate_ball_slots,
+                                       classify_ball_slots)
+        registry = json.loads((ROOT / 'journey-club-registry.json').read_text())
+        entrants = registry_entrants(registry, '2026-27', 'Third Round Proper', 44)
+        # Representative official markup, with the exact observed lead-in and
+        # schedule syntax; remaining outgoing ties are explicitly synthetic.
+        fixtures = [
+            dict(home='Wimborne Town', away='Bradford City', round='Second Round Proper', date='2026-12-04'),
+            dict(home='Wycombe Wanderers', away='Milton Keynes Dons', round='Second Round Proper', date='2026-12-04'),
+        ] + [dict(home=f'Synthetic Home {i}', away=f'Synthetic Away {i}',
+                  round='Second Round Proper', date='2026-12-05') for i in range(18)]
+        labels = entrants + ['Bradford City', 'Milton Keynes Dons'] + [
+            f'{f["home"]} or {f["away"]}' for f in fixtures[2:]]
+        body = ('<h1>Emirates FA Cup third round draw</h1><p>'
+                '<strong>The Emirates FA Cup third round draw will be made on Monday 7 December live on TNT Sports.</strong><br />'
+                'Coverage starting at 6:30pm GMT. The draw is scheduled for approximately 6:40pm GMT.<br />'
+                '<strong>The ball numbers for the third round draw are listed below:</strong><br />&nbsp;<br />'
+                + '<br />'.join(f'{i} {label}' for i, label in enumerate(labels, 1)) + '</p>')
+        url = 'https://www.thefa.com/news/2026/dec/04/fa-cup-third-round-draw-details-20260412'
+        self.assertEqual(verify_article_context(body, url, 'Third Round Proper', fixtures), '2026-27')
+        self.assertEqual(draw_schedule_at(draw_schedule(body), '2026-27'), '2026-12-07T18:40:00+00:00')
+        balls = parse_ball_numbers(body, url, 64)
+        matches = validate_ball_slots(balls, fixtures, compatible, norm, entrants)
+        self.assertEqual(len(matches), 20)
+        history = [{**fixtures[0], 'winner': 'Bradford City', 'status': 'FT', 'source_url': url}]
+        verified, withheld = classify_ball_slots(matches, fixtures, history, norm)
+        self.assertEqual([x['clubs'] for x in verified], [['Bradford City']])
+        self.assertEqual(len(withheld), 19)
+        for bad in (body.replace('1 AFC Bournemouth', '2 AFC Bournemouth', 1),
+                    body.replace('1 AFC Bournemouth', '1 Arsenal FC', 1),
+                    body.replace('1 AFC Bournemouth', '1 Unknown Entrant', 1),
+                    body.replace('1 AFC Bournemouth', '1 AFC Bournemouth or Arsenal FC', 1)):
+            with self.assertRaises(ValueError):
+                validate_ball_slots(parse_ball_numbers(bad, url, 64), fixtures, compatible, norm, entrants)
+        with self.assertRaises(ValueError):
+            registry_entrants(registry, '2025-26', 'Third Round Proper', 44)
+        with self.assertRaises(ValueError):
+            registry_entrants(registry, '2026-27', 'Third Round Proper', 45)
+        with self.assertRaises(ValueError):
+            validate_ball_slots(balls, fixtures[:-1], compatible, norm, entrants)
+
+    def test_conditional_slot_resolves_only_verified_canonical_winner(self):
+        from auto_draw import norm
+        from draw_ball_numbers import classify_ball_slots
+        fixture = dict(home='Port Vale', away='Leyton Orient',
+                       round='Second Round Proper', date='2026-12-05')
+        entry = dict(number=57, clubs=['Port Vale', 'Leyton Orient'])
+        result = dict(fixture, winner='Leyton Orient', status='FT',
+                      source_url='https://example.org/result', decision='penalties',
+                      home_score=2, away_score=2, home_pens=3, away_pens=5)
+        def classify(history, ball=entry):
+            return classify_ball_slots({0: ball}, [fixture], history, norm)
+
+        for winner in ('Leyton Orient', 'Port Vale'):
+            with self.subTest(winner=winner):
+                verified, withheld = classify([dict(result, winner=winner)])
+                self.assertEqual(verified, [dict(number=57, clubs=[winner])])
+                self.assertEqual(withheld, [])
+        self.assertEqual(classify([result, dict(result, winner='Leyton Orient FC')])[0],
+                         [dict(number=57, clubs=['Leyton Orient'])])
+        for history in ([], [dict(result, winner='')], [dict(result, status='LIVE')],
+                        [dict(result, source_url='')], [dict(result, date='2026-12-04')],
+                        [dict(result, round='First Round Proper')],
+                        [dict(result, away='Other Club')],
+                        [dict(result, winner='Other Club')],
+                        [result, dict(result, winner='Port Vale')]):
+            with self.subTest(history=history):
+                verified, withheld = classify(history)
+                self.assertEqual(verified, [])
+                self.assertEqual(len(withheld), 1)
+                self.assertEqual(withheld[0]['number'], 57)
+        self.assertEqual(classify([result], dict(number=57, clubs=['Port Vale']))[0], [])
+        self.assertEqual(entry['clubs'], ['Port Vale', 'Leyton Orient'])
+
+    def test_legacy_separate_paragraph_and_ordered_list(self):
+        from draw_ball_numbers import parse_ball_numbers
+        for body in ('<p>The ball numbers are listed below:</p><p>1. Alpha<br />2. Beta</p>',
+                     '<ol><li>Alpha</li><li>Beta</li></ol>'):
+            self.assertEqual([e['number'] for e in parse_ball_numbers(body, self.url, 2)['entries']], [1, 2])
+
 
 if __name__ == '__main__':
     unittest.main()

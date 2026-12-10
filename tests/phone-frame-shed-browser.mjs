@@ -4,6 +4,36 @@ import {chromium} from 'playwright';
 
 const origin='http://127.0.0.1:8765';
 const saved={originName:'Newton Aycliffe FC',postcode:'DL5 4RQ',searchNumber:12345,callSign:'Tango Foxtrot 2 Alpha Charlie [12345]',pigeonName:'Shed Pigeon',ended:false};
+async function pauseRestore(app){
+ await app.locator('body').evaluate(()=>{
+  const native=window.requestAnimationFrame;
+  const queue=[];
+  const capture=fn=>{queue.push(fn);return queue.length;};
+  const captureDuring=fn=>{
+   window.requestAnimationFrame=capture;
+   try{fn();}finally{window.requestAnimationFrame=native;}
+  };
+  window.__tffcScrollTestStep=()=>{
+   const fn=queue.shift();
+   if(!fn)throw Error('Expected pending restoration callback');
+   captureDuring(()=>fn(performance.now()));
+   return queue.length;
+  };
+  captureDuring(()=>window.tffcScrollToFinder());
+  window.__tffcScrollTestStep(); // outer scheduling frame
+  if(window.__tffcScrollTestStep()!==1)throw Error('Expected first settle pass to leave another pass pending');
+ });
+}
+async function assertScrollYield(app,kind){
+ const outcome=await app.locator('body').evaluate(()=>{
+  const before=window.scrollY;
+  const pending=window.__tffcScrollTestStep();
+  delete window.__tffcScrollTestStep;
+  return {before,after:window.scrollY,pending};
+ });
+ assert.equal(outcome.pending,0,kind+' must cancel outstanding automatic restoration');
+ assert.equal(outcome.after,outcome.before,kind+' scrolling must not be undone');
+}
 const browser=await chromium.launch();
 await mkdir('phone-frame-evidence',{recursive:true});
 try{
@@ -119,6 +149,22 @@ try{
   await keepPage.goto(origin+'/beta/phone-frame.html?view=campaign');
   const keepApp=keepPage.frameLocator('#phoneApp');
   const reset=keepApp.getByRole('button',{name:'Reset',exact:true});
+  await reset.waitFor({timeout:30000});
+  await pauseRestore(keepApp);
+  const touchBefore=await keepApp.locator('body').evaluate(()=>scrollY);
+  const touchCDP=await keep.newCDPSession(keepPage);
+  const bounds=await keepPage.locator('#phoneApp').boundingBox();
+  const x=Math.round(bounds.x+bounds.width*.55),y=Math.round(bounds.y+bounds.height*.75);
+  await touchCDP.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  for(let i=1;i<=8;i++){
+   await touchCDP.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*25}]});
+   await keepPage.waitForTimeout(25);
+  }
+  await keepPage.waitForFunction(before=>document.getElementById('phoneApp').contentWindow.scrollY>before,touchBefore);
+  await assertScrollYield(keepApp,'trusted touch');
+  await touchCDP.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await touchCDP.detach();
+  console.log('PASS #787: touch takes ownership');
   await reset.click({timeout:30000});
   const laws=keepApp.frameLocator('.tffc-exact-master-frame');
   const postcode=laws.getByRole('textbox',{name:'Enter Your Postcode'});
@@ -288,6 +334,30 @@ try{
  await page.locator('#phoneApp').hover();
  await page.mouse.wheel(0,240);
  await page.waitForFunction(before=>document.getElementById('phoneApp').contentDocument.scrollingElement.scrollTop>before,beforeWheel);
+ // #787: deterministically pause the existing restoration sequence after
+ // its first pass, deliver a real browser wheel, then release the remaining
+ // pass. A pre-fix implementation must pull the page back and fail.
+ await pauseRestore(app);
+ await page.locator('#phoneApp').hover();
+ const interruptedAt=await app.locator('body').evaluate(()=>window.scrollY);
+ await page.mouse.wheel(0,240);
+ await page.waitForFunction(before=>document.getElementById('phoneApp').contentWindow.scrollY>before,interruptedAt);
+ const supporterPosition=await app.locator('body').evaluate(()=>window.scrollY);
+ const pendingAfter=await app.locator('body').evaluate(()=>window.__tffcScrollTestStep());
+ assert.equal(pendingAfter,0,'supporter wheel must cancel outstanding automatic restoration');
+ assert.equal(await app.locator('body').evaluate(()=>window.scrollY),supporterPosition,'restoration must not undo supporter scrolling');
+ await app.locator('body').evaluate(()=>{delete window.__tffcScrollTestStep;window.tffcScrollToFinder();});
+ await page.waitForFunction(()=>Math.abs(document.getElementById('phoneApp').contentDocument.getElementById('tffc-results-summary').getBoundingClientRect().top-14)<3);
+ console.log('PASS #787: wheel takes ownership; subsequent explicit navigation restores Frame 2');
+ await app.locator('body').evaluate(b=>{b.tabIndex=-1;b.focus({preventScroll:true});});
+ await pauseRestore(app);
+ const keyBefore=await app.locator('body').evaluate(()=>scrollY);
+ await page.keyboard.press('PageDown');
+ await page.waitForFunction(before=>document.getElementById('phoneApp').contentWindow.scrollY>before,keyBefore);
+ await assertScrollYield(app,'trusted keyboard');
+ await app.locator('body').evaluate(b=>{b.removeAttribute('tabindex');b.blur();});
+ await page.waitForFunction(()=>document.getElementById('phoneApp').contentDocument.getElementById('tffc-results-summary').getBoundingClientRect().top<14);
+ console.log('PASS #787: keyboard takes ownership');
  await app.getByRole('button',{name:'My Stats',exact:true}).click();
  console.log('Checking Stats opens from My Campaign');
  const opened=context.waitForEvent('page',{timeout:20000});

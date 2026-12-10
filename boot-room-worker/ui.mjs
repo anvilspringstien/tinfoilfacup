@@ -395,7 +395,7 @@ function render(d){
  }
  availability();showChat();scroller.scrollTop=nearBottom?scroller.scrollHeight:oldTop;rendered=true;
 }
-let connectionEpoch=0,connecting=false,socketFresh=false,roomOpen=false;
+let connectionEpoch=0,connecting=false,socketFresh=false,roomOpen=false,competitionTimer;
 const isRoom=()=>roomPath==='/chat';
 const isEntrance=()=>roomPath==='/';
 let entranceEpoch=0;
@@ -417,13 +417,14 @@ function availability(){$('composer-wrap').hidden=!me||!roomOpen;const live=sock
  $('attach-trophy').disabled=!enabled||!cabinet;
  if(!cabinet)$('attach-trophy').checked=false;
  for(const c of roomButtons)c.button.disabled=!live||(c.requiresOpen&&!roomOpen)||!!c.pending;$('closed-composer').hidden=enabled;$('closed-composer').textContent=live?'Room closed · reading is always welcome':'Connection paused · your draft stays here';}
-function disconnect(){connectionEpoch++;connecting=false;socketFresh=false;reportsInFlight.clear();const old=socket;socket=null;old?.close();availability();if(me)$('doors').textContent='CONNECTION PAUSED · room status needs checking';}
+function disconnect(){if(competitionTimer!==undefined)clearInterval(competitionTimer);competitionTimer=undefined;connectionEpoch++;connecting=false;socketFresh=false;reportsInFlight.clear();const old=socket;socket=null;old?.close();availability();if(me)$('doors').textContent='CONNECTION PAUSED · room status needs checking';}
 async function connect(enterFromChalkboard=false){
  if(!isRoom()||document.visibilityState==='hidden'||connecting)return;
  disconnect();connecting=true;const epoch=connectionEpoch;let joined=false;status('Checking the room…');
  try{
   let d=await api('/api/state');if(epoch!==connectionEpoch)return;
-  if(campaign&&d.you.campaign?.callSign!==campaign.callSign){
+  if(campaign&&(d.you.campaign?.callSign!==campaign.callSign||
+     (campaign.origin&&d.you.campaign.origin&&d.you.campaign.origin!==campaign.origin))){
    $('logout').hidden=false;
    showChat();
    status('Oops! This browser still has another pigeon signed in. Tap Sign out of chat below to join with your current pigeon.');
@@ -439,7 +440,16 @@ async function connect(enterFromChalkboard=false){
   }
   render(d);
   const ws=new WebSocket(location.origin.replace(/^http/,'ws')+roomPrefix+'/api/socket');socket=ws;
-  ws.onopen=()=>{if(socket===ws)status('Connected. Checking the latest room status…');};
+  ws.onopen=()=>{
+   if(socket!==ws)return;
+   status('Connected. Checking the latest room status…');
+   if(d.you.campaign?.origin&&typeof setInterval==='function'){
+    competitionTimer=setInterval(()=>{
+     if(socket===ws&&socketFresh&&document.visibilityState!=='hidden')
+      ws.send(JSON.stringify({type:'campaign-refresh'}));
+    },60000);
+   }
+  };
   ws.onmessage=e=>{
    if(socket!==ws||epoch!==connectionEpoch)return;
    const data=JSON.parse(e.data);

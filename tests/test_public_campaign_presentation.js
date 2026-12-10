@@ -1,101 +1,97 @@
 const assert = require('node:assert/strict');
-const fs = require('fs');
-const vm = require('vm');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { test } = require('node:test');
 
-const html = fs.readFileSync('clubfinder.html','utf8');
+const html = fs.readFileSync(process.argv[2] || 'clubfinder.html', 'utf8');
+const competition = JSON.parse(fs.readFileSync('competition.json', 'utf8'));
+const secondRound = 'Second Round Proper';
+const archive = competition.round_fixtures[secondRound];
 
-function section(start,end) {
-    const a = html.indexOf(start);
-    const b = html.indexOf(end,a+start.length);
-    assert(a >= 0 && b > a,'Missing source section');
-    return html.slice(a,b);
+function section(start, end) {
+  const from = html.indexOf(start);
+  const to = html.indexOf(end, from);
+  assert.ok(from >= 0 && to > from, `Missing section: ${start}`);
+  return html.slice(from, to);
 }
 
-let fixture = null;
-let result = null;
-let repairs = 0;
-
-const ctx = {
-    sameClubIdentity: (a,b) => String(a).toLowerCase() === String(b).toLowerCase(),
-    liveLookup: () => fixture,
-    LIVE_COMPETITION_DATA: {round_fixtures:{}},
+function scenario(result, fixtures = {}, archived = archive, replay = null) {
+  const context = vm.createContext({
     resultFor: () => result,
+    LIVE_COMPETITION_DATA: { fixtures, round_fixtures: { [result.round]: archived } },
+    sameClubIdentity: (a, b) => a === b,
+    canonicalClubKey: name => name.toLowerCase(),
     ROUND_META: {},
     FA_FIXTURES_URL: '',
     tinFoilVerifiedThameNextFixture: () => null,
-    resolveLiveFixtureForCarrier: f => f,
+    liveLookup: (_section, name) => fixtures[name],
+    resolveLiveFixtureForCarrier: fixture => fixture,
+    replayFixtureFor: () => replay,
+    replayVenue: row => row.venue,
     resultTeamLine: () => 'Completed match',
-    completedResultDateLabel: r => r.date,
-    completedResultVenue: () => ({}),
+    completedResultVenue: row => row.venue,
+  });
+  vm.runInContext(section('function nextRoundInfo(', 'function canonicalClubKey('), context);
+  vm.runInContext(section('/* TIN_FOIL_NEXT_ROUND_INTEGRITY_BEGIN */', '/* TIN_FOIL_NEXT_ROUND_INTEGRITY_END */'), context);
+  vm.runInContext(section('function completedResultDateLabel(', 'function fixtureVenue('), context);
+  return context;
+}
+
+for (const [home, away, kickoff] of [
+  ['Wimborne Town', 'Bradford City', '19:30'],
+  ['Wycombe Wanderers', 'Milton Keynes Dons', '19:45'],
+]) {
+  const result = competition.result_history[home].find(row => row.round === secondRound && row.away === away);
+  const fixture = archive.find(row => row.home === home && row.away === away);
+
+  test(`${home}: authoritative completed kickoff`, () => {
+    assert.equal(result.winner, away);
+    assert.equal(scenario(result).currentDisplayFixture({ name: home }).kickoff, kickoff);
+    assert.equal(scenario(result, { [home]: fixture }, []).currentDisplayFixture({ name: home }).kickoff, kickoff);
+  });
+
+  test(`${away}: previous round is excluded and current Third Round retained`, () => {
+    assert.equal(scenario(result, { [away]: fixture }).nextRoundInfo({ name: away }).knownFixture, null);
+    const next = scenario(result, competition.fixtures).nextRoundInfo({ name: away }).knownFixture;
+    assert.equal(next.round, 'Third Round Proper');
+    assert.ok(next.home === away || next.away === away);
+  });
+}
+
+test('unsupported, conflicting and defaulted kickoff evidence displays TBC', () => {
+  const fixture = archive[0];
+  const result = { ...fixture, kickoff: undefined };
+  const wrongDay = { ...fixture, date: '2026-12-01' };
+  const roundDefault = { ...fixture, schedule_status: 'round_default' };
+  for (const rows of [[], [wrongDay], [roundDefault], [fixture, { ...fixture, kickoff: '21:30' }]]) {
+    assert.equal(scenario(result, {}, rows).currentDisplayFixture({}).kickoff, 'Kick-off TBC');
+  }
+  assert.equal(scenario({ ...result, kickoff: '20:00' }, {}, [fixture]).currentDisplayFixture({}).kickoff, '20:00');
+});
+
+test('a replay uses matching evidence and cannot borrow kickoff from a different tie', () => {
+  const result = { home: 'Replay Home', away: 'Replay Away', date: '2027-01-12', round: 'Third Round Proper Replay' };
+  const replay = { ...result, kickoff: '20:00' };
+  assert.equal(scenario(result, {}, [], replay).currentDisplayFixture({}).kickoff, '20:00');
+  assert.equal(scenario(result, {}, [], { ...replay, date: '2027-01-13' }).currentDisplayFixture({}).kickoff, 'Kick-off TBC');
+  const future = { home: result.away, away: 'Future Club', round: 'Fourth Round Proper', date: '2027-02-06' };
+  const next = scenario(result, { [result.away]: future }, []).nextRoundInfo({ name: result.away });
+  assert.equal(next.knownFixture.away, 'Future Club');
+});
+
+test('Stats DOM reconciliation preserves the Campaign origin and repairs the Stats row', () => {
+  const fixture = parent => ({ children: [], textContent: 'Wimborne Town (0) v (2) Bradford City',
+    closest: () => parent });
+  const campaign = fixture({});
+  const stats = fixture(null);
+  const updated = [];
+  const context = vm.createContext({
+    document: { querySelectorAll: () => [campaign, stats] },
     tinFoilStatsFixtureParts: () => true,
     tinFoilStatsFindRenderedRow: leaf => leaf,
-    tinFoilStatsRepairRenderedRow: () => { repairs++; return true; },
-    document: {
-        querySelectorAll: () => [
-            {children:[],closest: () => ({})},
-            {children:[],closest: () => null}
-        ]
-    }
-};
-
-vm.createContext(ctx);
-
-vm.runInContext(section(
-    'function nextRoundInfo(',
-    'function canonicalClubKey('
-),ctx);
-
-vm.runInContext(section(
-    'function tinFoilPublicCompletedKickoff(',
-    'function fixtureVenue('
-),ctx);
-
-vm.runInContext(section(
-    'function tinFoilRepairStatsCustodyRows(',
-    'function tinFoilStartStatsIntegrity('
-),ctx);
-
-result = {
-    home:'Wimborne Town',
-    away:'Bradford City',
-    round:'Second Round Proper',
-    date:'2026-12-04'
-};
-
-fixture = {...result,kickoff:'19:30'};
-
-assert.equal(ctx.currentDisplayFixture({}).kickoff,'19:30');
-assert.equal(ctx.nextRoundInfo({name:'Bradford City'}).knownFixture,null);
-console.log('PASS: Wimborne kickoff and completed fixture exclusion');
-
-result = {...result,home:'Wycombe Wanderers',away:'Milton Keynes Dons'};
-fixture = {...result,kickoff:'19:45'};
-assert.equal(ctx.currentDisplayFixture({}).kickoff,'19:45');
-console.log('PASS: Wycombe kickoff');
-
-result = {...result,home:'Future Club A',away:'Future Club B'};
-fixture = {...result,kickoff:'20:00'};
-ctx.LIVE_COMPETITION_DATA.round_fixtures[result.round] = [fixture];
-
-fixture = {...fixture,date:'2026-12-05',kickoff:'15:00'};
-assert.equal(ctx.currentDisplayFixture({}).kickoff,'20:00');
-
-ctx.LIVE_COMPETITION_DATA.round_fixtures = {};
-assert.equal(ctx.currentDisplayFixture({}).kickoff,'Kick-off TBC');
-
-fixture = {
-    home:'Future Club B',
-    away:'Future Club C',
-    round:'Third Round Proper',
-    date:'2027-01-09',
-    kickoff:'15:00'
-};
-
-assert.equal(ctx.nextRoundInfo({name:'Future Club B'}).knownFixture.away,'Future Club C');
-console.log('PASS: Future fixtures, archive recovery and unknown kickoff');
-
-assert.equal(ctx.tinFoilRepairStatsCustodyRows(),1);
-assert.equal(repairs,1);
-console.log('PASS: Campaign card excluded from Stats repair');
-
-console.log('PUBLIC CAMPAIGN PRESENTATION REGRESSION: PASS');
+    tinFoilStatsRepairRenderedRow: leaf => { updated.push(leaf); return true; },
+  });
+  vm.runInContext(section('function tinFoilRepairStatsCustodyRows(', 'function tinFoilStartStatsIntegrity('), context);
+  assert.equal(context.tinFoilRepairStatsCustodyRows(), 1);
+  assert.deepEqual(updated, [stats]);
+});

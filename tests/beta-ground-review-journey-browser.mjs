@@ -1,3 +1,4 @@
+import {routeHistoricalGroundScenario} from './entrant-ground-historical-scenario.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync, mkdirSync} from 'node:fs';
@@ -15,6 +16,7 @@ try {
  for(const [device,width,height] of [['big-boy',1365,860],['iphone',390,844],['ipad-portrait',820,1180]]) {
   const context=await browser.newContext({viewport:{width,height}});
   const page=await context.newPage();
+  await routeHistoricalGroundScenario(page);
   let injected=0;
   const pageErrors=[];
   page.on('pageerror',e=>pageErrors.push(String(e)));

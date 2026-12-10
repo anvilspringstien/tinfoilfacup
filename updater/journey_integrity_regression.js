@@ -22,9 +22,26 @@ const assertions=`
   if(!/[?&]t=\\d+/.test(liveFetch.url))throw new Error('Live competition fetch is not cache-busted: '+liveFetch.url);
   if(!liveFetch.opts||liveFetch.opts.cache!=='no-store')throw new Error('Live competition fetch does not use no-store');
 
-  const same=(a,b)=>typeof sameClubIdentity==='function'?sameClubIdentity(a,b):norm(a)===norm(b);
+  const baseSame=(a,b)=>typeof sameClubIdentity==='function'?sameClubIdentity(a,b):norm(a)===norm(b);
+  // Independent expected equivalences for the seven authorised origin paths.
+  // Each pair applies only during that origin's 2026-27 journey.
+  const reviewedAliases={
+    "Bishop's Cleeve FC":["Bishop's Cleeve","Bishops Cleeve"],
+    'Eastwood Community FC':['Eastwood Community','Eastwood Town','Eastwood CFC'],
+    'Holmesdale FC':['Holmesdale','Petts Wood & Holmesdale'],
+    'Irlam FC':['Irlam','Irlam Town'],
+    'Millbrook FC (Hampshire)':['Millbrook (Hampshire)','Millbrook'],
+    'Pershore Town 88 FC':['Pershore Town 88','Pershore Town'],
+    'Sutton United FC (Birmingham)':['Sutton United (Birmingham)','Sutton United (West Midlands)']
+  };
+  const mergerProven=(LIVE_COMPETITION_DATA.result_history?.['Petts Wood & Holmesdale']||[]).some(
+    r=>r.round==='Extra Preliminary Round'&&r.date==='2026-08-08'&&
+      baseSame(r.home,'Petts Wood & Holmesdale')&&baseSame(r.away,'Tooting & Mitcham United'));
   let checked=0,totalBreadcrumbs=0;
   for(const origin of ELIGIBLE){
+    const aliases=LIVE_COMPETITION_DATA.season==='2026-27'&&
+      (origin.name!=='Holmesdale FC'||mergerProven)?reviewedAliases[origin.name]:undefined;
+    const same=(a,b)=>baseSame(a,b)||!!aliases?.some(n=>baseSame(n,a))&&aliases.some(n=>baseSame(n,b));
     const j=buildJourney(origin);
     let custodian=origin.name;
     for(const item of (j.breadcrumbs||[])){

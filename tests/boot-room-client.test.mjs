@@ -373,3 +373,41 @@ test('the Chalk Board previews and displays an editable heading and the supplied
  assert.equal(entrance.$('door-chalkboard').children[3].textContent,board.hours);
  assert.equal(entrance.$('entrance-next').textContent,'');
 });
+
+test('same-Campaign re-entry, Reconnect and a visible existing socket read refreshed server identity',async()=>{
+ const old={name:'Flappy',callSign:'TF2AC 02200',origin:'Barking FC',custodian:'Plymouth Argyle',fixture:'Fixture to be announced'};
+ const current={...old,custodian:'Crewe Alexandra',fixture:'Crewe Alexandra v Notts C'};
+ let tick, stopped=0;
+ const b=browser('/beta/boot-room/chat',current,{search:'?frame=campaign&enter=1',globals:{
+  setInterval(fn,ms){assert.equal(ms,60000);tick=fn;return 42;},
+  clearInterval(id){assert.equal(id,42);stopped++;}
+ }});
+ b.setState({you:{id:'same',name:old.name,campaign:current}});
+ await b.settle();
+ b.snapshot(b.sockets[0]);
+ assert.match(b.$('you').textContent,/Crewe Alexandra v Notts C/);
+ assert.equal(b.posts.length,0);
+ tick();
+ assert.deepEqual(b.sockets[0].sent,{type:'campaign-refresh'});
+ const changed={...current,fixture:'Notts C v Crewe Alexandra'};
+ b.setState({you:{id:'same',name:old.name,campaign:changed}});
+ b.snapshot(b.sockets[0]);
+ assert.match(b.$('you').textContent,/Notts C v Crewe Alexandra/);
+ b.$('connect').onclick();
+ await b.settle();
+ b.snapshot(b.sockets[1]);
+ assert.equal(stopped,1);
+ assert.match(b.$('you').textContent,/Notts C v Crewe Alexandra/);
+ const refreshed=browser('/beta/boot-room/chat',null,{responses:[{ok:true,json:async()=>({open:true,you:{id:'same',name:old.name,campaign:changed},messages:[]})}]});
+ await refreshed.settle();
+ assert.match(refreshed.$('you').textContent,/Notts C v Crewe Alexandra/);
+});
+
+test('same Call Sign with a mismatched origin cannot start the session socket',async()=>{
+ const claim={callSign:'TF2AC 02200',origin:'Barking FC'};
+ const b=browser('/beta/boot-room/chat',claim,{responses:[{ok:true,json:async()=>({you:{campaign:{...claim,origin:'Different FC'}}})}]});
+ await b.settle();
+ assert.equal(b.sockets.length,0);
+ assert.equal(b.posts.length,0);
+ assert.match(b.$('status').textContent,/another pigeon/);
+});

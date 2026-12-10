@@ -66,6 +66,22 @@ def parse_ball_numbers(html, source_url, expected_slots):
             match = re.fullmatch(r"(\d+)\.\s+(.+)", label)
             rows.append(match.groups() if match else (None, label))
         parser.lists.append(rows)
+    # Official articles also place the labelled list inside a prose paragraph,
+    # with bare numbers and line breaks rather than an HTML ordered list.
+    for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", html, re.I | re.S):
+        lines = [" ".join(unescape(re.sub(r"<[^>]+>", "", line)).split())
+                 for line in re.split(r"<br\s*/?>", paragraph, flags=re.I)]
+        for index, line in enumerate(lines):
+            if not re.fullmatch(r"The ball numbers(?: for the [a-z ]+ draw)? are listed below:", line, re.I):
+                continue
+            rows = []
+            for label in lines[index + 1:]:
+                if not label:
+                    continue
+                match = re.fullmatch(r"(\d+)\.?\s+(.+)", label)
+                rows.append(match.groups() if match else (None, label))
+            if rows:
+                parser.lists.append(rows)
     candidates = [rows for rows in parser.lists if [n for n, _ in rows] == expected]
     if len(candidates) != 1:
         raise ValueError("Expected exactly one complete numbered draw list")
@@ -82,14 +98,29 @@ def parse_ball_numbers(html, source_url, expected_slots):
     return {"source_url": source_url, "entries": entries}
 
 
-def validate_ball_slots(ball_list, fixtures, compatible, normalize=str.casefold):
+def validate_ball_slots(ball_list, fixtures, compatible, normalize=str.casefold, new_entrants=()):
     """Require every published slot to identify one distinct outgoing tie."""
     matched = {}
-
+    entrants = [normalize(club) for club in new_entrants]
+    if any(not club for club in entrants) or len(set(entrants)) != len(entrants):
+        raise ValueError("Invalid canonical new entrant identities")
+    if len(ball_list["entries"]) != len(fixtures) + len(entrants):
+        raise ValueError("Draw population does not match outgoing ties and new entrants")
+    entry_slots = {}
     for entry in ball_list["entries"]:
         clubs = entry["clubs"]
         if len(clubs) > 2:
             raise ValueError(f'Ball {entry["number"]} has too many alternatives')
+        newcomer = normalize(clubs[0]) if len(clubs) == 1 else None
+        if newcomer in entrants:
+            if newcomer in entry_slots or any(
+                newcomer == normalize(f[side]) for f in fixtures for side in ("home", "away")
+            ):
+                raise ValueError("New entrant overlaps an outgoing tie or another slot")
+            entry_slots[newcomer] = entry
+            continue
+        if any(normalize(club) in entrants for club in clubs):
+            raise ValueError("New entrant cannot be a conditional outgoing tie")
         candidates = []
         exact = []
         for index, fixture in enumerate(fixtures):
@@ -118,7 +149,18 @@ def validate_ball_slots(ball_list, fixtures, compatible, normalize=str.casefold)
         matched[candidates[0]] = entry
     if len(matched) != len(fixtures):
         raise ValueError("Draw ball list does not cover the complete outgoing round")
+    if set(entry_slots) != set(entrants):
+        raise ValueError("Draw ball list does not cover all canonical new entrants")
     return matched
+
+
+def registry_entrants(registry, season, target, expected_count):
+    if registry.get("schema_version") != 1 or registry.get("season") != season:
+        raise ValueError("Journey registry season or schema mismatch")
+    clubs = [row["club"] for row in registry["clubs"] if row["entry_round"] == target]
+    if len(clubs) != expected_count:
+        raise ValueError("Canonical new entrant population mismatch")
+    return clubs
 
 
 def verify_article_context(html, source_url, target, fixtures):
@@ -157,11 +199,16 @@ def draw_schedule(html):
             r"\d{1,2} [A-Za-z]+)\b", paragraph, re.I,
         ))
     }
+    time_lines = [
+        " ".join(unescape(re.sub(r"<[^>]+>", "", line)).split())
+        for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", html, re.I | re.S)
+        for line in re.split(r"<br\s*/?>", paragraph, flags=re.I)
+    ]
     times = {
         match.group(1)
-        for paragraph in paragraphs
+        for paragraph in time_lines
         if (match := re.search(
-            r"\bdraw will (?:take place|be made|be held).*?\bat "
+            r"\bdraw (?:will (?:take place|be made|be held)[^.]*?\bat|is scheduled for) "
             r"((?:approximately |around )?\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm)\s+(?:GMT|BST))\b",
             paragraph, re.I,
         ))
@@ -201,9 +248,6 @@ def draw_schedule_at(schedule, season):
 def classify_ball_slots(matched, fixtures, history, normalize):
     verified, withheld = [], []
     for index, entry in matched.items():
-        if len(entry["clubs"]) != 1:
-            withheld.append({**entry, "reason": "unresolved_tie"})
-            continue
         fixture = fixtures[index]
         sides = {normalize(fixture["home"]), normalize(fixture["away"])}
         winners = {
@@ -218,10 +262,15 @@ def classify_ball_slots(matched, fixtures, history, normalize):
             )
             and {normalize(result.get("home")), normalize(result.get("away"))} == sides
         }
-        if winners == {normalize(entry["clubs"][0])}:
-            verified.append(entry)
+        # Preserve the official slot; resolve its alternatives only from
+        # unambiguous, sourced, completed canonical results for this exact tie.
+        choices = {normalize(club): club for club in entry["clubs"]}
+        if len(winners) == 1 and winners <= choices.keys() and winners <= sides:
+            winner = next(iter(winners))
+            verified.append({**entry, "clubs": [choices[winner]]})
         else:
-            withheld.append({**entry, "reason": "winner_unverified", "canonical_winners": sorted(winners)})
+            reason = "unresolved_tie" if len(entry["clubs"]) > 1 and not winners else "winner_unverified"
+            withheld.append({**entry, "reason": reason, "canonical_winners": sorted(winners)})
     return verified, withheld
 
 
@@ -268,7 +317,7 @@ def main():
     import argparse
     import json
 
-    from auto_draw import DATA, EXPECTED_ROUND_TIES, ROUND_ORDER, compatible, fetch, fixture_values, norm
+    from auto_draw import DATA, ROOT, EXPECTED_ROUND_TIES, ROUND_ORDER, compatible, fetch, fixture_values, norm
 
     cli = argparse.ArgumentParser(description="Check an official FA ball list against the active round")
     cli.add_argument("source_url", nargs="?", help="Official article URL for a diagnostic run")
@@ -299,8 +348,19 @@ def main():
             article = fetch(url)
             season = verify_article_context(article, url, target, fixtures)
             ball_list = parse_ball_numbers(article, url, expected_ties * 2)
-            matched = validate_ball_slots(ball_list, fixtures, compatible, norm)
+            new_count = expected_ties * 2 - len(fixtures)
+            if new_count < 0:
+                raise ValueError("Outgoing round exceeds draw population")
+            # The registry supplies entry identities; missing outgoing ties
+            # cannot be treated as additional entrants.
+            registry = json.loads((ROOT / "journey-club-registry.json").read_text(encoding="utf-8"))
+            new_entrants = registry_entrants(registry, season, target, new_count)
+            matched = validate_ball_slots(ball_list, fixtures, compatible, norm, new_entrants)
             verified, withheld = classify_ball_slots(matched, fixtures, history, norm)
+            newcomer_keys = {norm(club) for club in new_entrants}
+            verified.extend(entry for entry in ball_list["entries"]
+                            if len(entry["clubs"]) == 1 and norm(entry["clubs"][0]) in newcomer_keys)
+            verified.sort(key=lambda entry: entry["number"])
             if not verified:
                 raise ValueError("No verified ball numbers")
         except (ValueError, URLError, TimeoutError) as error:
