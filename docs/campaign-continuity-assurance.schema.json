@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Campaign Continuity Assurance receipt v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "generated_at",
+    "diagnostic_revision",
+    "diagnostic_sha256",
+    "competition",
+    "evidence_holds",
+    "engines",
+    "engine_differences"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "const": "dual-engine-read-only"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "diagnostic_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "diagnostic_sha256": {
+      "type": "object",
+      "required": [
+        "assurance",
+        "shadow_runner"
+      ],
+      "properties": {
+        "assurance": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "shadow_runner": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "competition": {
+      "$ref": "#/$defs/competition"
+    },
+    "evidence_holds": {
+      "type": "object",
+      "required": [
+        "season",
+        "note",
+        "origins"
+      ],
+      "properties": {
+        "season": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "engines": {
+      "type": "object",
+      "required": [
+        "standalone",
+        "framed"
+      ],
+      "properties": {
+        "standalone": {
+          "$ref": "#/$defs/engine"
+        },
+        "framed": {
+          "$ref": "#/$defs/engine"
+        }
+      }
+    },
+    "engine_differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "origin",
+          "fields",
+          "evidence_hold"
+        ],
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "origin_label",
+                "ordered_journey",
+                "carrier",
+                "allocation"
+              ]
+            }
+          },
+          "evidence_hold": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "same_competition_content",
+        "baseline",
+        "engines"
+      ],
+      "properties": {
+        "same_competition_content": {
+          "type": "boolean"
+        },
+        "baseline": {
+          "type": "object",
+          "required": [
+            "competition",
+            "engines"
+          ],
+          "properties": {
+            "competition": {
+              "$ref": "#/$defs/competition"
+            },
+            "engines": {
+              "type": "object",
+              "required": [
+                "standalone",
+                "framed"
+              ],
+              "properties": {
+                "standalone": {
+                  "$ref": "#/$defs/pin"
+                },
+                "framed": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            }
+          }
+        },
+        "engines": {
+          "type": "object",
+          "required": [
+            "standalone",
+            "framed"
+          ],
+          "properties": {
+            "standalone": {
+              "$ref": "#/$defs/comparison_engine"
+            },
+            "framed": {
+              "$ref": "#/$defs/comparison_engine"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "origin": {
+      "type": "object",
+      "required": [
+        "origin",
+        "origin_id",
+        "carrier",
+        "expected_round",
+        "last_result",
+        "journey",
+        "status"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "origin_id": {
+          "type": "string"
+        },
+        "carrier": {
+          "type": "string"
+        },
+        "expected_round": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_result": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "journey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "round",
+              "result"
+            ],
+            "properties": {
+              "round": {
+                "type": "string"
+              },
+              "result": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "conditional",
+            "unresolved"
+          ]
+        },
+        "fixture_key": {
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "home",
+            "away"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "evidence_hold": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason",
+              "reported_fixture"
+            ]
+          },
+          "else": {
+            "required": [
+              "fixture_key",
+              "side"
+            ]
+          }
+        }
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "fixture",
+        "home_origins",
+        "away_origins",
+        "conditional_origins",
+        "conditional_home_origins",
+        "conditional_away_origins",
+        "origin_count",
+        "status"
+      ],
+      "properties": {
+        "fixture": {
+          "type": "object"
+        },
+        "home_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "away_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional_home_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional_away_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "origin_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "source_path",
+        "revision",
+        "clubfinder_sha256",
+        "competition_sha256",
+        "generated_at",
+        "season",
+        "round",
+        "origin_count",
+        "resolved_count",
+        "conditional_count",
+        "unresolved_count",
+        "fixture_count",
+        "forward",
+        "reverse",
+        "exceptions"
+      ],
+      "properties": {
+        "source_path": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "clubfinder_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "competition_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "season": {
+          "type": "string"
+        },
+        "round": {
+          "type": "string"
+        },
+        "origin_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolved_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conditional_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixture_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "forward": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/origin"
+          }
+        },
+        "reverse": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fixture"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/origin"
+          }
+        }
+      }
+    },
+    "comparison_engine": {
+      "type": "object",
+      "required": [
+        "counts",
+        "changes"
+      ],
+      "properties": {
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "origin",
+              "classification"
+            ],
+            "properties": {
+              "origin": {
+                "type": "string"
+              },
+              "classification": {
+                "type": "string"
+              },
+              "before": {
+                "type": "object"
+              },
+              "after": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "competition": {
+      "type": "object",
+      "required": [
+        "revision",
+        "path",
+        "sha256",
+        "season",
+        "round",
+        "updated_at"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "season": {
+          "type": "string"
+        },
+        "round": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "required": [
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
