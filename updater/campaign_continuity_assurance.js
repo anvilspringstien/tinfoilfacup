@@ -153,11 +153,18 @@ async function census(refs, generatedAt, diagnostic) {
   } };
 }
 
+function competitionContent(input) {
+  // Keep sync provenance and counts as evidence while ignoring clock-only updates.
+  const { updated_at, ...content } = input;
+  if (content.competition_sync) {
+    const { synced_at, ...syncEvidence } = content.competition_sync;
+    content.competition_sync = syncEvidence;
+  }
+  return content;
+}
+
 function compareBaseline(baseline, candidate) {
-  // A publication timestamp alone is not evidence of a new result or draw.
-  const { updated_at: oldTimestamp, ...oldInput } = baseline.input;
-  const { updated_at: newTimestamp, ...newInput } = candidate.input;
-  const sameInput = isDeepStrictEqual(oldInput, newInput);
+  const sameInput = isDeepStrictEqual(competitionContent(baseline.input), competitionContent(candidate.input));
   const decisions = verifiedDecisions(candidate.input);
   const comparisons = {};
   for (const engine of Object.keys(paths)) {
@@ -206,7 +213,7 @@ async function main() {
   console.log(JSON.stringify(candidate.report, null, 2));
 }
 
-module.exports = {classify, compareBaseline, compareEngines, verifiedDecisions, originId};
+module.exports = {classify, compareBaseline, compareEngines, verifiedDecisions, originId, competitionContent};
 if (require.main === module) main().catch(error => {
   console.error(error.stack);
   process.exitCode = 1;

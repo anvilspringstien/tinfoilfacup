@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const {test} = require('node:test');
-const {classify, verifiedDecisions, compareEngines, originId} = require('../updater/campaign_continuity_assurance');
+const {classify, verifiedDecisions, compareEngines, originId, competitionContent} = require('../updater/campaign_continuity_assurance');
 
 const first = 'First Round Qualifying';
 const second = 'Second Round Qualifying';
@@ -94,4 +94,14 @@ test('the reviewed Holmesdale entry is paired only with season-specific canonica
   assert.equal(originId('Holmesdale FC',{...canonical,season:'2027-28'}),'Holmesdale FC');
   assert.equal(originId('Holmesdale FC',{...canonical,result_history:{}}),'Holmesdale FC');
   assert.equal(originId('Holmesdale United',canonical),'Holmesdale United');
+});
+
+
+test('publication and sync timestamps cannot turn an engine regression into progression', () => {
+  const prior = {updated_at:'prior', competition_sync:{synced_at:'prior', source:'FA'}, fixtures:{}};
+  const current = {updated_at:'later', competition_sync:{synced_at:'later', source:'FA'}, fixtures:{}};
+  assert.deepEqual(competitionContent(prior), competitionContent(current));
+  assert.notDeepEqual(competitionContent(prior),
+    competitionContent({...current,competition_sync:{...current.competition_sync,source:'BBC'}}));
+  assert.equal(prior.competition_sync.synced_at,'prior');
 });
