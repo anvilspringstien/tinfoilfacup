@@ -9,6 +9,8 @@ labels, history, competition data and ground data remain untouched.
 """
 from pathlib import Path
 
+from public_campaign_application_migration import COMPLETED_KICKOFF_HUNKS
+
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "clubfinder.html"
 text = P.read_text(encoding="utf-8")
@@ -283,8 +285,10 @@ old_kickoff = """kickoff:r.kickoff||'15:00',venue:completedResultVenue(r),comple
 new_kickoff = """kickoff:r.kickoff||(/Replay/i.test(r.round||'')?'Kick-off TBC':'15:00'),venue:completedResultVenue(r),completed:true};"""
 if old_kickoff in text:
     text=text.replace(old_kickoff,new_kickoff,1)
-elif new_kickoff not in text:
-    raise SystemExit("ABORT: replay kick-off fallback boundary not found")
+elif text.count(new_kickoff) != 1:
+    # Preserve the exact reviewed application migration during regeneration.
+    if not all(text.count(after) == 1 for _, after in COMPLETED_KICKOFF_HUNKS):
+        raise SystemExit("ABORT: replay kick-off fallback boundary not found")
 if text.count("const distinct=[...new Map(")!=1:
     raise SystemExit("ABORT: unique fixture lookup marker missing")
 
