@@ -88,7 +88,7 @@ function tinFoilRepairStatsCustodyRows(){
   const leaves=[...document.querySelectorAll('*')].filter(e=>!e.children||e.children.length===0);
   const seen=new Set();
   for(const leaf of leaves){
-    if(!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
+    if(leaf.closest('#results')||!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
     const row=tinFoilStatsFindRenderedRow(leaf);
     if(!row||seen.has(row))continue;
     seen.add(row);

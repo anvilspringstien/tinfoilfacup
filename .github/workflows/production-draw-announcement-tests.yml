@@ -20,4 +20,5 @@ jobs:
           node-version: '22'
       - run: python -m unittest discover -s tests -p 'test_draw_announcement.py' -v
       - run: node tests/test_draw_announcement_display.js clubfinder.html
+      - run: node tests/test_public_campaign_presentation.js
       - run: python updater/competition_regression_guard.py

@@ -496,14 +496,29 @@ function completedResultDateLabel(result){
   return Number.isNaN(d.getTime())?result.date:
     d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
+function tinFoilPublicSameCompletedFixture(result,fixture){
+  return !!(result?.date&&fixture&&result.date===fixture.date&&
+    result.round===fixture.round&&result.home&&result.away&&
+    sameClubIdentity(result.home,fixture.home)&&sameClubIdentity(result.away,fixture.away));
+}
+function tinFoilPublicCompletedKickoff(result,replay){
+  const kickoff=row=>/^([01]\d|2[0-3]):[0-5]\d$/.test(row?.kickoff||'')&&
+    row.schedule_status!=='round_default'?row.kickoff:null;
+  const active=liveLookup('fixtures',result.home);
+  const archive=LIVE_COMPETITION_DATA?.round_fixtures?.[result.round];
+  const matching=[replay,active,...(Array.isArray(archive)?archive:[])]
+    .filter(row=>tinFoilPublicSameCompletedFixture(result,row));
+  const times=[...new Set(matching.map(kickoff).filter(Boolean))];
+  return kickoff(result)||(times.length===1?times[0]:'Kick-off TBC');
+}
 function currentDisplayFixture(club){
   const r=resultFor(club);
   if(r){
     if(/Replay/i.test(r.round||'')){
       const rp=replayFixtureFor(club);
-      if(rp)return {tie:resultTeamLine(club),round:r.round||rp.round||'Replay',dateLabel:completedResultDateLabel({date:rp.date||r.date}),kickoff:rp.kickoff||r.kickoff||'Kick-off TBC',venue:replayVenue(rp),completed:true};
+      if(tinFoilPublicSameCompletedFixture(r,rp))return {tie:resultTeamLine(club),round:r.round||rp.round||'Replay',dateLabel:completedResultDateLabel({date:rp.date||r.date}),kickoff:tinFoilPublicCompletedKickoff(r,rp),venue:replayVenue(rp),completed:true};
     }
-    return {tie:resultTeamLine(club),round:r.round||club.entry_round||'FA Cup',dateLabel:completedResultDateLabel(r),kickoff:r.kickoff||(/Replay/i.test(r.round||'')?'Kick-off TBC':'15:00'),venue:completedResultVenue(r),completed:true};
+    return {tie:resultTeamLine(club),round:r.round||club.entry_round||'FA Cup',dateLabel:completedResultDateLabel(r),kickoff:tinFoilPublicCompletedKickoff(r,null),venue:completedResultVenue(r),completed:true};
   }
   const f=fixture(club);
   return {tie:f.tie||'',round:displayedRound(club),dateLabel:f.dateLabel,kickoff:f.kickoff,venue:fixtureVenue(club),completed:false};
@@ -1072,7 +1087,7 @@ function tinFoilRepairStatsCustodyRows(){
   const leaves=[...document.querySelectorAll('*')].filter(e=>!e.children||e.children.length===0);
   const seen=new Set();
   for(const leaf of leaves){
-    if(!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
+    if(leaf.closest('#results')||!tinFoilStatsFixtureParts(leaf.textContent||''))continue;
     const row=tinFoilStatsFindRenderedRow(leaf);
     if(!row||seen.has(row))continue;
     seen.add(row);

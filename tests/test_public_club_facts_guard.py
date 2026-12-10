@@ -44,3 +44,26 @@ class PublicClubFactsGuardTests(unittest.TestCase):
         additions, held = website_plan({}, beta, evidence)
         self.assertEqual([item['club'] for item, _ in additions], ['Test FC'])
         self.assertEqual([item['identity'] for item in held], ['Test Town FC'])
+
+    def test_exact_application_migration_and_rejection(self):
+        from unittest.mock import patch
+        import hashlib
+        from updater import public_campaign_application_migration as migration
+
+        original = ('const ELIGIBLE=[];const GROUNDS=[];'
+                    'const LAW2_ORIGIN_LOCATIONS=[];const CLUB_WEBSITES={};\n'
+                    + '\n'.join(before for before, _ in migration.HUNKS))
+        proposed = migration.apply_hunks(original)
+        digest = hashlib.sha256(original.encode('utf-8')).hexdigest()
+        # Synthetic source exercises the same exact-hunk and full-file checks.
+        self.assertFalse(migration.reviewed_application_migration(original, proposed))
+        with patch.object(migration, 'BASE_SHA256', digest):
+            self.assertEqual(prove(ROOT, original, proposed, original, {'approved': []}, {}), (0, 0))
+            for tampered in (proposed + '/* unrelated UI */',
+                             proposed.replace('const ELIGIBLE=[]', 'const ELIGIBLE=[{"name":"New FC"}]'),
+                             proposed.replace('CLUB_WEBSITES={}', 'CLUB_WEBSITES={"New FC":"https://unreviewed.example/"}')):
+                with self.assertRaises(ValueError):
+                    prove(ROOT, original, tampered, original, {'approved': []}, {})
+            self.assertFalse(migration.reviewed_application_migration(original + '\n', proposed))
+            with self.assertRaises(ValueError):
+                migration.apply_hunks(original + migration.HUNKS[0][0])
