@@ -1,22 +1,126 @@
 {
-  "checked_at": "2026-12-07T21:18:26.936126+00:00",
+  "checked_at": "2026-12-11T18:51:55.983030+00:00",
   "official_source": "https://www.thefa.com/competitions/thefacup/fixtures",
   "competition_id": 1,
-  "status": "published",
-  "current_round": "Second Round Proper",
-  "target_round": "Third Round Proper",
-  "target_ties_detected": 32,
+  "status": "active-round-refreshed",
+  "current_round": "Third Round Proper",
+  "target_round": "Fourth Round Proper",
+  "target_ties_detected": 0,
   "pages_checked": 6,
   "pagination_stop": "empty-page",
   "published": true,
-  "active_round_official_ties": 0,
-  "active_round_expected_ties": 20,
-  "active_round_source_complete": false,
-  "target_round_source_complete": true,
+  "active_round_official_ties": 32,
+  "active_round_expected_ties": 32,
+  "active_round_source_complete": true,
+  "target_round_source_complete": false,
   "replay_phase_verified": false,
   "active_round_conditional_resolutions": [],
-  "active_round_metadata_updates": [],
-  "active_round_unresolved_diagnostics": [],
-  "archived_outgoing_round": "Second Round Proper",
-  "archived_outgoing_ties": 20
+  "active_round_metadata_updates": [
+    {
+      "fixture": "Sunderland AFC v Middlesbrough",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "12:15"
+        }
+      ]
+    },
+    {
+      "fixture": "Nottingham Forest v Liverpool",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "17:15"
+        }
+      ]
+    },
+    {
+      "fixture": "Blackburn Rovers v Newcastle United",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-11"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "19:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Coventry City v Barrow AFC",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "12:00"
+        }
+      ]
+    },
+    {
+      "fixture": "Mansfield Town v Tottenham Hotspur",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "13:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Exeter City v Manchester City",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "20:00"
+        }
+      ]
+    },
+    {
+      "fixture": "Bradford City v Arsenal",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-08"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "19:45"
+        }
+      ]
+    },
+    {
+      "fixture": "Chelsea v Manchester United",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "16:30"
+        }
+      ]
+    }
+  ],
+  "active_round_unresolved_diagnostics": []
 }
