@@ -70,3 +70,39 @@ for(const path of (process.argv.length>2?process.argv.slice(2):['clubfinder.html
  }
  console.log(path+': announcement, London time, ball alias, elapsed draw and fixture precedence PASS');
 }
+
+for(const path of ['clubfinder.html','beta/clubfinder-beta.html']){
+ const html=fs.readFileSync(path,'utf8');
+ const begin=html.indexOf('function conditionalDrawHtml(');
+ const end=html.indexOf('function stateHtml(',begin);
+ const fixture={home:'Guiseley AFC',away:'Notts County',round:'Second Round Proper',date:'2026-12-07',kickoff:'19:30'};
+ const entry={number:46,clubs:['Guiseley','Notts County']};
+ const preview={at:'2026-12-07T18:40:00Z',outgoing_round:fixture.round,target_round:'Third Round Proper',
+  draw_schedule:{date_text:'Monday 7 December',time_text:'approximately 6:40pm GMT'},conditional_entries:[entry]};
+ let now=Date.parse('2026-12-07T18:39:59Z'),results=[];
+ class Clock extends Date {static now(){return now;}}
+ const ctx={Date:Clock,Intl,esc:String,canonicalClubKey:s=>s.toLowerCase().replace(/ (?:a?fc)$/,''),
+  LIVE_COMPETITION_DATA:{source_round:fixture.round,draw_preview:preview},liveLookup:(_section,name)=>name==='Luton Town'?null:fixture,
+  liveResultHistory:()=>results,canonicalResultWinner:r=>r.winner};
+ vm.createContext(ctx);vm.runInContext(html.slice(begin,end),ctx);
+ const club={name:'Notts County'};
+ for(const current of [club,{name:'Guiseley AFC'}]){
+  const shown=ctx.conditionalDrawHtml(current);
+  assert.match(shown,/Third Round Proper draw.*6:40pm GMT.*Ball 46 — Guiseley AFC or Notts County/);
+  assert.match(shown,/subject to the result/);
+  assert.doesNotMatch(shown,/Through to the next round/);
+ }
+ assert.equal(ctx.conditionalDrawHtml({name:'Luton Town'}),'');
+ assert.match(html,/stateHtml\(c\)\s*\+\s*conditionalDrawHtml\(c\)/);
+ now=Date.parse(preview.at);
+ assert.match(ctx.conditionalDrawHtml(club),/was scheduled/);
+ results=[{...fixture,status:'FT',winner:'Notts County'}];
+ assert.equal(ctx.conditionalDrawHtml(club),'');
+ results=[];preview.conditional_entries=[entry,{...entry,number:47}];
+ assert.equal(ctx.conditionalDrawHtml(club),'');
+ preview.conditional_entries=[entry];ctx.LIVE_COMPETITION_DATA.source_round=preview.target_round;
+ assert.equal(ctx.conditionalDrawHtml(club),'');
+ ctx.LIVE_COMPETITION_DATA.source_round=fixture.round;fixture.kickoff='18:30';
+ assert.equal(ctx.conditionalDrawHtml(club),'');
+ console.log(path+': conditional draw presentation PASS');
+}
