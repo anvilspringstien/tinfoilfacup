@@ -902,6 +902,33 @@ function tinFoilDisplayDate(value){
   if(Number.isNaN(d.getTime()))return raw;
   return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
+function conditionalDrawHtml(club){
+  const preview=LIVE_COMPETITION_DATA?.draw_preview;
+  const fixture=liveLookup('fixtures',club.name);
+  if(!preview?.at||!fixture?.date||!fixture.kickoff||
+    fixture.round!==preview.outgoing_round||fixture.round!==LIVE_COMPETITION_DATA.source_round)return '';
+  const pair=[fixture.home,fixture.away].map(canonicalClubKey).sort().join('|');
+  const entries=(preview.conditional_entries||[]).filter(entry=>entry.clubs?.length===2&&
+    entry.clubs.map(canonicalClubKey).sort().join('|')===pair);
+  if(entries.length!==1||!Number.isInteger(entries[0].number))return '';
+  if(liveResultHistory(club.name).some(result=>result.round===fixture.round&&result.date===fixture.date&&
+    [result.home,result.away].map(canonicalClubKey).sort().join('|')===pair&&
+    String(result.status||'').startsWith('FT')&&canonicalResultWinner(result)))return '';
+  // Compare the draw with the fixture's UK wall-clock time.
+  const draw=new Date(preview.at);
+  if(!Number.isFinite(draw.getTime()))return '';
+  const drawLocal=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',dateStyle:'short',timeStyle:'short'}).format(draw);
+  if(drawLocal>=fixture.date+' '+fixture.kickoff)return '';
+  const entry=entries[0];
+  const when=[preview.draw_schedule?.date_text,preview.draw_schedule?.time_text].filter(Boolean).join(' · ');
+  if(!when)return '';
+  const status=Date.now()<draw.getTime()
+    ? 'The draw takes place before your match.'
+    : 'The draw was scheduled before your match.';
+  return '<div class="state upcoming"><strong>'+esc(preview.target_round)+' draw</strong><br>'+esc(when)+
+    '<br>'+esc('Ball '+entry.number+' — '+fixture.home+' or '+fixture.away)+
+    '<br>'+esc(status+' Your next-round participation is subject to the result.')+'</div>';
+}
 function stateHtml(club){
   const s=competitionState(club);
   if(s.type==='upcoming')return '';
@@ -1663,7 +1690,7 @@ async function go(userInitiated=false){
    if(selected&&!showOriginal)tools='<div class="my-journey-bar"><span class="round">My Tin Foil FA Cup Campaign</span><button class="round" type="button" onclick="viewOriginalJourneys()">View Original Campaigns</button><button class="round stats-action" type="button" onclick=\'journeyCertificate(ELIGIBLE.find(c=>norm(c.name)===norm('+JSON.stringify(origin.name)+')))\'>'+(saved&&saved.ended?'Stats':'Stats')+'</button><button class="round challenges-launch" type="button" onclick=\'openChallenges(ELIGIBLE.find(c=>norm(c.name)===norm('+JSON.stringify(origin.name)+')))\'>Challenges</button>'+(saved&&saved.ended?'<button class="round" type="button" onclick="resumeMyJourney()">Resume My Campaign</button><button class="round" type="button" onclick="resetFinder()">Reset</button><button class="round" type="button" onclick="hardResetFinder()">Hard Reset</button>':'<button class="round" type="button" onclick="endMyJourney()">End My Campaign</button><button class="round" type="button" onclick="resetFinder()">Reset</button><button class="round" type="button" onclick="hardResetFinder()">Hard Reset</button>')+'</div>';
    else if(selected&&showOriginal)tools='<div class="my-journey-bar"><button class="round" type="button" onclick="returnToMyJourney()">Return to My Campaign</button><button class="round" type="button" onclick="resetFinder()">Reset</button><button class="round" type="button" onclick="hardResetFinder()">Hard Reset</button></div>';
    const ended=mine&&saved&&saved.ended?'<div class="journey-ended"><strong>Campaign completed here.</strong><br>You can still view your certificate or resume this Tin Foil FA Cup Campaign.</div>':'';
-   return `<div class="result">${heading}${tools}${mine?tinFoilCampaignIdentityHtml(saved):''}<h2>${oi===0&&origin.hasCoords?'Nearest: ':''}${esc(origin.name)}</h2><div class="meta">${ground}</div><div class="meta" style="color:${lc};font-weight:600">${loc}</div>${carrierHtml(j)}<div class="fixture">${tieLine}<div>${esc(df.dateLabel)} • ${esc(df.kickoff)} • ${esc(df.venue.ground||'Venue TBC')} • ${esc(df.venue.postcode||'Postcode TBC')}</div></div>${stateHtml(c)}${previousRoundsHtml(j)}${ended}<div class="actions">${journeyMapAction(j,u.postcode)}${stateActions(c)}</div></div>`;
+   return `<div class="result">${heading}${tools}${mine?tinFoilCampaignIdentityHtml(saved):''}<h2>${oi===0&&origin.hasCoords?'Nearest: ':''}${esc(origin.name)}</h2><div class="meta">${ground}</div><div class="meta" style="color:${lc};font-weight:600">${loc}</div>${carrierHtml(j)}<div class="fixture">${tieLine}<div>${esc(df.dateLabel)} • ${esc(df.kickoff)} • ${esc(df.venue.ground||'Venue TBC')} • ${esc(df.venue.postcode||'Postcode TBC')}</div></div>${stateHtml(c) + conditionalDrawHtml(c)}${previousRoundsHtml(j)}${ended}<div class="actions">${journeyMapAction(j,u.postcode)}${stateActions(c)}</div></div>`;
   }).join('');
   results.style.display='block';const gr=document.getElementById('globalResetWrap');if(gr)gr.style.display='block';status.textContent=selected&&!showOriginal?'Your Tin Foil FA Cup Campaign. Dates & times may change. Always check before travelling':top.length+' Tin Foil FA Cup Campaigns found for '+u.postcode+'. Dates & times may change. Always check before travelling';
  }catch(e){status.textContent=e.message||'Unable to complete the search.'}finally{btn.disabled=false}
