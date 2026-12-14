@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T18:51:55.983030+00:00",
+  "checked_at": "2026-12-14T17:58:06.613838+00:00",
   "official_source": "https://www.thefa.com/competitions/thefacup/fixtures",
   "competition_id": 1,
   "status": "active-round-refreshed",
@@ -17,17 +17,22 @@
   "active_round_conditional_resolutions": [],
   "active_round_metadata_updates": [
     {
-      "fixture": "Sunderland AFC v Middlesbrough",
+      "fixture": "Brentford v Hull City",
       "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
         {
           "field": "kickoff",
           "from": "15:00",
-          "to": "12:15"
+          "to": "14:30"
         }
       ]
     },
     {
-      "fixture": "Nottingham Forest v Liverpool",
+      "fixture": "Wrexham AFC v Watford",
       "changes": [
         {
           "field": "kickoff",
@@ -37,22 +42,17 @@
       ]
     },
     {
-      "fixture": "Blackburn Rovers v Newcastle United",
+      "fixture": "Leeds United AFC v Crystal Palace",
       "changes": [
-        {
-          "field": "date",
-          "from": "2027-01-09",
-          "to": "2027-01-11"
-        },
         {
           "field": "kickoff",
           "from": "15:00",
-          "to": "19:30"
+          "to": "17:45"
         }
       ]
     },
     {
-      "fixture": "Coventry City v Barrow AFC",
+      "fixture": "Grimsby Town v Reading",
       "changes": [
         {
           "field": "date",
@@ -62,37 +62,12 @@
         {
           "field": "kickoff",
           "from": "15:00",
-          "to": "12:00"
+          "to": "14:30"
         }
       ]
     },
     {
-      "fixture": "Mansfield Town v Tottenham Hotspur",
-      "changes": [
-        {
-          "field": "date",
-          "from": "2027-01-09",
-          "to": "2027-01-10"
-        },
-        {
-          "field": "kickoff",
-          "from": "15:00",
-          "to": "13:30"
-        }
-      ]
-    },
-    {
-      "fixture": "Exeter City v Manchester City",
-      "changes": [
-        {
-          "field": "kickoff",
-          "from": "15:00",
-          "to": "20:00"
-        }
-      ]
-    },
-    {
-      "fixture": "Bradford City v Arsenal",
+      "fixture": "Wolverhampton Wanderers v Everton",
       "changes": [
         {
           "field": "date",
@@ -102,12 +77,12 @@
         {
           "field": "kickoff",
           "from": "15:00",
-          "to": "19:45"
+          "to": "19:30"
         }
       ]
     },
     {
-      "fixture": "Chelsea v Manchester United",
+      "fixture": "Preston North End v West Ham United",
       "changes": [
         {
           "field": "date",
@@ -117,7 +92,107 @@
         {
           "field": "kickoff",
           "from": "15:00",
-          "to": "16:30"
+          "to": "14:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Aston Villa v Bristol City",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "17:45"
+        }
+      ]
+    },
+    {
+      "fixture": "Southampton v Millwall",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-08"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "19:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Shrewsbury Town v Birmingham City",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "12:15"
+        }
+      ]
+    },
+    {
+      "fixture": "Leicester City v Wigan Athletic",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-08"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "19:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Norwich City v Derby County",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "14:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Newport County AFC v Swansea City",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "12:15"
+        }
+      ]
+    },
+    {
+      "fixture": "West Bromwich Albion v Stoke City",
+      "changes": [
+        {
+          "field": "date",
+          "from": "2027-01-09",
+          "to": "2027-01-10"
+        },
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "14:30"
+        }
+      ]
+    },
+    {
+      "fixture": "Bolton Wanderers v Burnley",
+      "changes": [
+        {
+          "field": "kickoff",
+          "from": "15:00",
+          "to": "12:15"
         }
       ]
     }
