@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "monitor_ran_at": "2026-12-14T02:10:25.310626Z",
-  "state": "checked",
-  "last_checked_at": "2026-12-14T02:02:48Z",
-  "results": "success",
-  "draw": "success",
+  "monitor_ran_at": "2026-12-14T08:20:18.101921Z",
+  "state": "unverified",
+  "last_checked_at": null,
+  "results": "unverified",
+  "draw": "unverified",
   "diagnostics": {
     "results": {
-      "reason": "verified",
+      "reason": "stale",
       "run_id": 49195114579,
       "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/49195114579",
       "event": "schedule",
@@ -16,7 +16,7 @@
       "updated_at": "2026-12-14T02:02:48Z"
     },
     "draw": {
-      "reason": "verified",
+      "reason": "stale",
       "run_id": 49196506991,
       "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/49196506991",
       "event": "schedule",
@@ -26,13 +26,13 @@
     }
   },
   "scheduled": {
-    "state": "checked",
-    "last_checked_at": "2026-12-14T02:02:48Z",
-    "results": "success",
-    "draw": "success",
+    "state": "unverified",
+    "last_checked_at": null,
+    "results": "unverified",
+    "draw": "unverified",
     "diagnostics": {
       "results": {
-        "reason": "verified",
+        "reason": "stale",
         "run_id": 49195114579,
         "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/49195114579",
         "event": "schedule",
@@ -41,7 +41,7 @@
         "updated_at": "2026-12-14T02:02:48Z"
       },
       "draw": {
-        "reason": "verified",
+        "reason": "stale",
         "run_id": 49196506991,
         "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/49196506991",
         "event": "schedule",
