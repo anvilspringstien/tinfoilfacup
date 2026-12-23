@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "competition_updated_at": "2026-12-02T04:39:39.002031+00:00",
+  "competition_updated_at": "2026-12-07T02:37:09.620304+00:00",
   "eligible": 651,
   "current_clubs": 40,
   "current_verified": 40,
   "current_linked": 40,
-  "eligible_linked": 349,
+  "eligible_linked": 350,
   "rows": [
     {
       "club": "AFC Fylde",
@@ -1030,17 +1030,6 @@
       "club": "Hinckley AFC",
       "identities": [
         "Hinckley AFC"
-      ],
-      "current_competition": false,
-      "website": null,
-      "status": "missing",
-      "priority": 2,
-      "evidence": []
-    },
-    {
-      "club": "Histon FC",
-      "identities": [
-        "Histon FC"
       ],
       "current_competition": false,
       "website": null,
@@ -9292,6 +9281,24 @@
           "evidence_url": "https://www.hernebayfootballclub.co.uk/teams/72027",
           "verified_on": "2026-11-14",
           "ledger": "club_website_verified_batch_23.json"
+        }
+      ]
+    },
+    {
+      "club": "Histon FC",
+      "identities": [
+        "Histon FC"
+      ],
+      "current_competition": false,
+      "website": "https://www.histonfc.co.uk/",
+      "status": "verified",
+      "priority": 3,
+      "evidence": [
+        {
+          "url": "https://www.histonfc.co.uk/",
+          "evidence_url": "https://theucl.co.uk/clubs/histon/",
+          "verified_on": "2026-12-07",
+          "ledger": "club_website_verified_batch_33.json"
         }
       ]
     },
