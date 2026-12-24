@@ -62,13 +62,13 @@ class CheckStatusTests(unittest.TestCase):
         self.assertEqual(payload['scheduled']['state'],'checked')
         self.assertEqual(payload['last_checked_at'],run(age=2)['updated_at'])
 
-    def test_callback_trust_boundary_and_recompute_after_rebase(self):
+    def test_callback_trust_boundary_and_publisher_entry_point(self):
         workflow=(ROOT/'.github/workflows/publish-competition-check-status.yml').read_text()
         self.assertIn("github.event.workflow_run.event == 'push'",workflow)
         self.assertIn('github.event.workflow_run.head_repository.full_name == github.repository',workflow)
-        self.assertIn('GH_TOKEN: ${{ github.token }}', workflow.split('- name: Publish only if check status changed',1)[1])
-        after=workflow.split('git pull --rebase',1)[1]
-        self.assertLess(after.index('python updater/publish_competition_check_status.py'),after.index('git push origin'))
+        publish = workflow.split('- name: Generate and publish verified Competition Status', 1)[1]
+        self.assertIn('GH_TOKEN: ${{ github.token }}', publish)
+        self.assertIn('python -B updater/publish_competition_check_status_retry.py', publish)
 
 
 if __name__=='__main__':
