@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "monitor_ran_at": "2026-12-24T00:57:01.684448Z",
-  "state": "checked",
-  "last_checked_at": "2026-12-23T23:07:57Z",
+  "monitor_ran_at": "2026-12-24T03:24:50.020342Z",
+  "state": "unverified",
+  "last_checked_at": null,
   "results": "success",
-  "draw": "success",
+  "draw": "unverified",
   "diagnostics": {
     "results": {
       "reason": "verified",
-      "run_id": 51459254726,
-      "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51459254726",
+      "run_id": 51499459640,
+      "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51499459640",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "updated_at": "2026-12-23T23:07:57Z"
+      "updated_at": "2026-12-24T03:24:25Z"
     },
     "draw": {
-      "reason": "verified",
+      "reason": "stale",
       "run_id": 51463600084,
       "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51463600084",
       "event": "schedule",
@@ -26,22 +26,22 @@
     }
   },
   "scheduled": {
-    "state": "checked",
-    "last_checked_at": "2026-12-23T23:07:57Z",
+    "state": "unverified",
+    "last_checked_at": null,
     "results": "success",
-    "draw": "success",
+    "draw": "unverified",
     "diagnostics": {
       "results": {
         "reason": "verified",
-        "run_id": 51459254726,
-        "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51459254726",
+        "run_id": 51499459640,
+        "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51499459640",
         "event": "schedule",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-23T23:07:57Z"
+        "updated_at": "2026-12-24T03:24:25Z"
       },
       "draw": {
-        "reason": "verified",
+        "reason": "stale",
         "run_id": 51463600084,
         "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/51463600084",
         "event": "schedule",
