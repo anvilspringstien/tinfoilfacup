@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "monitor_ran_at": "2026-12-27T09:40:41.095812Z",
+  "monitor_ran_at": "2026-12-27T13:54:44.919387Z",
   "state": "unverified",
   "last_checked_at": null,
-  "results": "success",
-  "draw": "unverified",
+  "results": "unverified",
+  "draw": "success",
   "diagnostics": {
     "results": {
-      "reason": "verified",
+      "reason": "stale",
       "run_id": 52084297773,
       "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52084297773",
       "event": "schedule",
@@ -16,23 +16,23 @@
       "updated_at": "2026-12-27T09:00:14Z"
     },
     "draw": {
-      "reason": "stale",
-      "run_id": 52068746082,
-      "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52068746082",
+      "reason": "verified",
+      "run_id": 52118652995,
+      "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52118652995",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "updated_at": "2026-12-27T06:26:56Z"
+      "updated_at": "2026-12-27T13:54:23Z"
     }
   },
   "scheduled": {
     "state": "unverified",
     "last_checked_at": null,
-    "results": "success",
-    "draw": "unverified",
+    "results": "unverified",
+    "draw": "success",
     "diagnostics": {
       "results": {
-        "reason": "verified",
+        "reason": "stale",
         "run_id": 52084297773,
         "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52084297773",
         "event": "schedule",
@@ -41,13 +41,13 @@
         "updated_at": "2026-12-27T09:00:14Z"
       },
       "draw": {
-        "reason": "stale",
-        "run_id": 52068746082,
-        "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52068746082",
+        "reason": "verified",
+        "run_id": 52118652995,
+        "url": "https://github.com/anvilspringstien/tinfoilfacup/actions/runs/52118652995",
         "event": "schedule",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-27T06:26:56Z"
+        "updated_at": "2026-12-27T13:54:23Z"
       }
     }
   }
